@@ -6,6 +6,12 @@
 
 > **About this report:** I am a university student, not a developer. I installed Linux on my own laptop to use it for study; I am reporting what the commands printed, and I do not understand how these subsystems work internally, so nothing below is a diagnosis. English is not my first language: I chose the observations and used an assistant to phrase them, so please trust the logs over the wording. If something is wrong or too vague, tell me what to run and I will run it and report back.
 
+第二段（同样加在每条提交里）：
+
+> **If these reports get in the way of normal project work:** comment here and I will close them myself, no discussion needed. I would rather lose the report than slow the project down.
+
+关于联系方式：GitHub 资料里没有公开邮箱（`gh api user` 的 `email` 为 `null`），本机 git 用的是 `wyr1028@users.noreply.github.com`，那是归属标记、不是能收信的邮箱。所以承诺写在**线程里留言**这一种方式上——别人在他的 issue/PR 下评论时，GitHub 会自动发通知邮件给他，效果等同于"发邮件叫我"。如果要写真实邮箱，把那一段换成邮箱地址即可（3 处 issue/评论模板 + PR 正文 + 本文件）。
+
 两点说明：
 
 - **只写"用助手润色了英文"，不写具体模型/工具名。** Aurora 的 `agent-guidelines` 有一条硬规则（`policy/pr-structure.md` 第 3 条，由 `pr-text` 检查强制）：PR 标题、正文、评论和 commit 里不能出现工具/模型署名、`Assisted-by:`、`Generated with` 之类。现在这样写，`pr-text.sh` 在本地跑过是通过的（输出 `PR text follows ... policy/pr-structure.md`），读者也能知道英文不是本人写的。

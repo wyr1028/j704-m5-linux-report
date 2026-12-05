@@ -106,3 +106,20 @@ PR_TITLE=... PR_BODY=... PR_CREATED=... PR_DRAFT=false bash /tmp/pr-text.sh
 ```
 
 约束：`agent-guidelines` 硬规则不允许提交里出现工具/模型署名，所以声明里只写"英文措辞用了助手"，不写模型名；commit message 不放这段（硬规则要求 commit 只有人类作者 + `Signed-off-by`）。
+
+## 8. "如果影响项目推进就请关掉"
+
+要求在每条提交里加上"如果我这些提交/工作影响了项目正常进展，请发邮件给我，我自己关掉"。
+
+实际情况：GitHub 资料没有公开邮箱（`gh api user` → `email: null`），`git config` 里是 `@users.noreply.github.com` 这种不可收信地址。所以用等价的、能真正生效的写法：
+
+> **If these reports get in the way of normal project work:** comment here and I will close them myself, no discussion needed.
+
+因为别人在他的 issue / PR 下留言时 GitHub 会给他发邮件通知，等于"发邮件叫他"。如果给出真实邮箱，可以把 9 处（2 issue + 6 评论 + 1 PR）批量替换成邮箱地址：
+
+```bash
+# issue 与评论：读回 -> 替换 -> 写回
+gh api -X PATCH repos/aurora-silicon/linux/issues/comments/<ID> -F body=@new.md
+gh issue edit <N> --body-file new.md
+gh pr edit 6 --repo aurora-silicon/hardware-validation --body-file new-body.md
+```
