@@ -110,7 +110,7 @@ $ systemctl list-units --type=service --all --no-pager
   systemd-factory-reset-complete.service                                                    loaded    inactive dead    Mark the Factory Reset as Completed
 ● systemd-firstboot.service                                                                 masked    inactive dead    systemd-firstboot.service
   systemd-fsck-root.service                                                                 loaded    inactive dead    File System Check on Root Device
-  systemd-fsck@dev-disk-by\x2duuid-0233c9e4\x2d702f\x2d419c\x2dbae5\x2d0a2796baf3ec.service loaded    active   exited  File System Check on /dev/disk/by-uuid/0233c9e4-702f-419c-bae5-0a2796baf3ec
+  systemd-fsck@dev-disk-by\x2duuid-0233c9e4\x2d702f\x2d419c\x2dbae5\x2d0a2796baf3ec.service loaded    active   exited  File System Check on /dev/disk/by-uuid/<uuid-redacted>
   systemd-halt.service                                                                      loaded    inactive dead    System Halt
   systemd-hibernate-clear.service                                                           loaded    inactive dead    Clear Stale Hibernate Storage Info
   systemd-hibernate-resume.service                                                          loaded    inactive dead    Resume from hibernation

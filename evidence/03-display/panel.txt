@@ -27,7 +27,7 @@ Block 0, Base EDID:
   Vendor & Product Identification:
     Manufacturer: APP
     Model: 0
-    Serial Number: 3627857232 (0xd83cb550)
+    Serial Number:<device-id-redacted>
     Model year: 2024
   Basic Display Parameters & Features:
     Digital display

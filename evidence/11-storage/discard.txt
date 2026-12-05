@@ -1,6 +1,6 @@
 === dm 层 discard ===
 crypt
-:64:logon:cryptsetup:a25f0cb3-267d-4970-8834-31981bc20041-d0
+:64:logon:cryptsetup:<uuid-redacted>-d0
 (未开启 allow_discards)
 /sys/block/dm-0/queue/discard_max_bytes: 0
 /sys/block/nvme0n1/queue/discard_max_bytes: 2199023255040

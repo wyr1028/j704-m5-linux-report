@@ -6,7 +6,7 @@ $ ideviceinfo（节选，已隐去序列号/UDID）
 BuildVersion: 24B119
 CPUArchitecture: arm64e
 DeviceClass: iPhone
-DeviceName: wyr‘s iPhone 17 Pro
+DeviceName:<device-id-redacted>
 HardwareModel: V53AP
 ProductType: iPhone18,1
 ProductVersion: 27.2

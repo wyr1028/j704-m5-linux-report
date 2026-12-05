@@ -1,6 +1,6 @@
 $ kscreen-doctor -o
 
-[01;32mOutput: [0;0m1 eDP-1 b23bf033-0928-4d66-b2e6-c0cf7ae5b83c
+[01;32mOutput: [0;0m1 eDP-1 <uuid-redacted>
 	[01;32menabled[0;0m
 	[01;32mconnected[0;0m
 	[01;32mpriority 1[0;0m

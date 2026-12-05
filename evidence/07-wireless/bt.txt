@@ -1,6 +1,6 @@
 $ bash -c bluetoothctl show; echo; bluetoothctl devices; echo; rfkill list
 
-Controller 80:D1:CE:11:31:13 (public)
+Controller <mac-redacted> (public)
 	Manufacturer: 0x000f (15)
 	Version: 0x0d (13)
 	Name: 1028
@@ -11,17 +11,17 @@ Controller 80:D1:CE:11:31:13 (public)
 	Discoverable: no
 	DiscoverableTimeout: 0x000000b4 (180)
 	Pairable: yes
-	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
-	UUID: Handsfree Audio Gateway   (0000111f-0000-1000-8000-00805f9b34fb)
-	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
-	UUID: Audio Sink                (0000110b-0000-1000-8000-00805f9b34fb)
-	UUID: Audio Source              (0000110a-0000-1000-8000-00805f9b34fb)
-	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
-	UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
-	UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
-	UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
-	UUID: Vendor specific           (03b80e5a-ede8-4b33-a751-6ce34ec4c700)
-	UUID: Handsfree                 (0000111e-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (<uuid-redacted>)
+	UUID: Handsfree Audio Gateway   (<uuid-redacted>)
+	UUID: PnP Information           (<uuid-redacted>)
+	UUID: Audio Sink                (<uuid-redacted>)
+	UUID: Audio Source              (<uuid-redacted>)
+	UUID: A/V Remote Control Target (<uuid-redacted>)
+	UUID: Generic Access Profile    (<uuid-redacted>)
+	UUID: Generic Attribute Profile (<uuid-redacted>)
+	UUID: Device Information        (<uuid-redacted>)
+	UUID: Vendor specific           (<uuid-redacted>)
+	UUID: Handsfree                 (<uuid-redacted>)
 	Modalias: usb:v1D6Bp0246d0558
 	Discovering: no
 	Roles: central

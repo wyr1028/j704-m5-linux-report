@@ -91,7 +91,7 @@ $ idevicepair validate
 SUCCESS: Validated pairing with device <UDID>
 
 $ ideviceinfo
-DeviceName:  wyr's iPhone 17 Pro
+DeviceName:  <device-id-redacted>
 ProductType: iPhone18,1
 ProductVersion: 27.2
 BuildVersion: 24B119

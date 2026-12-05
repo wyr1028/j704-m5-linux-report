@@ -16,7 +16,7 @@ $ journalctl -b -p err --no-pager -o short-monotonic
 [   21.845121] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
 [   22.006074] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
 [   22.689530] 1028 systemd[1]: Failed to start Set up the Touch ID calibration when it is missing or refused.
-[   25.010532] 1028 bluetoothd[995]: src/device.c:read_device_records() Unable to load key file from /var/lib/bluetooth/80:D1:CE:11:31:13/cache/A0:5A:5E:62:42:9E: (No such file or directory)
+[   25.010532] 1028 bluetoothd[995]: src/device.c:read_device_records() Unable to load key file from /var/lib/bluetooth/<mac-redacted>/cache/<mac-redacted>: (No such file or directory)
 [   25.243662] 1028 wpa_supplicant[1014]: wld0: nl80211: kernel reports: multicast RX registrations are not supported
 [   29.802087] 1028 wpa_supplicant[1014]: wld0: nl80211: kernel reports: multicast RX registrations are not supported
 [   31.714853] 1028 org_kde_powerdevil[1425]: [  1425][  0.036522] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
@@ -69,8 +69,8 @@ $ journalctl -b -p err --no-pager -o short-monotonic
 [ 1871.297231] 1028 kioworker[6640]: "TIFF directory is missing required \"ImageLength\" field"
 [ 1873.477135] 1028 kioworker[6644]: "TIFF directory is missing required \"ImageLength\" field"
 [ 1900.408594] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: libinput bug: invalid gesture event GESTURE_EVENT_TAP_TIMEOUT in state GESTURE_STATE_HOLD
-[ 2310.272479] 1028 sudo[7586]:      wyr : a password is required ; PWD=/home/wyr ; USER=root ; COMMAND=/usr/bin/true
-[ 2387.978148] 1028 sudo[7875]:      wyr : a password is required ; PWD=/home/wyr ; USER=root ; COMMAND=/usr/bin/true
+[ 2310.272479] 1028 sudo[7586]:      wyr : a password is required ; PWD=/home/<user-redacted> ; USER=root ; COMMAND=/usr/bin/true
+[ 2387.978148] 1028 sudo[7875]:      wyr : a password is required ; PWD=/home/<user-redacted> ; USER=root ; COMMAND=/usr/bin/true
 [ 2395.984297] 1028 sudo[7878]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
 [ 2397.552087] MacbookPro sudo[7909]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
 [ 2414.206208] MacbookPro sudo[7957]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed

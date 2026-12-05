@@ -26,7 +26,7 @@ $ journalctl -b -p warning --no-pager -o short-monotonic
 [   22.689530] 1028 systemd[1]: Failed to start Set up the Touch ID calibration when it is missing or refused.
 [   23.093020] 1028 kernel: Bluetooth: hci0: HCI LE Coded PHY feature bit is set, but its usage is not supported.
 [   24.988345] 1028 (bluetoothd)[995]: bluetooth.service: ConfigurationDirectory 'bluetooth' already exists but the mode is different. (File system: 555 ConfigurationDirectoryMode: 755)
-[   25.010532] 1028 bluetoothd[995]: src/device.c:read_device_records() Unable to load key file from /var/lib/bluetooth/80:D1:CE:11:31:13/cache/A0:5A:5E:62:42:9E: (No such file or directory)
+[   25.010532] 1028 bluetoothd[995]: src/device.c:read_device_records() Unable to load key file from /var/lib/bluetooth/<mac-redacted>/cache/<mac-redacted>: (No such file or directory)
 [   25.243662] 1028 wpa_supplicant[1014]: wld0: nl80211: kernel reports: multicast RX registrations are not supported
 [   25.263920] 1028 wpa_supplicant[1014]: PKCS11 provider not present
 [   25.644590] 1028 dbus-broker-launch[1090]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
@@ -200,7 +200,7 @@ $ journalctl -b -p warning --no-pager -o short-monotonic
 [  289.763535] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
 [  312.324230] 1028 sudo[2179]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
 [  414.985444] 1028 plasmashell[1355]: cannot grab mouse: no event is currently being delivered
-[  415.713364] 1028 konsole[2118]: Url QUrl("file:///home/wyr/Desktop/clash-verge-rev-bin-2.5.10-1-aarch64.pkg.tar.zst") already represents a local file, cancelling job.
+[  415.713364] 1028 konsole[2118]: Url QUrl("file:///home/<user-redacted>/Desktop/clash-verge-rev-bin-2.5.10-1-aarch64.pkg.tar.zst") already represents a local file, cancelling job.
 [  437.643278] 1028 clash-verge[2430]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
 [  437.846517] 1028 plasmashell[1355]: QPainter::begin: Paint device returned engine == 0, type: 2
 [  479.612728] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
@@ -348,12 +348,12 @@ $ journalctl -b -p warning --no-pager -o short-monotonic
 [ 2197.607591] 1028 systemsettings[7358]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
 [ 2304.962355] 1028 systemsettings[7544]: Failed to connect to Bolt manager DBus interface: 
 [ 2305.297181] 1028 systemsettings[7544]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
-[ 2310.272479] 1028 sudo[7586]:      wyr : a password is required ; PWD=/home/wyr ; USER=root ; COMMAND=/usr/bin/true
+[ 2310.272479] 1028 sudo[7586]:      wyr : a password is required ; PWD=/home/<user-redacted> ; USER=root ; COMMAND=/usr/bin/true
 [ 2320.998171] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
 [ 2330.428501] 1028 systemsettings[7544]: Invalid path data; path truncated.
 [ 2330.464292] 1028 systemsettings[7544]: Invalid path data; path truncated.
 [ 2330.520117] 1028 systemsettings[7544]: Invalid path data; path truncated.
-[ 2387.978148] 1028 sudo[7875]:      wyr : a password is required ; PWD=/home/wyr ; USER=root ; COMMAND=/usr/bin/true
+[ 2387.978148] 1028 sudo[7875]:      wyr : a password is required ; PWD=/home/<user-redacted> ; USER=root ; COMMAND=/usr/bin/true
 [ 2395.984297] 1028 sudo[7878]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
 [ 2397.552087] MacbookPro sudo[7909]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
 [ 2414.206208] MacbookPro sudo[7957]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed

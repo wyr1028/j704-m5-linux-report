@@ -3,7 +3,7 @@ $ vkmark --winsys=wayland -b :duration=5
     Device ID:      0x8142
     Device Name:    Apple M5 (G17G C0)
     Driver Version: 109060195
-    Device UUID:    1dd38f61202ce8800dc03ea900e69b36
+    Device UUID:   <device-id-redacted>
 =======================================================
 [vertex] device-local=true: FPS: 16027 FrameTime: 0.062 ms
 [vertex] device-local=false: FPS: 17206 FrameTime: 0.058 ms

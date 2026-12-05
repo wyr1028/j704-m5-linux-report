@@ -12,7 +12,7 @@ apple_sep: no platform profile for this SoC; the SEP stays disabled
 $ find /proc/device-tree -iname "*sep*"
 (空)
 
-$ fprintd-list wyr
+$ fprintd-list <user-redacted>
 Impossible to get devices: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'net.reactivated.Fprint': unit failed
 
 $ lsmod | grep -i sep

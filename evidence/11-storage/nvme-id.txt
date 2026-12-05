@@ -1,5 +1,5 @@
 === nvme id-ctrl ===
-sn        : <nvme-serial-redacted>
+sn        :<device-id-redacted>
 mn        : APPLE SSD AP1024Z
 fr        : 241.40.4
 vwci      : 0

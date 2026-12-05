@@ -34,7 +34,7 @@
 | HDR | `output.eDP-1.hdr.enable` / `.disable` | 接受并切换成功；DCP 加载 LTM 的 IMem/DMem，`ltm_en 1`（局部调光通路） | `03-display/hdr-vrr.txt` |
 | VRR | `output.eDP-1.vrrPolicy.always` | KWin 6.8.2 不认识该参数；DCP mode_set 日志 `VRR=NO` | `03-display/hdr-vrr.txt` |
 | 键盘背光 | `echo N > /sys/class/leds/kbd_backlight/brightness` | 0 / 128 / 255 三档可写（max 255） | `08-input/kbd-backlight-test.txt` |
-| 摄像头 | `ffmpeg -f v4l2 -i /dev/video0 -frames:v 1` | 1280x720 MJPEG，61 KB，YAVG 40.8 / YMAX 255 / SATAVG 4.9（不是黑帧） | `06-camera/frame.jpg`, `frame-stats.txt` |
+| 摄像头 | `ffmpeg -f v4l2 -i /dev/video0 -frames:v 1` | 1280x720 MJPEG，61 KB，YAVG 40.8 / YMAX 255 / SATAVG 4.9（不是黑帧） | `06-camera/frame-stats.txt` |
 | 麦克风 | `arecord -D plughw:0,0 -f S16_LE -r 48000 -c 2 -d 3` | 3 s 正常录完，mean -73.5 dB / max -45.5 dB（只有环境噪声，未对着说话） | `05-audio/mic-record.txt` |
 | 硬件解码 | `ffmpeg -hwaccel vaapi -hwaccel_device /dev/dri/renderD128` | `libva-v4l2request: decoding h264 via /dev/video15 [avd]`，0.12 s | `12-codec/decode-vaapi.txt` |
 | 硬件编码 | `-c:v h264_v4l2m2m` / `hevc_v4l2m2m`（必须先 `format=nv12`） | 两个 1.0 MB 文件，`ffprobe` 读回 60 帧正常 | `12-codec/encode.txt` |

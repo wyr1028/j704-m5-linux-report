@@ -14,7 +14,7 @@
 		Size: Discrete 1440x1080
 ```
 
-抓帧（离线文件，`evidence/06-camera/frame.jpg`）：
+抓帧并验证分辨率，公开证据保留帧统计。
 
 ```
 $ ffmpeg -f v4l2 -i /dev/video0 -frames:v 1 frame.jpg
@@ -38,4 +38,4 @@ setsid nohup ffplay -f v4l2 -video_size 1280x720 -framerate 30 -i /dev/video0 \
 
 ## 证据
 
-- `evidence/06-camera/frame.jpg`、`frame-stats.txt`、`formats.txt`、`v4l2-devices.txt`、`relevent-nodes.txt`
+- `evidence/06-camera/frame-stats.txt`、`formats.txt`、`v4l2-devices.txt`、`relevent-nodes.txt`

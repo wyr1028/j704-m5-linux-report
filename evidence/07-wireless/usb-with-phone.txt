@@ -41,8 +41,8 @@ port1: data_role=host [device] | partner=partner
 port2: data_role=host [device] | partner=partner
 
 === 网卡 / 供电 ===
-lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
-wld0             UP             80:d1:ce:08:92:5f <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        <mac-redacted> <LOOPBACK,UP,LOWER_UP>
+wld0             UP             <mac-redacted> <BROADCAST,MULTICAST,UP,LOWER_UP>
 
 Discharging
 -2398000

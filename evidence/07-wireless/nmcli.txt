@@ -1,8 +1,8 @@
 $ bash -c nmcli -f DEVICE,TYPE,STATE,CONNECTION dev; echo; nmcli -f GENERAL.DRIVER,GENERAL.HWADDR dev show wld0
 
 DEVICE  TYPE      STATE                   CONNECTION 
-wld0    wifi      connected               <ssid-redacted> 
+wld0    wifi      connected             <connection-redacted>
 lo      loopback  connected (externally)  lo         
 
 GENERAL.DRIVER:                         brcmfmac
-GENERAL.HWADDR:                         80:D1:CE:08:92:5F
+GENERAL.HWADDR:                         <mac-redacted>

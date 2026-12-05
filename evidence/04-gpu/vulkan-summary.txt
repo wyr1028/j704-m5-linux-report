@@ -49,10 +49,10 @@ GPU0:
 	vendorID           = 0x10005
 	deviceID           = 0x8142
 	deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
-	deviceName         = Apple M5 (G17G C0)
+	deviceName         =<device-id-redacted>
 	driverID           = UNKNOWN_VkDriverId_value35
 	driverName         = Borealis
 	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
 	conformanceVersion = 0.0.0.0
-	deviceUUID         = 8083e554-396c-214a-a494-a04529390c14
-	driverUUID         = 96b3df5f-032b-d035-b31c-38c814e10093
+	deviceUUID         = <uuid-redacted>
+	driverUUID         = <uuid-redacted>

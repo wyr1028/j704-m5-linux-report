@@ -47,7 +47,7 @@ $ bash -c for d in $(upower -e); do echo "== $d"; upower -i "$d"; done
 == /org/freedesktop/UPower/devices/battery_macsmc_battery
   native-path:          macsmc-battery
   model:                bq40z651
-  serial:               F5DHS3006FJ0000VD4
+  serial:              <device-id-redacted>
   power supply:         yes
   updated:              Sat 05 Dec 2026 11:00:02 AM UTC (29 seconds ago)
   has history:          yes
