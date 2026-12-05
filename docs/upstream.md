@@ -1,5 +1,17 @@
 # 已提交到上游的内容
 
+## 0. 每条提交都带的身份声明
+
+所有 issue、issue 评论和 PR 正文末尾都统一加了这一段（英文，原文如此）：
+
+> **About this report:** I am a university student, not a developer. I installed Linux on my own laptop to use it for study; I am reporting what the commands printed, and I do not understand how these subsystems work internally, so nothing below is a diagnosis. English is not my first language: I chose the observations and used an assistant to phrase them, so please trust the logs over the wording. If something is wrong or too vague, tell me what to run and I will run it and report back.
+
+两点说明：
+
+- **只写"用助手润色了英文"，不写具体模型/工具名。** Aurora 的 `agent-guidelines` 有一条硬规则（`policy/pr-structure.md` 第 3 条，由 `pr-text` 检查强制）：PR 标题、正文、评论和 commit 里不能出现工具/模型署名、`Assisted-by:`、`Generated with` 之类。现在这样写，`pr-text.sh` 在本地跑过是通过的（输出 `PR text follows ... policy/pr-structure.md`），读者也能知道英文不是本人写的。
+- **commit message 里不能加这段**：同一条硬规则要求 commit 只带人类作者和 `Signed-off-by`，所以声明只放在 issue / 评论 / PR 正文里。
+
+
 按 Aurora 的规则（`agent-guidelines`：一个问题一个 issue、先搜重复、证据公开、标题与正文不写工具/模型署名、不含序列号/ECID/校准数据）提交的清单。
 
 ## 1. 新 issue

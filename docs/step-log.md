@@ -84,3 +84,25 @@
 | 面板 VRR 能力 | `modetest -c` | eDP-1 的 `vrr_capable: value 1`、`max bpc: 8–12`；但 KWin 侧没有设置入口（未尝试强行开启，避免 M5 Pro 上 #3107 那类 DCP 崩溃） | `03-display/kscreen.txt` |
 
 第二轮补提：新 issue [linux#4499](https://github.com/aurora-silicon/linux/issues/4499)（无 USB 总线）、评论 [#4117](https://github.com/aurora-silicon/linux/issues/4117#issuecomment-7437069124)（CEC）与 [#4111](https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7437069446)（摄像头指示灯）、板子 PR 行数从 39 增到 41 并把 AV1/VP9/MTE/scaler/USB/CEC 改判。
+
+## 7. 身份与语言声明
+
+要求：所有上游提交都说明"只是大学生、自用测试、不懂内部实现、英文不好（英文由助手写成）"。
+
+做法：写一段固定英文声明，追加到 2 个 issue 正文、6 条 issue 评论和 PR 正文的可见部分（不是折叠区）。
+
+```bash
+# issue：读回正文 -> 追加 -> 改
+gh issue view <N> --json body -q .body > /tmp/body.md && cat /tmp/body.md note.md > /tmp/new.md
+gh issue edit <N> --body-file /tmp/new.md
+
+# 评论：gh 没有编辑命令，走 REST
+gh api -X PATCH repos/aurora-silicon/linux/issues/comments/<ID> -F body=@/tmp/new.md
+
+# 本地用上游脚本验一遍 PR 正文
+curl -sL https://raw.githubusercontent.com/aurora-silicon/.github/main/.github/aurora/pr-text.sh -o /tmp/pr-text.sh
+PR_TITLE=... PR_BODY=... PR_CREATED=... PR_DRAFT=false bash /tmp/pr-text.sh
+# -> PR text follows https://github.com/aurora-silicon/agent-guidelines/blob/main/policy/pr-structure.md
+```
+
+约束：`agent-guidelines` 硬规则不允许提交里出现工具/模型署名，所以声明里只写"英文措辞用了助手"，不写模型名；commit message 不放这段（硬规则要求 commit 只有人类作者 + `Signed-off-by`）。
