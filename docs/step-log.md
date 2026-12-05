@@ -167,3 +167,13 @@ sudo systemctl restart usbmuxd
 # -> /dev/bus/usb/001/002  crw-rw----+ usbmux usbmux；idevice_id -l 列出手机
 # -> idevicepair pair 目前停在手机上的"信任此电脑"对话框，需要人点
 ```
+
+### 10.1 信任后的完整验证
+
+```
+idevicepair validate   -> SUCCESS
+ideviceinfo            -> iPhone 17 Pro / iPhone18,1 / iOS 27.2 (24B119) / V53AP / arm64e / CH/A
+sudo modprobe ipheth   -> 建出 enu1c4i2（DOWN，手机热点未开）
+```
+
+没做：`ifuse` 文件浏览（缺 libfuse2）、`idevicescreenshot`（需 Developer Disk Image）、雷电坞站。

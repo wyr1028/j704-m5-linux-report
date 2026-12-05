@@ -1,0 +1,24 @@
+=== 手机数据通路（信任后）2026-12-05T19:40:29+08:00 ===
+$ idevicepair validate
+SUCCESS: Validated pairing with device <UDID>
+
+$ ideviceinfo（节选，已隐去序列号/UDID）
+BuildVersion: 24B119
+CPUArchitecture: arm64e
+DeviceClass: iPhone
+DeviceName: wyr‘s iPhone 17 Pro
+HardwareModel: V53AP
+ProductType: iPhone18,1
+ProductVersion: 27.2
+RegionInfo: CH/A
+TimeIntervalSince1970: 1796470829.674233
+
+$ idevice_id -l
+<UDID>
+
+$ ip -br link
+lo UNKNOWN
+wld0 UP
+enu1c4i2 DOWN
+
+ipheth 已加载，但手机未开个人热点，因此没有 usb 网络接口

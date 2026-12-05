@@ -81,3 +81,43 @@ ERROR: Please accept the trust dialog on the screen of device <UDID>, then attem
 - `evidence/07-wireless/usb-with-phone.txt`（插上手机后的总线、速度、接口、供电）
 - `evidence/07-wireless/usb-topology.txt`（插手机之前：无总线，作为对照）
 - `scripts/40-usbmuxd-access.rules`
+
+## 信任之后：整条数据通路验证通过
+
+手机上点"信任"并输入密码后：
+
+```
+$ idevicepair validate
+SUCCESS: Validated pairing with device <UDID>
+
+$ ideviceinfo
+DeviceName:  wyr's iPhone 17 Pro
+ProductType: iPhone18,1
+ProductVersion: 27.2
+BuildVersion: 24B119
+HardwareModel: V53AP
+CPUArchitecture: arm64e
+RegionInfo: CH/A
+```
+
+USB 网络共享的 `ipheth` 也绑上了（热点没开，所以接口是 DOWN）：
+
+```
+$ sudo modprobe ipheth
+$ ip -br link
+lo    UNKNOWN
+wld0  UP
+enu1c4i2  DOWN
+```
+
+所以这块板子的 USB-C 数据通路是**完整可用**的：主机注册 → 枚举 → usbmuxd/lockdown 配对 → ipheth 建接口。
+
+### 没测到的
+
+- 文件访问要 `ifuse`（libfuse2），没装；
+- 截屏要先把 Developer Disk Image 挂到手机上（`Could not start screenshotr service: Invalid service`），没做；
+- USB4/雷电扩展坞仍然没有硬件可测。
+
+### 证据
+
+- `evidence/07-wireless/phone-data-path.txt`（UDID 已替换为 `<UDID>`）
