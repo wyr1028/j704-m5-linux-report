@@ -103,3 +103,24 @@
 | `headphones` / `headphones-hiz` | 耳机、高阻耳机 |
 | `s2idle` / `deep-sleep` / `reboot` / `nvram` | 可接受挂死风险后再做 |
 | `bench-cpu` / `bench-gpu` | Geekbench 6（Preview 版会强制公开上传成绩，需本人决定） |
+
+## 9. PR #6 已合并；开了跟进 PR #7
+
+| 时间 (UTC) | 事件 |
+|---|---|
+| 11:53 | 机器人 APPROVED（verdict MERGE） |
+| **12:00:41** | **RyanTheTide 合并 PR #6**（merge commit `8c7b01e`）→ `status/j704.yml` 进入 main |
+
+合并后 `https://raw.githubusercontent.com/aurora-silicon/hardware-validation/main/status/j704.yml` 返回 200，`Boards/j704.md`、`Series/M5.md` 会由 CI 重新生成。
+
+### 跟进 PR #7
+
+合并之后又确认了一件事：**Touch ID / SEP 在这台机器上是能用的**（见 `findings/01-touchid-sep.md`），但前提是启动用的设备树里有 `soc/sep@30a600000`；出厂 DTB `t8142-j704.dtb` 里 `apple,sep` 出现 0 次，所以原装系统仍然没有。据此：
+
+- 开新 PR [hardware-validation#7](https://github.com/aurora-silicon/hardware-validation/pull/7)
+- `sep`：broken → **working**（证据：驱动绑定、keybag、12 endpoints、keystore open、xART writes enabled）
+- `touchid-internal`：broken → **partial**（`fprintd-enroll` 完成；sudo / 锁屏还没按过手指）
+- j704 统计：**22 working / 16 partial / 2 broken / 1 untested**
+- 两行的 note 都写明"需要设备树里的 SEP 节点，release DTB 没有，由 PR #3791 承载"
+
+另外：linux#4496 已关闭，并在其下补了第三条评论说明"这台机器能用是因为带了 SEP 节点的启动文件，原装系统仍需 #3791"。
