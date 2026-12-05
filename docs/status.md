@@ -32,7 +32,7 @@
 | 24 | Wi-Fi 6 GHz 频段 | ⚠️ | `07-wireless/bands-detail.txt` | [#4371](https://github.com/aurora-silicon/linux/issues/4371)（N1，不同芯片） | `iw phy` 有 **Band 4**（6105/6115 MHz 等）；手里没有 6 GHz AP，没做关联 |
 | 25 | Bluetooth | ⚠️ | `07-wireless/bt.txt` | — | `hci_bcm4377` powered，5 个已配对设备；**测试期间没有实际连接** |
 | 26 | Keyboard, trackpad, Force Touch | ⚠️ | `08-input/*` | — | MTP 4/4 绑定，键位/触摸板可用；但 `journalctl -p err` 有 `Libinput: Apple MTP multi-touch: kernel bug: Touch jump detected and discarded`（偶发跳点，见 `findings/06-touchpad-touch-jump.md`） |
-| 27 | Touch ID（内置） | ⚠️ | `14-sep-touchid/touchid-works.txt` | — | 换成带 SEP 节点的启动文件后：`apple_sep 30a600000.sep` 绑定（profile `T8142/J813, J815`）、`/dev/sep-bio` 出现、校准与根密钥生成成功，`fprintd-enroll -f right-index-finger wyr` 完成，`fprintd-list` 列出 `#0: right-index-finger`。**sudo / 锁屏按指纹的验证待本人确认**（PAM 里 `sudo` 与 `polkit-1` 已配）。注：出厂 DTB 里没有 `apple,sep`，原装系统仍不可用，由 [PR #3791](https://github.com/aurora-silicon/linux/pull/3791) 跟踪 |
+| 27 | Touch ID（内置） | ✅ | `14-sep-touchid/touchid-sudo-lockscreen.txt`, `touchid-works.txt` | — | **可用**：`apple_sep 30a600000.sep` 绑定（profile `T8142/J813, J815`）、`/dev/sep-bio`、校准与根密钥生成、`fprintd-enroll -f right-index-finger wyr` 完成；**本人已用指纹解锁 sudo 和锁屏**。PAM 里 `pam_fprintd` 在 `sudo`/`polkit-1`/`login`/`su`（没有 `/etc/pam.d/kde`，锁屏走其中之一）。前提：启动的设备树要带 SEP 节点（release DTB 没有，由 [PR #3791](https://github.com/aurora-silicon/linux/pull/3791) 承载） |
 | 28 | Touch ID（外接妙控键盘） | ⬜ | — | — | 无外接键盘 |
 | 29 | Touch ID 合盖禁用 | ⬜ | — | — | 依赖 27，未做 |
 | 30 | Secure Enclave（mailbox / secure storage / TRNG） | ✅ | `14-sep-touchid/touchid-works.txt` | — | `apple_sep` 绑定 `30a600000.sep`，identity keybag provisioned，12 个 endpoint（含 sbio/sks/xars），keystore open，xART writes enabled |

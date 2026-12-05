@@ -1,0 +1,27 @@
+=== 指纹认证成功记录（sudo / 锁屏）2026-12-05T21:15:00+08:00 ===
+$ journalctl -b | grep -iE "fprintd|fingerprint" | tail -20
+[   15.557010] MacbookPro aurora-touchid-setup[874]: aurora-touchid-setup: next: Enrol a finger with: fprintd-enroll -f right-index-finger USER (the last word is the user name), or use the desktop's fingerprint settings.
+[   17.252825] MacbookPro systemd[1]: Starting Activate Touch ID and restore its fingerprints...
+[   17.565585] MacbookPro aurora-sep-ready[1077]: aurora-sep-ready: Touch ID is restored, matching UNVERIFIED, after 0 s: no fingerprint is enrolled; the xART guard (level 1) has refused nothing yet, but whether it allows every record a match rewrites is untested on this Mac. If a verify fails with an "xART guard: refused" kernel message, see XART-SAFETY.md
+[   17.566556] MacbookPro systemd[1]: Finished Activate Touch ID and restore its fingerprints.
+[   21.728707] MacbookPro aurora-touchid-rearm[1335]: Touch ID armed by the first password since boot (wyr, no fingerprints enrolled yet)
+[   21.729019] MacbookPro kernel: apple_sep 30a600000.sep: Touch ID: armed by the first password since this boot (an account with no fingerprints yet; a lockout, if any, stays)
+[   53.367737] MacbookPro systemd[1]: Starting Fingerprint Authentication Daemon...
+[   53.474410] MacbookPro systemd[1]: Started Fingerprint Authentication Daemon.
+[  322.577414] MacbookPro fprintd[2324]: Device Apple secure enclave fingerprint sensor does not support duplicate identification and so fprintd duplicate detection won't work
+[  854.089202] MacbookPro fprintd[2324]: Authorization denied to :1.265 to call method 'Claim' for device 'Apple secure enclave fingerprint sensor': Device was already claimed
+[  860.196384] MacbookPro fprintd[2324]: Device Apple secure enclave fingerprint sensor does not support duplicate identification and so fprintd duplicate detection won't work
+[ 1001.976108] MacbookPro polkit-kde-authentication-agent-1[1602]: Info:  "Place your right index finger on the fingerprint reader"
+[ 1415.959622] MacbookPro polkit-kde-authentication-agent-1[1602]: Info:  "Place your right index finger on the fingerprint reader"
+[ 1520.661641] MacbookPro polkit-kde-authentication-agent-1[1602]: Info:  "Place your right index finger on the fingerprint reader"
+
+=== PAM 配置现状 ===
+/etc/pam.d/sudo:3:-auth      sufficient   pam_fprintd.so
+/etc/pam.d/polkit-1:4:-auth      sufficient   pam_fprintd.so
+/etc/pam.d/login:5:-auth      sufficient   pam_fprintd.so
+/etc/pam.d/su:8:-auth           sufficient      pam_fprintd.so
+
+=== 已录入指纹 ===
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user wyr on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
