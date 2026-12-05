@@ -147,3 +147,13 @@
 - 配置的 stage2 是 `m1n1/boot-ctxr.bin`（`aurora-stage2-commit` 日志暴露），`m1n1/boot.bin` 只是同目录的另一份镜像
 - 一次性试引导标记格式是 `armed\n<ESP 相对路径>\n`（`aura/rust/src/trial.rs`）；提交为正式镜像需要 `.next.json` 收据，正规生成方式是 `DTBS=<改装后的 dtb 目录> update-m1n1`
 
+## 12. 触控板 / 工具链 的新 issue（12-06 00:xx，UTC 12-05 16:xx）
+
+| 位置 | 内容 |
+|---|---|
+| [linux#4560](https://github.com/aurora-silicon/linux/issues/4560) | **J704 触控板按压需要很大力、震动几乎无感**：驱动侧 `initialised MTP haptics` 正常，但 `haptic_press` / `haptic_strength` / `haptic_click_level` / 阈值全部调过（20/35/60、light/medium/firm）**手感没有任何变化** → 怀疑点击力度由固件决定、主机脉冲没到 actuator。附了上下文（当天做过 SEP/睡眠 DT 的一次性试引导，其中一次 s2idle 让 `apple_pmp` 崩过）和三个具体问题 |
+| [alarm-aurora#563](https://github.com/aurora-silicon/alarm-aurora/issues/563) | **本地自编内核会让 `update-m1n1` 全部拒绝**：`ArchUpdate.dtb_dir()` 只认 `/usr/lib/modules/<ver>/dtbs`，而 `make modules_install` 不生成它；`plan()` 对**每个**已装内核都调用，只有 `0-rescue-*` 有兜底 → 装过一次自编内核后，每次 `aura`/`aurora-boot` 升级和 `update-m1n1` 都会被拒（"keeping the last complete Stage 2"）。附了直接调用复现的输出，并给了三种修法方向 |
+| [aura#688](https://github.com/aurora-silicon/aura/issues/688) | **手写 `aura-try` 标记能引导但永远无法转正**，之后 `aurora-stage2-commit` 每次开机都失败（缺 `boot-ctxr.bin.next.json` 收据）。请对方要么在启动时明确说"这是无收据的 trial，不会提交"，要么允许从镜像本身生成收据字段 |
+
+关于 `alarm-aurora#551`（菜单被重写）：维护者已给出完整诊断（`20261018-26` 缺 #539，`-29` 修好；本机仓库仍是 `-26`），**没有再补评论**，避免重复噪音。
+
