@@ -14,3 +14,4 @@
 | [10-usb-not-enumerated.md](10-usb-not-enumerated.md) | USB：插上手机 xHCI 才注册（原报告错误，已撤回）；附 usbmuxd 权限规则 | ✅ | linux#4499（已关闭） |
 | [11-speaker-upgrade-accept-ranges.md](11-speaker-upgrade-accept-ranges.md) | `aurora-speaker-upgrade` 因 CDN 不再发 `Accept-Ranges` 而拒绝；已绕过并成功 | ❌→✅ | speakerguardd |
 | [12-ane-not-usable.md](12-ane-not-usable.md) | ANE：内核侧就绪，用户态没有 t8142 驱动 → 现在用不了 | ⚠️ | omarchy-ane#304 |
+| [06-camera-verified.md](06-camera-verified.md) | 摄像头抓帧 + 实时预览都正常（用户目视确认）；指示灯与 Center Stage 未验证 | ✅ | linux#4111, #4398 |

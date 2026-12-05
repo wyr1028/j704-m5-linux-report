@@ -26,7 +26,7 @@
 | 18 | High-impedance headphones（1.25/3 V RMS） | ⬜ | — | — | 无高阻耳机 |
 | 19 | Microphones（HQ 默认） | ✅ | `05-audio/mic-record.txt` | — | card0 `AppleJ704HPAI` 的 `Microphone Array` 3 s 录完，mean −73.5 dB / max −45.5 dB（环境噪声，未对着说话） |
 | 20 | Mic 合盖硬件断开 | ⬜ | — | — | 需要合盖，未做 |
-| 21 | Camera | ✅ | `06-camera/frame.jpg`, `frame-stats.txt` | — | 1280x720 MJPEG 抓帧成功，YAVG 40.8 / YMAX 255（非黑帧） |
+| 21 | Camera | ✅ | `06-camera/frame.jpg`, `frame-stats.txt`, `formats.txt` | — | 1280x720 / 1440x1080 抓帧成功；**用户本人看着实时预览确认画面正常**（ffplay 预览，2026-12-05 19:51） |
 | 22 | 12MP Center Stage / Desk View | ⚠️ | `06-camera/formats.txt` | [#4398](https://github.com/aurora-silicon/linux/issues/4398) | ISP 暴露 1280x720 与 1440x1080 两档 NV12 抓取（30/25/24/20/15 fps）；全分辨率、自动构图、Desk View 未验证 |
 | 23 | Wi-Fi | ✅ | `07-wireless/iw-link.txt` | — | BCM4388/6，固件 `23.10.1042.0.41.51.242`，5 GHz 关联 |
 | 24 | Wi-Fi 6 GHz 频段 | ⚠️ | `07-wireless/bands-detail.txt` | [#4371](https://github.com/aurora-silicon/linux/issues/4371)（N1，不同芯片） | `iw phy` 有 **Band 4**（6105/6115 MHz 等）；手里没有 6 GHz AP，没做关联 |

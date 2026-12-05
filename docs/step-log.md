@@ -205,3 +205,7 @@ sudo modprobe ipheth   -> 建出 enu1c4i2（DOWN，手机热点未开）
 | port2 | `usb@41a280000` | ATC3 | `USB-C Right` | 右 |
 
 ATC2 无连接器，经 DP→HDMI 转换器驱动 HDMI 口。用户描述的插拔顺序（左后 → 左前 → 右）与监视器记录的三段完全一致。
+
+### 10.4 摄像头目视确认
+
+用户要求看实时画面，用 `ffplay -f v4l2 -video_size 1280x720 -framerate 30 -i /dev/video0` 起预览窗口（`setsid` 后台启动，避免工具中断带走窗口）。用户确认"画面完全没问题"，因此板子上 camera 一行加注：抓帧 + 目视都通过。
