@@ -10,7 +10,7 @@
 
 > **If these reports get in the way of normal project work:** comment here and I will close them myself, no discussion needed. I would rather lose the report than slow the project down.
 
-关于联系方式：GitHub 资料里没有公开邮箱（`gh api user` 的 `email` 为 `null`），本机 git 用的是 `wyr1028@users.noreply.github.com`，那是归属标记、不是能收信的邮箱。所以承诺写在**线程里留言**这一种方式上——别人在他的 issue/PR 下评论时，GitHub 会自动发通知邮件给他，效果等同于"发邮件叫我"。如果要写真实邮箱，把那一段换成邮箱地址即可（3 处 issue/评论模板 + PR 正文 + 本文件）。
+关于联系方式：**决定不公开任何邮箱**。GitHub 资料里本来也没有公开邮箱（`gh api user` 的 `email` 为 `null`），本机 git 用的是 `wyr1028@users.noreply.github.com`，那是归属标记、不是能收信的地址。所以只承诺"在 issue/PR 里留言我就自己关掉"——别人在报告下留言时 GitHub 会发通知邮件给他，效果就是"有人叫我"，而地址不外露。
 
 两点说明：
 

@@ -115,11 +115,6 @@ PR_TITLE=... PR_BODY=... PR_CREATED=... PR_DRAFT=false bash /tmp/pr-text.sh
 
 > **If these reports get in the way of normal project work:** comment here and I will close them myself, no discussion needed.
 
-因为别人在他的 issue / PR 下留言时 GitHub 会给他发邮件通知，等于"发邮件叫他"。如果给出真实邮箱，可以把 9 处（2 issue + 6 评论 + 1 PR）批量替换成邮箱地址：
+因为别人在他的 issue / PR 下留言时 GitHub 会给他发邮件通知，等于"发邮件叫他"，而地址不外露。
 
-```bash
-# issue 与评论：读回 -> 替换 -> 写回
-gh api -X PATCH repos/aurora-silicon/linux/issues/comments/<ID> -F body=@new.md
-gh issue edit <N> --body-file new.md
-gh pr edit 6 --repo aurora-silicon/hardware-validation --body-file new-body.md
-```
+**决定：不公开邮箱。** 仓库正文、证据文件、issue、评论、PR 正文里都不出现任何邮箱地址（已用 `grep -rInE` 复查：仓库里只有 systemd unit 名比如 `dmodprobe@drm.service` 这类误匹配，没有真实地址；上游正文里 0 个）。
