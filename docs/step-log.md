@@ -193,3 +193,15 @@ sudo modprobe ipheth   -> 建出 enu1c4i2（DOWN，手机热点未开）
 三个口全部通过；换口后 `idevicepair validate` 仍 SUCCESS。测试期间充电器没插，笔记本一直在给手机供电。
 
 注意点：这一轮 `port*/partner` 在 sysfs 里始终是空的（之前 19:38 出现过一次），所以判断"插在哪个口"可靠的办法是**看哪个控制器的 xHCI 注册了、手机挂在哪个控制器**，而不是看 partner 目录。
+
+### 10.3 把口编号对应到机身位置
+
+从 `aurora-silicon/linux` 的 `t8142-j704-usb.dtsi` 头部注释与节点 label 得到映射：
+
+| typec | 控制器 | DT ATC | DT label | 位置 |
+|---|---|---|---|---|
+| port0 | `usb@40a280000` | ATC1 | `USB-C Left-rear` | 左、靠 MagSafe |
+| port1 | `usb@402280000` | ATC0 | `USB-C Left-front` | 左、靠耳机孔 |
+| port2 | `usb@41a280000` | ATC3 | `USB-C Right` | 右 |
+
+ATC2 无连接器，经 DP→HDMI 转换器驱动 HDMI 口。用户描述的插拔顺序（左后 → 左前 → 右）与监视器记录的三段完全一致。

@@ -58,10 +58,10 @@
 | 50 | JPEG 编解码（硬件） | ⚠️ | `12-codec/encode-extra.txt` | — | `apple-jpeg` 两个节点（video12/14），输出格式 NV12/NV16/NV24/GREY；`mjpeg_vaapi` 返回 ENOSYS，**没有成功跑通编码** |
 | 51 | ProRes 编解码（硬件） | ⚠️ | `12-codec/encode.txt` | [#4094](https://github.com/aurora-silicon/linux/issues/4094) | `apple-prores` / `apple-prores-decode` 节点存在；`prores_v4l2m2m` 用 `nv12` 与 `yuv422p10le` 都返回 `Invalid argument` |
 | 52 | 硬件 scaler / 色彩转换（M2M） | ✅ | `12-codec/decode-vp9-av1.txt` | — | AV1 解码时 libva 自己选中 `/dev/video16 [Apple scaler/CSC]` 做格式转换，说明 M2M 通路实际被用到 |
-| 53 | USB-C 数据 / USB4 / Thunderbolt | ✅ | `07-wireless/usb-with-phone.txt`, `usb-topology.txt` | — | 插上手机后 xHCI 注册：Bus 001 480M root hub + 手机 `05ac:12a8`（High Speed），Bus 002 10000M root hub。**没有 partner 时总线不出现是 host 按需注册**（原先误判为故障，已撤回 linux#4499）。USB4/TB 仍未测（无坞站）（信任后 `idevicepair validate` 成功、`ideviceinfo` 读到 iPhone 17 Pro / iOS 27.2、`ipheth` 建出 `enu1c4i2`）。**三个口逐个测过，都能注册 host 并枚举手机**（port0/1/2 → `40a280000`/`402280000`/`41a280000`.usb），换口后配对仍然有效 |
+| 53 | USB-C 数据 / USB4 / Thunderbolt | ✅ | `07-wireless/usb-with-phone.txt`, `usb-topology.txt` | — | 插上手机后 xHCI 注册：Bus 001 480M root hub + 手机 `05ac:12a8`（High Speed），Bus 002 10000M root hub。**没有 partner 时总线不出现是 host 按需注册**（原先误判为故障，已撤回 linux#4499）。USB4/TB 仍未测（无坞站）（信任后 `idevicepair validate` 成功、`ideviceinfo` 读到 iPhone 17 Pro / iOS 27.2、`ipheth` 建出 `enu1c4i2`）。**三个口逐个测过，都能注册 host 并枚举手机**（typec port0=`40a280000` 左后靠 MagSafe、port1=`402280000` 左前靠耳机孔、port2=`41a280000` 右侧，位置名取自 DT 的 `USB-C Left-rear/Left-front/Right` 标签），换口后配对仍然有效 |
 | 54 | Thunderbolt PCIe 隧道（坞站/NVMe 盒） | ⬜ | — | — | 无硬件 |
 | 55 | Thunderbolt 隧道显示 | ⬜ | `07-wireless/usb-topology.txt` | — | 没有 `/sys/bus/thunderbolt`，没有 thunderbolt 模块；受 #4499 阻断 |
-| 56 | HDMI-CEC (`/dev/cec0`) | ⬜ | `07-wireless/usb-cec-typec.txt` | [#4117](https://github.com/aurora-silicon/linux/issues/4117) | 实测没有 `/dev/cec*`，但 #4117 的审计范围不含 J704，暂无覆盖本机的 tracker，所以上游板子上按“未测”记录，观测留在证据里 |
+| 56 | HDMI-CEC (`/dev/cec0`) | ⬜ | `07-wireless/usb-cec-typec.txt` | [#4117](https://github.com/aurora-silicon/linux/issues/4117) | 实测没有 `/dev/cec*`，但 #4117 的审计范围不含 J704，暂无覆盖本机的 tracker，所以上游板子上按“未测”记录，观测留在证据里。另：DT 写明 HDMI 由 ATC2 经 DP→HDMI 转换器驱动（ATC2 无连接器） |
 | 57 | SDXC 读卡器 | ⬜ | — | — | 无 SD 卡 |
 | 58 | AOP 传感器（环境光/色温/开合角/加速度/陀螺仪） | ⚠️ | `09-smc-power/diag-sensors.txt`, `01-machine/status.txt` | [#4110](https://github.com/aurora-silicon/linux/issues/4110) | 环境光 869 lux、色温 4017 K、开合角 117° 正常；**加速度计/陀螺仪设备树里没有节点**（内核有驱动） |
 | 59 | 键盘背光 | ✅ | `08-input/kbd-backlight-test.txt` | — | `/sys/class/leds/kbd_backlight`，max 255；0/128/255 写入生效 |

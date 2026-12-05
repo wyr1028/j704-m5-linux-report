@@ -142,3 +142,25 @@ enu1c4i2  DOWN
 
 - `evidence/07-wireless/typec-three-ports.txt`（逐秒状态表与结论）
 - `evidence/07-wireless/phone-data-path.txt`（配对与 `ideviceinfo`）
+
+## 三个口到底对应机器哪一侧（从内核 DT 读出来的）
+
+`arch/arm64/boot/dts/apple/t8142-j704-usb.dtsi` 开头写着：
+
+```
+* Type-C ports: left-front (ATC0) and left-rear (ATC1) on nub SPMI A0,
+* right (ATC3) on nub SPMI A1. ATC2 has no connector: it drives the HDMI
+* port through a DisplayPort to HDMI converter.
+```
+
+节点标签与控制器地址：
+
+| 我们的编号 | 控制器 | DT 里的 ATC | DT 里的 label | 机身位置 |
+|---|---|---|---|---|
+| typec `port0` | `usb@40a280000` (dwc3_1) | ATC1 | `USB-C Left-rear` | 左侧靠 **MagSafe** 那个 |
+| typec `port1` | `usb@402280000` (dwc3_0) | ATC0 | `USB-C Left-front` | 左侧靠 **耳机孔** 那个 |
+| typec `port2` | `usb@41a280000` (dwc3_3) | ATC3 | `USB-C Right` | **右侧**那个 |
+
+另外 ATC2 **没有连接器**，它通过 DisplayPort→HDMI 转换器驱动 HDMI 口——这解释了为什么 HDMI 走的是 DCP 那条路，而不是 USB-C 的 ATC 通路。
+
+对照本次插拔顺序（先左后=port0、再左前=port1、最后右=port2），三段的实测时间与位置完全对应，结论不变：**三个口都能用**。
