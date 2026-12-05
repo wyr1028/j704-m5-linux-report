@@ -1,0 +1,33 @@
+=== usb-role-switch waiting_for_supplier ===
+402280000.usb-role-switch: 0
+40a280000.usb-role-switch: 0
+41a280000.usb-role-switch: 0
+
+=== typec 口 ===
+== /sys/class/typec/port0
+contaminant data_role device port0.0 port0.1 power power_operation_mode power_role preferred_role subsystem supplier:platform:40a280000.usb supplier:platform:40b000000.phy supplier:platform:506e00000.dcp supported_accessory_modes uevent usb_power_delivery_revision usb_typec_revision vconn_source waiting_for_supplier 
+  partner: (无 partner)
+  usb_power_delivery: (无)
+== /sys/class/typec/port1
+contaminant data_role device port1.0 port1.1 power power_operation_mode power_role preferred_role subsystem supplier:platform:402280000.usb supplier:platform:403000000.phy supplier:platform:506e00000.dcp supported_accessory_modes uevent usb_power_delivery_revision usb_typec_revision vconn_source waiting_for_supplier 
+  partner: (无 partner)
+  usb_power_delivery: (无)
+== /sys/class/typec/port2
+contaminant data_role device port2.0 port2.1 power power_operation_mode power_role preferred_role subsystem supplier:platform:41a280000.usb supplier:platform:41b000000.phy supported_accessory_modes uevent usb_power_delivery_revision usb_typec_revision vconn_source waiting_for_supplier 
+  partner: (无 partner)
+  usb_power_delivery: (无)
+
+=== 设备链接 consumer/supplier ===
+consumer:typec:port1
+supplier:phy:phy-403000000.phy.0
+supplier:phy:phy-403000000.phy.1
+supplier:platform:388280000.power-management:power-controller@d0
+supplier:platform:402f00000.iommu
+supplier:platform:402f80000.iommu
+
+=== dmesg 里 typec/tcpm ===
+/soc/dcp@506e00000/typec-routes/route@0: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@c/connector
+/soc/spmi@388908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/dcp@506e00000/typec-routes/route@0
+/soc/dcp@506e00000/typec-routes/route@1: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@a/connector
+/soc/spmi@388908000/usb-pd@a/connector: Fixed dependency cycle(s) with /soc/dcp@506e00000/typec-routes/route@1
+apple-dcp 3aae00000.dcp: typec_mux_set() returned: 0

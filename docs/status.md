@@ -27,7 +27,7 @@
 | 19 | Microphones（HQ 默认） | ✅ | `05-audio/mic-record.txt` | — | card0 `AppleJ704HPAI` 的 `Microphone Array` 3 s 录完，mean −73.5 dB / max −45.5 dB（环境噪声，未对着说话） |
 | 20 | Mic 合盖硬件断开 | ⬜ | — | — | 需要合盖，未做 |
 | 21 | Camera | ✅ | `06-camera/frame.jpg`, `frame-stats.txt` | — | 1280x720 MJPEG 抓帧成功，YAVG 40.8 / YMAX 255（非黑帧） |
-| 22 | 12MP Center Stage / Desk View | ⬜ | `06-camera/formats.txt` | [#4398](https://github.com/aurora-silicon/linux/issues/4398) | ISP 只暴露 NV12 抓取；全分辨率/自动构图的模式没验证 |
+| 22 | 12MP Center Stage / Desk View | ⚠️ | `06-camera/formats.txt` | [#4398](https://github.com/aurora-silicon/linux/issues/4398) | ISP 暴露 1280x720 与 1440x1080 两档 NV12 抓取（30/25/24/20/15 fps）；全分辨率、自动构图、Desk View 未验证 |
 | 23 | Wi-Fi | ✅ | `07-wireless/iw-link.txt` | — | BCM4388/6，固件 `23.10.1042.0.41.51.242`，5 GHz 关联 |
 | 24 | Wi-Fi 6 GHz 频段 | ⚠️ | `07-wireless/bands-detail.txt` | [#4371](https://github.com/aurora-silicon/linux/issues/4371)（N1，不同芯片） | `iw phy` 有 **Band 4**（6105/6115 MHz 等）；手里没有 6 GHz AP，没做关联 |
 | 25 | Bluetooth | ⚠️ | `07-wireless/bt.txt` | — | `hci_bcm4377` powered，5 个已配对设备；**测试期间没有实际连接** |
@@ -37,39 +37,39 @@
 | 29 | Touch ID 合盖禁用 | ⬜ | — | — | 依赖 27，未做 |
 | 30 | Secure Enclave（mailbox / secure storage / TRNG） | ❌ | `14-sep-touchid/sep-nodes.txt` | [#3698](https://github.com/aurora-silicon/linux/issues/3698) | 同上：M5 设备树里没有 SEP 节点，`aurora-diag` 标记 `SEP ... no SEP node in the device tree` |
 | 31 | SMC：传感器/风扇/电源键/合盖/RTC 唤醒 | ✅ | `09-smc-power/*` | — | 68 路温度、风扇 1 个（空闲 0 rpm）、power/lid 事件、macsmc-rtc 都绑定；**RTC 唤醒未单独验证** |
-| 32 | SMC 电池 + 充电 | ✅ | `09-smc-power/upower.txt` | — | 56% charging，61 循环，健康 96.3%；**充电上限（charge limit）未验证** |
+| 32 | SMC 电池 + 充电 | ✅ | `09-smc-power/upower.txt` | — | 56% charging，61 循环，健康 96.3%；`charge_control_end_threshold` 存在（当前 100），`charge_behaviour` 支持 auto/inhibit-charge/force-discharge/auto-discharge |
 | 33 | MagSafe 3 + 指示灯 | ⬜ | `09-smc-power/power-meters.txt` | — | `macsmc-ac` online；灯的颜色要人眼确认 |
-| 34 | USB-C PD（各口充电/快充/供电） | ⚠️ | `01-machine/status.txt` | — | 3 个 Type-C 口、1 个 partner、`tps6598x-source-psy` online；没有逐口测试 |
+| 34 | USB-C PD（各口充电/快充/供电） | ⚠️ | `07-wireless/usb-cec-typec.txt` | — | 3 个 Type-C 口都是 dual-role（host[/device]、source[/sink]），`tps6598x` 供电在线；**三个口都 `waiting_for_supplier`、没有 partner**，逐口快充未测 |
 | 35 | 电源配置档 | ✅ | `09-smc-power/powerprofiles.txt` | — | performance / balanced / power-saver 三档，`platform_profile` 驱动 |
-| 36 | CPU 频率伸缩 | ✅ | `10-cpu/cpufreq.txt` | — | `apple-cpufreq`：policy0 = cpu 0,7,8,9（300–4608 MHz），policy1 = cpu 1–6（300–3048 MHz），schedutil；空闲实测 3072/1992 MHz |
+| 36 | CPU 频率伸缩 | ✅ | `10-cpu/cpufreq.txt`, `cpufreq-load.txt` | — | policy0 = cpu 0,7,8,9（300–4608 MHz），policy1 = cpu 1–6（300–3048 MHz）；**满载实测两簇都爬到 4608000 / 3048000，空闲回落到 300000 / 1992000** |
 | 37 | CPU idle（深度 idle / 驻留） | ⚠️ | `10-cpu/cpuidle.txt` | — | 只有 state0/state1，**名字都是 `WFI`**，latency 1 µs —— 没有更深的簇级 idle 状态 |
-| 38 | CPU 性能计数器 | ✅ | `10-cpu/perf.txt` | — | `apple_t8142_pmu`：cpu0 与 cpu8 两个簇都能读 cycles/instructions |
+| 38 | CPU 性能计数器 | ✅ | `10-cpu/perf.txt`, `perf-all-cores.txt` | — | `apple_t8142_pmu`：**10 个核逐个都能读** cycles/instructions（cpu0 1.81M / cpu8 1.76M cycles @0.1s） |
 | 39 | Arm SME 矩阵单元 | ✅ | `10-cpu/sme-mte.txt` | — | `/proc/cpuinfo`：`sme sme2 sme2p1 smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16`；**没有实际跑 SME 代码** |
-| 40 | 内存标记（EMTE / MTE，M5+） | ⚠️ | `10-cpu/sme-mte.txt` | — | `/proc/cpuinfo` 有 `mte`；内核配置读不到（无 `/proc/config.gz`），**没有做 EMTE 行为验证** |
+| 40 | 内存标记（EMTE / MTE，M5+） | ✅ | `10-cpu/mte-support.txt` | — | 内核日志：`CPU features: detected: Memory Tagging Extension` + `Store Only MTE Tag Check` + `FAR on MTE Tag Check Fault`；保留 `mte-tag-storage`（1 GB nomap），`mte_allocate_tag_storage` 符号存在。**没有跑用户态 MTE 程序** |
 | 41 | 睡眠 s2idle + 唤醒 | ⬜ | `09-smc-power/sleep-state.txt` | — | `mem_sleep` 只有 `s2idle`；本机只挂起过 0 次，没做受控测试 |
 | 42 | Deep sleep（SoC 断电）+ 唤醒 | ⬜ | `09-smc-power/sleep-state.txt` | [#4397](https://github.com/aurora-silicon/linux/issues/4397) | 同上，未测 |
 | 43 | 重启 / 关机 / watchdog | ⬜ | — | — | 没做受控重启实验 |
 | 44 | Boot NVRAM 启动盘选择 | ⬜ | — | — | 未测试（涉及 NVRAM，谨慎） |
 | 45 | NVMe（吞吐 / TRIM / 睡眠后 flush） | ⚠️ | `11-storage/*` | — | 顺序写 15.6 GiB/s、读 10.4 GiB/s、随机写 3.4 GiB/s、随机读 2.3 GiB/s；**`fstrim` 失败**：加密层没开 `allow_discards`，`dm-0 discard_max_bytes=0`（下层 nvme 支持）。睡眠后 flush 未测 |
 | 46 | Neural Engine | ⚠️ | `12-codec/ane.txt` | — | `accel0` 存在、`ane_t6021` 绑定、compatible `apple,t8142-ane`；**没有跑推理** |
-| 47 | 视频解码（AVD：H264/HEVC/VP9） | ✅ | `12-codec/decode-vaapi.txt` | — | `libva-v4l2request: decoding h264 via /dev/video15 [avd]`，0.12 s 完成 120 帧 |
-| 48 | AV1 硬件解码 | ⚠️ | `12-codec/vainfo.txt` | — | vainfo 列出 `VAProfileAV1Profile0 : VAEntrypointVLD`；**没解码过 AV1 流** |
+| 47 | 视频解码（AVD：H264/HEVC/VP9） | ✅ | `12-codec/decode-vaapi.txt`, `decode-vp9-av1.txt` | — | H264、VP9 都走 `decoding ... via /dev/video15 [avd]` |
+| 48 | AV1 硬件解码 | ✅ | `12-codec/decode-vp9-av1.txt` | — | `decoding av1 via /dev/video15 [avd]`，用 libaom 生成的 640x360 码流解成功 |
 | 49 | 视频编码（AVE：H264/HEVC）+ MCTF | ✅ | `12-codec/encode.txt` | — | `h264_v4l2m2m` / `hevc_v4l2m2m` 各产出 1.0 MB @720p60，`ffprobe` 读回正常；MCTF 未单独验证 |
 | 50 | JPEG 编解码（硬件） | ⚠️ | `12-codec/encode-extra.txt` | — | `apple-jpeg` 两个节点（video12/14），输出格式 NV12/NV16/NV24/GREY；`mjpeg_vaapi` 返回 ENOSYS，**没有成功跑通编码** |
 | 51 | ProRes 编解码（硬件） | ⚠️ | `12-codec/encode.txt` | [#4094](https://github.com/aurora-silicon/linux/issues/4094) | `apple-prores` / `apple-prores-decode` 节点存在；`prores_v4l2m2m` 用 `nv12` 与 `yuv422p10le` 都返回 `Invalid argument` |
-| 52 | 硬件 scaler / 色彩转换（M2M） | ⚠️ | `12-codec/encode-extra.txt` | — | `apple-scaler`（video16）设备存在，未跑实际转换 |
-| 53 | USB-C 数据 / USB4 / Thunderbolt | ⚠️ | `01-machine/check.txt` | — | `3 ports, 1 partners`，PCIe 3 个 function；没有接设备测试 |
+| 52 | 硬件 scaler / 色彩转换（M2M） | ✅ | `12-codec/decode-vp9-av1.txt` | — | AV1 解码时 libva 自己选中 `/dev/video16 [Apple scaler/CSC]` 做格式转换，说明 M2M 通路实际被用到 |
+| 53 | USB-C 数据 / USB4 / Thunderbolt | ❌ | `07-wireless/usb-topology.txt`, `usb-role-supplier.txt` | [#4499](https://github.com/aurora-silicon/linux/issues/4499) | **完全没有 USB 总线**：`lsusb` 空、`/sys/bus/usb/devices` 空、无 `/sys/class/usb_host`、无 `/sys/class/udc`；`dwc3_apple` 绑定 3 个控制器但 `usb-role-switch` 没有 role |
 | 54 | Thunderbolt PCIe 隧道（坞站/NVMe 盒） | ⬜ | — | — | 无硬件 |
-| 55 | Thunderbolt 隧道显示 | ⬜ | — | — | 无硬件 |
-| 56 | HDMI-CEC (`/dev/cec0`) | ⬜ | — | [#4117](https://github.com/aurora-silicon/linux/issues/4117) | 无 HDMI 设备 |
+| 55 | Thunderbolt 隧道显示 | ⬜ | `07-wireless/usb-topology.txt` | — | 没有 `/sys/bus/thunderbolt`，没有 thunderbolt 模块；受 #4499 阻断 |
+| 56 | HDMI-CEC (`/dev/cec0`) | ❌ | `07-wireless/usb-cec-typec.txt` | [#4117](https://github.com/aurora-silicon/linux/issues/4117) | 没有 `/dev/cec*` |
 | 57 | SDXC 读卡器 | ⬜ | — | — | 无 SD 卡 |
 | 58 | AOP 传感器（环境光/色温/开合角/加速度/陀螺仪） | ⚠️ | `09-smc-power/diag-sensors.txt`, `01-machine/status.txt` | [#4110](https://github.com/aurora-silicon/linux/issues/4110) | 环境光 869 lux、色温 4017 K、开合角 117° 正常；**加速度计/陀螺仪设备树里没有节点**（内核有驱动） |
 | 59 | 键盘背光 | ✅ | `08-input/kbd-backlight-test.txt` | — | `/sys/class/leds/kbd_backlight`，max 255；0/128/255 写入生效 |
-| 60 | 摄像头隐私指示灯 | ⬜ | — | [#4111](https://github.com/aurora-silicon/linux/issues/4111) | LED 要人眼看，未验证 |
+| 60 | 摄像头隐私指示灯 | ⬜ | `07-wireless/usb-cec-typec.txt` | [#4111](https://github.com/aurora-silicon/linux/issues/4111) | `/sys/class/leds/` 里没有任何 camera indicator 设备；灯是否物理点亮要人眼看，未验证 |
 | 61 | 硬件 AES 引擎（apple-aes） | ❌ | `13-crypto/aes-bench.txt`, `aes-driver.txt` | [#4107](https://github.com/aurora-silicon/linux/issues/4107) | `/proc/crypto` 没有 `apple-aes`；实际走 `xts-aes-ce`（priority 300），aes-xts-256 2950/2995 MiB/s |
 | 62 | NFC（Stockholm SPMI） | ⬜ | — | [#4112](https://github.com/aurora-silicon/linux/issues/4112) | 没有 NFC 节点；未验证 |
 | 63 | CPU 识别（CPU-X） | ✅ | `10-cpu/cpu-x.txt`, `lscpu.txt` | — | 10 核（4P@4608 + 6E@3048），簇与最大频率可读 |
 | 64 | Geekbench 6 CPU | ⬜ | — | — | Preview 版会强制上传结果，本机没做（需要人决定是否公开分数） |
 | 65 | Geekbench 6 GPU（Vulkan/OpenCL） | ⬜ | — | — | 同上；OpenCL 需要 rusticl |
 
-统计：✅ 19 · ⚠️ 17 · ❌ 4 · ⬜ 25 · ➖ 0
+统计：✅ 22 · ⚠️ 14 · ❌ 6 · ⬜ 23 · ➖ 0 （65 行）

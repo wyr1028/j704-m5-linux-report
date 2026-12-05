@@ -1,0 +1,7 @@
+=== AV1 硬件解码（libaom 生成码流） ===
+-rw-r--r-- 1 wyr wyr 113240 Dec  5 19:13 /tmp/t_av1.mkv
+libva-v4l2request: detected 1 stateful V4L2 encoder
+libva-v4l2request: detected format converter /dev/video16 [Apple scaler/CSC]
+libva-v4l2request: decoding av1 via /dev/video15 [avd] (media /dev/media0)
+libva-v4l2request: surface 0x04000000 was exported before its first decode; decoding into client-exported dma-bufs
+libva-v4l2request: using CAPTURE format NV12 (640x368)

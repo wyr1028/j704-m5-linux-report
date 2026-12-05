@@ -1,0 +1,40 @@
+=== atc 驱动/设备 ===
+/sys/bus/platform/drivers/apple-watchdog
+/sys/bus/platform/drivers/phy-apple-atc
+/sys/bus/platform/devices/403000000.phy
+/sys/bus/platform/devices/40b000000.phy
+/sys/bus/platform/devices/413000000.phy
+/sys/bus/platform/devices/41b000000.phy
+
+=== dmesg atc ===
+hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+/soc/phy@403000000: Fixed dependency cycle(s) with /soc/usb@402280000
+/soc/phy@403000000: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@c/connector
+/soc/spmi@388908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/phy@403000000
+/soc/usb@402280000: Fixed dependency cycle(s) with /soc/phy@403000000
+/soc/phy@40b000000: Fixed dependency cycle(s) with /soc/usb@40a280000
+/soc/phy@40b000000: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@a/connector
+/soc/spmi@388908000/usb-pd@a/connector: Fixed dependency cycle(s) with /soc/phy@40b000000
+
+=== 内核配置 usb ===
+/soc/dcp@506e00000/typec-routes/route@0: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@c/connector
+/soc/spmi@388908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/dcp@506e00000/typec-routes/route@0
+/soc/usb@402280000: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@c/connector
+/soc/phy@403000000: Fixed dependency cycle(s) with /soc/usb@402280000
+/soc/phy@403000000: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@c/connector
+/soc/spmi@388908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/phy@403000000
+/soc/usb@402280000: Fixed dependency cycle(s) with /soc/phy@403000000
+/soc/spmi@388908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/usb@402280000
+
+=== 模块 ===
+dwc3_apple             81920  3
+xhci_plat_hcd          65536  0
+phy_apple_t6040_usb2   131072  1 dwc3_apple
+dwc3                  180224  1 dwc3_apple
+udc_core              114688  1 dwc3
+phy_apple_atc         229376  34 dwc3_apple
+
+=== /sys/class/typec 口状态 ===
+== /sys/class/typec/port0: data_role=host [device]  power_role=source [sink] 
+== /sys/class/typec/port1: data_role=host [device]  power_role=source [sink] 
+== /sys/class/typec/port2: data_role=host [device]  power_role=source [sink] 

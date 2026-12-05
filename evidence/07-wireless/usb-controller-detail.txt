@@ -1,0 +1,36 @@
+=== 控制器下的子设备 ===
+consumer:typec:port1
+driver
+driver_override
+iommu
+iommu_group
+modalias
+of_node
+power
+subsystem
+supplier:phy:phy-403000000.phy.0
+supplier:phy:phy-403000000.phy.1
+supplier:platform:388280000.power-management:power-controller@d0
+supplier:platform:402f00000.iommu
+supplier:platform:402f80000.iommu
+uevent
+usb_role
+wakeup
+
+=== dr_mode / role ===
+
+=== of_node 状态 ===
+
+=== 摄像头 ISP 最大分辨率 ===
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+		Size: Discrete 1280x720
+			Interval: Discrete 0.033s (30.000 fps)
+			Interval: Discrete 0.040s (25.000 fps)
+			Interval: Discrete 0.042s (24.000 fps)
+			Interval: Discrete 0.050s (20.000 fps)
+			Interval: Discrete 0.067s (15.000 fps)
+		Size: Discrete 1440x1080
+			Interval: Discrete 0.033s (30.000 fps)

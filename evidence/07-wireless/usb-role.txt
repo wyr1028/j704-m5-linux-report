@@ -1,0 +1,6 @@
+=== usb_role ===
+402280000.usb usb_role=40a280000.usb usb_role=41a280000.usb usb_role=
+=== role 相关 sysfs ===
+402280000.usb-role-switch
+40a280000.usb-role-switch
+41a280000.usb-role-switch

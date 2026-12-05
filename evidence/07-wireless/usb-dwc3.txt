@@ -1,0 +1,31 @@
+=== dwc3-apple 驱动绑定了谁 ===
+total 0
+lrwxrwxrwx 1 root root     0 Dec  5 18:57 402280000.usb -> ../../../../devices/platform/soc/402280000.usb
+lrwxrwxrwx 1 root root     0 Dec  5 18:57 40a280000.usb -> ../../../../devices/platform/soc/40a280000.usb
+lrwxrwxrwx 1 root root     0 Dec  5 18:57 41a280000.usb -> ../../../../devices/platform/soc/41a280000.usb
+--w------- 1 root root 16384 Dec  5 18:57 bind
+lrwxrwxrwx 1 root root     0 Dec  5 18:10 module -> ../../../../module/dwc3_apple
+--w------- 1 root root 16384 Dec  5 18:57 uevent
+--w------- 1 root root 16384 Dec  5 18:57 unbind
+
+=== 未探测成功(deferred)的设备 ===
+
+=== usb 节点状态 ===
+== /sys/bus/platform/devices/usb@*
+  (无 driver 绑定)
+
+=== dwc3/xhci 日志 ===
+/soc/usb@402280000: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@c/connector
+/soc/phy@403000000: Fixed dependency cycle(s) with /soc/usb@402280000
+/soc/usb@402280000: Fixed dependency cycle(s) with /soc/phy@403000000
+/soc/spmi@388908000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/usb@402280000
+/soc/usb@40a280000: Fixed dependency cycle(s) with /soc/spmi@388908000/usb-pd@a/connector
+/soc/phy@40b000000: Fixed dependency cycle(s) with /soc/usb@40a280000
+/soc/usb@40a280000: Fixed dependency cycle(s) with /soc/phy@40b000000
+/soc/spmi@388908000/usb-pd@a/connector: Fixed dependency cycle(s) with /soc/usb@40a280000
+/soc/usb@41a280000: Fixed dependency cycle(s) with /soc/spmi@388a08000/usb-pd@c/connector
+/soc/phy@41b000000: Fixed dependency cycle(s) with /soc/usb@41a280000
+/soc/usb@41a280000: Fixed dependency cycle(s) with /soc/phy@41b000000
+/soc/spmi@388a08000/usb-pd@c/connector: Fixed dependency cycle(s) with /soc/usb@41a280000
+
+=== 内核 cmdline 里是否有 usb 相关 ===

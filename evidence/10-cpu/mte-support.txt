@@ -1,0 +1,13 @@
+=== MTE 内核支持 ===
+59
+0000000000000000 T mte_allocate_tag_storage
+
+=== dmesg 里的 MTE/tag ===
+OF: reserved mem: 0x000001078e200000..0x00000107ce0dbfff (1047408 KiB) nomap non-reusable mte-tag-storage@1078e200000
+CPU features: detected: Memory Tagging Extension
+CPU features: detected: Store Only MTE Tag Check
+CPU features: detected: FAR on MTE Tag Check Fault
+
+=== chosen 里的 mte-tag-storage ===
+-r--r--r-- 1 root root 16 Dec  5 18:57 /proc/device-tree/chosen/aurora,mte-tag-storage
+00000000: 0000 0107 8e20 0000 0000 0000 4000 0000  ..... ......@...

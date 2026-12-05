@@ -29,15 +29,17 @@
 
 ## 结论速览
 
-**能用**：内屏 3024x1964@120Hz（6 档刷新率可切）、亮度、刘海避让、HDR 开关（DCP LTM 块加载）、GPU（Vulkan 1.4 / GL 4.6，vkmark 16640）、硬件视频解码（H264 走 `/dev/video15` avd）、硬件编码（H264/HEVC）、摄像头（1280x720 抓帧）、麦克风阵列、Wi-Fi 5GHz、蓝牙适配器、键盘/触摸板、键盘背光、SMC 传感器/风扇/电池、电源三档、CPU 两簇 DVFS、perf 硬件计数器、SME/SME2 指令、NVMe（读 10.4 / 写 15.6 GiB/s）、ANE 设备绑定。
+**能用**：内屏 3024x1964@120Hz（6 档刷新率可切）、亮度、刘海避让、HDR 开关（DCP LTM 块加载）、GPU（Vulkan 1.4 / GL 4.6，vkmark 16640）、硬件解码 **H264 + VP9 + AV1**（都走 `/dev/video15` avd，AV1 解码时还自动用上 scaler）、硬件编码 H264/HEVC、摄像头（1280x720 / 1440x1080 抓帧）、麦克风阵列、Wi-Fi 5GHz、蓝牙适配器、键盘/触摸板、键盘背光、SMC 传感器/风扇/电池（含充电上限接口）、电源三档、CPU 两簇 DVFS（满载 4608/3048，空闲 300/1992）、perf 十核全通、**SME/SME2 指令、MTE 内核检测到并保留 tag storage**、NVMe（读 10.4 / 写 15.6 GiB/s）、CPU-X。
 
-**不行 / 未通**：Touch ID 与 SEP（M5 设备树里没有 SEP 节点，`aurora-touchid-setup` 直接 failed）、专用 AES 引擎（没有 `apple-aes` 驱动，走 ARM CE）、内置扬声器（`speakerguardd` 被 mask，内核锁着）、ProRes 编码（`prores_v4l2m2m` EINVAL）、TRIM（加密根分区没有 `allow_discards`）、6 GHz 频段未实测关联（phy 有 Band 4）、深度 idle（只有 WFI）、VRR 无法从 KWin 打开。
+**不行**：Touch ID 与 SEP（M5 设备树里没有 SEP 节点，`aurora-touchid-setup` 直接 failed）、专用 AES 引擎（没有 `apple-aes` 驱动，走 ARM CE）、**USB 总线完全没有枚举**（`lsusb` 空、无 `usb_host`/`udc`，所以 USB-C 数据/雷电全部不可用）、HDMI-CEC（无 `/dev/cec*`）、安装器默认引导（只起 1 个 CPU）。
+
+**部分**：内置扬声器（`speakerguardd` 被 mask，内核锁着）、ProRes 编码（`prores_v4l2m2m` EINVAL）、TRIM（加密根分区没有 `allow_discards`）、6 GHz 未实测关联（phy 有 Band 4）、深度 idle（只有 WFI）、VRR（驱动 `vrr_capable=1`，KWin 6.8.2 没有开关）、JPEG 编码、Center Stage 全分辨率。
 
 **没条件测**：外接屏 / HDMI / MagSafe LED / SD 卡 / 高阻耳机 / 雷电扩展坞 / 睡眠唤醒 / 12MP Center Stage 全分辨率。
 
 ## 上游提交
 
-- 新 issue：[linux#4496](https://github.com/aurora-silicon/linux/issues/4496)（Touch ID/SEP setup 不跳过）
+- 新 issue：[linux#4496](https://github.com/aurora-silicon/linux/issues/4496)（Touch ID/SEP setup 不跳过）、[linux#4499](https://github.com/aurora-silicon/linux/issues/4499)（没有任何 USB 总线）
 - 数据点评论：[#4107](https://github.com/aurora-silicon/linux/issues/4107#issuecomment-7437007115)（AES）、[#4094](https://github.com/aurora-silicon/linux/issues/4094#issuecomment-7437007470)（媒体引擎）、[#4110](https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7437007898)（AOP 传感器）、[#1633](https://github.com/aurora-silicon/linux/issues/1633#issuecomment-7437008316)（内屏模式）
 - 验证板 PR：[hardware-validation#6](https://github.com/aurora-silicon/hardware-validation/pull/6)（39 行 + 认领 board）
 

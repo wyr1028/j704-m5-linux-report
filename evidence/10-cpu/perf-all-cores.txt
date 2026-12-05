@@ -1,0 +1,11 @@
+=== perf 全部 10 核 ===
+cpu0:  1,811,544 cycles:u   7,688,097 instructions:u  
+cpu1:  2,545,103 cycles:u   7,688,105 instructions:u  
+cpu2:  2,468,531 cycles:u   7,688,102 instructions:u  
+cpu3:  2,531,489 cycles:u   7,688,098 instructions:u  
+cpu4:  2,540,638 cycles:u   7,688,122 instructions:u  
+cpu5:  2,587,443 cycles:u   7,688,079 instructions:u  
+cpu6:  2,589,755 cycles:u   7,688,098 instructions:u  
+cpu7:  1,790,521 cycles:u   7,688,097 instructions:u  
+cpu8:  1,758,549 cycles:u   7,688,097 instructions:u  
+cpu9:  1,833,424 cycles:u   7,688,097 instructions:u  

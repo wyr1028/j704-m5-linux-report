@@ -1,0 +1,15 @@
+=== /sys/bus/usb/devices ===
+total 0
+
+=== /dev/bus/usb ===
+(不存在)
+
+=== dmesg usb 控制器 ===
+
+=== DT 里的 usb 节点 ===
+
+=== aurora-diag status 相关 ===
+  WORKS    SMC                            yes      yes      -                    5/5 bound (macsmc, macsmc-gpio, macsmc-hwmon, macsmc-reboot, macsmc-rtc)
+  WORKS    notch                          yes      yes      -                    notch 74 px (apple,notch-height), appledrm show_notch=None
+  WORKS    ALSA cards                     yes      yes      -                    AppleJ704HPAI, AppleJ704, HDMI, USBC
+  WORKS    lid switch                     yes      yes      -                    Apple SMC power/lid events: state unreadable (Permission denied)

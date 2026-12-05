@@ -7,6 +7,7 @@
 | 位置 | 标题 | 内容 |
 |---|---|---|
 | [linux#4496](https://github.com/aurora-silicon/linux/issues/4496) | `apple_sep: aurora-touchid-setup fails on T8142-J704 (M5) where the SEP node and device identity are absent` | 本机无 SEP 节点、无设备身份（`chosen` 里没有任何身份属性），`aurora-touchid-setup` 每次启动退出码 2，应该在无 SEP 的板子上跳过；附带 `pam_fprintd` 的副作用日志 |
+| [linux#4499](https://github.com/aurora-silicon/linux/issues/4499) | `usb: T8142-J704 enumerates no USB bus (dwc3_apple binds three controllers, no xhci HCD or UDC)` | 三个控制器都绑到 `dwc3_apple`，但 `usb-role-switch` 没有 role、没有 `usb_host`/`udc`、`lsusb` 空；同时 `usb@* ↔ phy@* ↔ usb-pd@*/connector ↔ dcp/typec-routes` 之间全是 `Fixed dependency cycle(s)` |
 
 ## 2. 在已有 issue 下补数据点
 
@@ -15,13 +16,15 @@
 | [linux#4107](https://github.com/aurora-silicon/linux/issues/4107#issuecomment-7437007115) — `apple-aes: enable T6050 and T8142-J704` | `/proc/crypto` 无 `apple-aes`，实际走 `xts-aes-ce`（priority 300），aes-xts-256 2950/2995 MiB/s。这条 issue 落地后本机是可复测的 J704 用例 |
 | [linux#4094](https://github.com/aurora-silicon/linux/issues/4094#issuecomment-7437007470) — 媒体引擎各行 | J704 上 AVD 解码正常、AVE 的 h264/hevc 编码正常；ProRes `EINVAL`；JPEG 节点在但 `mjpeg_vaapi` 返回 `ENOSYS`；scaler 未跑 |
 | [linux#4110](https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7437007898) — M5 家族 AOP accel/gyro DT 节点 | 环境光 869 lux、色温 4017 K、开合角 117° 正常；accel/gyro 节点确实缺失 |
-| [linux#1633](https://github.com/aurora-silicon/linux/issues/1633#issuecomment-7437008316) — 14.7 内屏只有一个模式 | 反向数据点：本机 mini-LED 内屏有 6 档模式（120/60/59.94/50/48/47.95），120↔60 往返切换无 DCP assert；VRR 是另一个独立缺口 |
+| [linux#1633](https://github.com/aurora-silicon/linux/issues/1633#issuecomment-7437008316) — 14.7 内屏只有一个模式 | 反向数据点：本机 mini-LED 内屏有 6 档模式（120/60/59.94/50/48/47.95），120↔60 往返切换无 DCP assert；`modetest` 显示该 connector 的 `vrr_capable=1`、`max bpc=12`，但 KWin 6.8.2 没有设置入口 |
+| [linux#4117](https://github.com/aurora-silicon/linux/issues/4117#issuecomment-7437069124) — HDMI-CEC connector-type | 本机没有 `/dev/cec*`；并提示 USB 侧同样卡在 devlink 循环里（#4499），可能要一起看 |
+| [linux#4111](https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7437069446) — 摄像头隐私指示灯 | `/sys/class/leds/` 里没有任何 camera indicator 设备；而 ISP 是绑定的、能抓帧，缺的只是指示灯那一段 |
 
 ## 3. 硬件验证板 PR
 
 | 位置 | 内容 |
 |---|---|
-| [hardware-validation#6](https://github.com/aurora-silicon/hardware-validation/pull/6) | `j704: 39 rows from a first validation pass on linux-aurora 7.3.0-1-53`：填 39 行（19 ✅ / 16 ⚠️ / 4 ❌），并把 `boards.yml` 的 `tester` 设为 `wyr1028`。每行都带本仓库的公开证据链接、内核版本、aura 版本 |
+| [hardware-validation#6](https://github.com/aurora-silicon/hardware-validation/pull/6) | `j704: first validation pass on linux-aurora 7.3.0-1-53 / aura 1.0.0b19`：填 **41 行（22 ✅ / 13 ⚠️ / 6 ❌）**，并把 `boards.yml` 的 `tester` 设为 `wyr1028`。每行都带本仓库的公开证据链接、内核版本、aura 版本；`tools/hv check` 通过 |
 
 ## 4. 有意没有提交的
 

@@ -1,0 +1,53 @@
+=== DT 顶层（全部） ===
+#address-cells
+aliases
+audio-controller-1
+audio-controller-2
+bootstage
+chassis-type
+chosen
+clock-dcpext-firmware-369
+clock-dcpext-firmware-372
+clock-dcpext-firmware-432
+clock-dcpext-firmware-433
+clock-dcp-firmware-431
+clock-dcp-firmware-585
+clock-qspi
+clock-ref
+compatible
+cpus
+display-subsystem
+interrupt-parent
+led-controller
+memory@10000000000
+model
+name
+opp-table-0
+opp-table-1
+opp-table-gpu
+pcie@1cb0000000
+pmu
+reserved-memory
+serial-number
+#size-cells
+smbios
+soc
+sound
+timer
+
+=== soc 下含 usb/atc 的节点 ===
+phy@403000000
+phy@40b000000
+phy@413000000
+phy@41b000000
+secure-watchdog@5d82b0000
+usb@402280000
+usb@40a280000
+usb@41a280000
+watchdog@3882b0000
+
+=== soc 节点总数 ===
+139
+
+=== 全部含 usb 字样的节点 ===
+(以上为空即无 USB 节点)

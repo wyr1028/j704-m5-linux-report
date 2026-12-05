@@ -1,0 +1,15 @@
+=== UDC (peripheral mode) ===
+
+=== xhci HCD ===
+bind
+module
+uevent
+unbind
+(无 usb_host class)
+
+=== dwc3 相关 dmesg 全文 ===
+
+=== role switch ===
+/sys/class/typec/port0 data_role=host [device] 
+/sys/class/typec/port1 data_role=host [device] 
+/sys/class/typec/port2 data_role=host [device] 

@@ -1,0 +1,11 @@
+=== 当前 usb_role ===
+/sys/class/usb_role/*/role = cat: '/sys/class/usb_role/*/role': No such file or directory
+
+=== 尝试设为 host ===
+--- 结果 ---
+/sys/class/usb_role/*/role = cat: '/sys/class/usb_role/*/role': No such file or directory
+
+=== usb 总线 ===
+(空=仍无 USB 总线)
+
+=== dmesg ===
