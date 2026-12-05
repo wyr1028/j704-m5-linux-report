@@ -1,0 +1,46 @@
+=== 用户音频服务 ===
+● pipewire.service - PipeWire Multimedia Service
+     Active: active (running) since Sat 2026-12-05 19:28:55 CST; 17s ago
+● pipewire-pulse.service - PipeWire PulseAudio
+     Active: active (running) since Sat 2026-12-05 19:28:55 CST; 17s ago
+● wireplumber.service - Multimedia Service Session Manager
+     Active: active (running) since Sat 2026-12-05 19:28:55 CST; 17s ago
+
+=== speakerguardd 单元 ===
+● speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; disabled; preset: disabled)
+     Active: active (running) since Sat 2026-12-05 19:29:08 CST; 5s ago
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2-seat.service; static)
+     Active: inactive (dead) (Result: exec-condition) since Sat 2026-12-05 18:10:45 CST; 1h 18min ago
+
+=== aurora-diag audio ===
+speaker.speakerguardd-v2.service                 active                   
+speaker.speakerguardd.service                    inactive                 
+speaker.speakersafetyd.service                   inactive                 
+speaker.speakerguardd-v2.graph.result            pass                     
+speaker.speakerguardd-v2.graph.digest            f1b7696577decd34e55b0847882ba13fb87d49438f93dcf408e75aa76... 
+speaker.speakerguardd-v2.graph.changed_us        4726482403               
+speaker.speakerguardd-v2.graph.voicing_pre       true                     
+speaker.speakerguardd-v2.session.1000.links      1                        
+speaker.speakerguardd-v2.session.1000.carrier    1                        
+speaker.speakerguardd-v2.session.1000.wiring     cbba18ec53f0a442         
+speaker.speakerguardd-v2.session.1000.amps       0                        
+alsa.AppleJ704HPAI.card                          0                        
+alsa.AppleJ704.card                              1                        
+alsa.AppleJ704.Headphone_Jack                  w off                      numid=1 CARD
+alsa.AppleJ704.Headset_Mic_Jack                w off                      numid=2 CARD
+alsa.AppleJ704.Headphone_Switch                w on                       numid=41 MIXER
+alsa.AppleJ704.Headphone_Playback_Mux          w 0                        numid=50 MIXER
+alsa.AppleJ704.Headset_Mic_Switch              w off                      numid=42 MIXER
+alsa.AppleJ704.Jack_ADC_HPF_Switch             w off                      numid=8 MIXER
+alsa.AppleJ704.Jack_ADC_PGA_Capture_Volume     w 0                        numid=5 MIXER
+alsa.AppleJ704.Jack_ADC_Preamp_Capture_Volume  w 0                        numid=4 MIXER
+alsa.AppleJ704.Jack_ADC_WNF_Switch             w off                      numid=6 MIXER
+alsa.AppleJ704.Jack_DAC_Playback_Volume        w 209,209                  numid=3 MIXER
+alsa.AppleJ704.Jack_DACA_Select                w 2                        numid=51 MIXER
+alsa.AppleJ704.Jack_DACB_Select                w 3                        numid=52 MIXER
+alsa.AppleJ704.Jack_HPF_Corner_Frequency       w 0                        numid=9 MIXER
+alsa.AppleJ704.Jack_SDOUT1_Select              w 1                        numid=53 MIXER
+alsa.AppleJ704.Jack_WNF_Corner_Frequency       w 0                        numid=7 MIXER
+alsa.AppleJ704.Left_Tweeter_Amp_Fault_Status   w 0,0,0                    numid=34 MIXER
+alsa.AppleJ704.Left_Tweeter_Amp_Gain_Volume    w 15                       numid=31 MIXER

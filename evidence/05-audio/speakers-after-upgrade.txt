@@ -1,0 +1,23 @@
+=== 接口与守护进程 ===
+v2
+● speakerguardd-v2.service - Speaker protection supervisor (in-graph, macOS-parity)
+     Loaded: loaded (/usr/lib/systemd/system/speakerguardd-v2.service; disabled; preset: disabled)
+     Active: active (running) since Sat 2026-12-05 19:29:08 CST; 2s ago
+ Invocation: d69f11b09c3646ffbf9eb861c009d114
+       Docs: https://github.com/aurora-silicon/speakerguardd/tree/v2
+    Process: 32586 ExecCondition=/usr/lib/speakerguardd-v2/speakerguardd-gate v2 (code=exited, status=0/SUCCESS)
+    Process: 32591 ExecStartPre=/usr/lib/speakerguardd-v2/speakerguardd-gate interface (code=exited, status=0/SUCCESS)
+   Main PID: 32596 (speakerguardd)
+
+=== 内核互锁状态 ===
+amixer: Cannot find the given element from control sysdefault:0
+
+
+=== 音频 sink ===
+ ├─ Sinks:
+ │      38. MacBook Pro J704 speaker protection hold (no device) [vol: 1.00]
+ │  
+ ├─ Sources:
+ ├─ Sinks:
+ │  
+ ├─ Sources:

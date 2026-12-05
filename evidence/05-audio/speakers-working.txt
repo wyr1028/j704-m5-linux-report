@@ -1,0 +1,23 @@
+=== 声音恢复后的状态（2026-12-05 19:3x）===
+interface: v2
+active
+speaker.speakerguardd-v2.service                 active                   
+speaker.speakerguardd.service                    inactive                 
+speaker.speakersafetyd.service                   inactive                 
+speaker.speakerguardd-v2.graph.result            pass                     
+speaker.speakerguardd-v2.graph.digest            f1b7696577decd34e55b0847882ba13fb87d49438f93dcf408e75aa76... 
+speaker.speakerguardd-v2.graph.changed_us        4726482403               
+speaker.speakerguardd-v2.graph.voicing_pre       true                     
+speaker.speakerguardd-v2.session.1000.links      1                        
+
+=== 默认 sink 与音量 ===
+ ├─ Sinks:
+ │      38. MacBook Pro J704 speaker protection hold (no device) [vol: 1.00]
+ │     255. Headphones                          [vol: 0.40]
+ │  
+ ├─ Sources:
+ ├─ Sinks:
+
+=== 实测：1 kHz 播放 + 内置麦克风回录 ===
+静音基线 max: max_volume: -26.2 dB
+播放时   max: max_volume: -25.4 dB

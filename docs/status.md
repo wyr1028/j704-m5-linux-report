@@ -21,7 +21,7 @@
 | 13 | GPU full clocks + GL/Vulkan | ✅ | `04-gpu/*`, `15-bench/*` | — | Vulkan 1.4.363 Borealis（Honeykrisp 派生）、GL 4.6 core/compat、GLES 3.2；vkmark 16640 |
 | 14 | GPU 光追 + mesh shading | ✅ | `04-gpu/vulkan-ray-mesh.txt` | — | `VK_KHR_ray_query` rev 1、`VK_KHR_acceleration_structure` rev 13、`VK_EXT_mesh_shader` rev 1 都已公开；**只验证扩展暴露，没跑实际 payload** |
 | 15 | GPU Neural Accelerators（每核矩阵单元） | ⬜ | — | — | 没有可用的用户态负载 |
-| 16 | Speakers (speakerguardd v2) | ⚠️ | `05-audio/speakerguardd.txt` | [omarchy-aurora#10](https://github.com/aurora-silicon/omarchy-aurora/issues/10), [speakerguardd#274](https://github.com/aurora-silicon/speakerguardd/issues/274) | `speakerguardd-v2 1.0.0alpha.2-20` 已装但 unit **被 mask**（`/etc/systemd/system/speakerguardd.service -> /dev/null`），内核互锁把扬声器锁着 |
+| 16 | Speakers (speakerguardd v2) | ✅ | `05-audio/speakers-working.txt`, `speakers-investigate.txt` | [speakerguardd#新](https://github.com/aurora-silicon/speakerguardd/issues)（CDN 探测） | 出厂时 `speakerguardd` 被 gate 拦住（`/var/lib/aurora-speaker-upgrade/interface` 不是 `v2`），内核互锁锁住扬声器。用 `aurora-speaker-upgrade`（配一个只放宽 `Accept-Ranges` 探测的 shim）切到 v2 后：`speakerguardd-v2` running、`amps 1`、默认 sink `sgv2.voicing.j704`，**实测有声音** |
 | 17 | Headphone jack | ⬜ | `05-audio/diag-audio.txt` | — | 声卡与 `Headphone Switch` 控制存在，没插耳机 |
 | 18 | High-impedance headphones（1.25/3 V RMS） | ⬜ | — | — | 无高阻耳机 |
 | 19 | Microphones（HQ 默认） | ✅ | `05-audio/mic-record.txt` | — | card0 `AppleJ704HPAI` 的 `Microphone Array` 3 s 录完，mean −73.5 dB / max −45.5 dB（环境噪声，未对着说话） |

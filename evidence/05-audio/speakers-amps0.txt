@@ -1,0 +1,52 @@
+=== 内核互锁控制 ===
+-- card 0
+-- card 1
+numid=30,iface=MIXER,name='Left Tweeter Speaker Volume'
+numid=10,iface=MIXER,name='Left Woofer 1 Speaker Volume'
+numid=20,iface=MIXER,name='Left Woofer 2 Speaker Volume'
+numid=35,iface=MIXER,name='Right Tweeter Speaker Volume'
+numid=15,iface=MIXER,name='Right Woofer 1 Speaker Volume'
+numid=25,iface=MIXER,name='Right Woofer 2 Speaker Volume'
+numid=49,iface=MIXER,name='Speaker Playback Mux'
+numid=45,iface=MIXER,name='Speaker Protection Sleeps'
+numid=43,iface=MIXER,name='Speaker Sample Rate'
+numid=40,iface=MIXER,name='Speaker Switch'
+numid=46,iface=MIXER,name='Speaker Volume Unlock'
+
+=== gate interface ===
+speakerguardd-gate: not switching the speaker interface: the upgrade did not switch this Mac to v2
+speakerguardd-gate: not starting: cannot read the upgrade's setting /var/lib/aurora-speaker-upgrade/interface as uid 1000 (the gate must run as root, ExecCondition=+...): no speaker daemon runs, the kernel's own limit holds the speakers
+
+=== session 日志 ===
+Dec 05 19:28:04 MacbookPro systemd[1254]: Starting Speaker protection session helper (speakerguardd v2)...
+Dec 05 19:28:04 MacbookPro speakerguardd-provision[32030]: speakerguardd-provision: speakerguardd v2 is not provisioned (no seat user): not starting
+Dec 05 19:28:04 MacbookPro systemd[1254]: speakerguardd-v2-session.service: Skipped due to 'exec-condition'.
+Dec 05 19:28:04 MacbookPro systemd[1254]: Condition check resulted in Speaker protection session helper (speakerguardd v2) being skipped.
+Dec 05 19:28:55 MacbookPro systemd[1254]: Starting Speaker protection session helper (speakerguardd v2)...
+Dec 05 19:28:55 MacbookPro systemd[1254]: Started Speaker protection session helper (speakerguardd v2).
+Dec 05 19:28:55 MacbookPro speakerguardd-session[32295]: speakerguardd-session: normal priority (no RLIMIT_RTPRIO or CAP_SYS_NICE)
+Dec 05 19:28:55 MacbookPro speakerguardd-session[32295]: speakerguardd-session: granted=0 links=0 carrier=0 play=0 report=unwritable
+Dec 05 19:28:56 MacbookPro speakerguardd-session[32295]: speakerguardd-session: granted=0 links=1 carrier=1 play=0 report=unwritable
+Dec 05 19:28:57 MacbookPro speakerguardd-session[32295]: speakerguardd-session: voicing volume: nothing stored, first start at 0.30
+Dec 05 19:29:00 MacbookPro speakerguardd-session[32295]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=unwritable
+Dec 05 19:29:08 MacbookPro speakerguardd-session[32295]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+Dec 05 19:29:08 MacbookPro speakerguardd-session[32295]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+Dec 05 19:29:11 MacbookPro speakerguardd-session[32295]: speakerguardd-session: granted=1 links=1 carrier=1 play=0 report=ok
+Dec 05 19:29:11 MacbookPro speakerguardd-session[32295]: speakerguardd-session: granted=0 links=1 carrier=1 play=0 report=ok
+
+=== speakerguardd 日志 ===
+Dec 05 19:29:08 MacbookPro systemd[1]: Starting Speaker protection supervisor (in-graph, macOS-parity)...
+Dec 05 19:29:08 MacbookPro speakerguardd-gate[32586]: speakerguardd-gate: starting: j704 (spp3) is gated for v2, the kernel serves both interfaces on AppleJ704 and the upgrade switched this Mac to v2: speakerguardd v2 protects the speakers
+Dec 05 19:29:08 MacbookPro speakerguardd-gate[32591]: speakerguardd-gate: 'Speaker Protection Interface' is already 'Speaker Protection' on AppleJ704
+Dec 05 19:29:08 MacbookPro speakerguardd[32596]: self-check: j704 wiring cbba18ec53f0a442 (derived), kernel 7.3.0-1-53-ARCH, params fc26ed68ad4c
+Dec 05 19:29:08 MacbookPro systemd[1]: Started Speaker protection supervisor (in-graph, macOS-parity).
+Dec 05 19:29:08 MacbookPro speakerguardd[32596]: V/I sense initialized: 12 switches enabled and read back
+Dec 05 19:29:08 MacbookPro speakerguardd[32596]: crossover declared to the kernel: true
+Dec 05 19:29:08 MacbookPro speakerguardd[32596]: j704: card 1 (AppleJ704), speaker PCM 1 "Secondary" (1 substreams), blob 0x4ad149ac at 11890 mV full scale
+Dec 05 19:29:08 MacbookPro speakerguardd[32596]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 19:29:08 MacbookPro speakerguardd[32596]: engine sense binding: none
+Dec 05 19:29:08 MacbookPro speakerguardd[32596]: engine sense binding: not bound: the unit has no LSID companion
+Dec 05 19:29:08 MacbookPro speakerguardd[32596]: protection granted
+Dec 05 19:29:11 MacbookPro speakerguardd[32596]: nothing plays: protection released, granted again when a stream starts
+Dec 05 19:29:11 MacbookPro speakerguardd[32596]: protection ready: every check holds; the protect stage idles until a stream starts
+Dec 05 19:29:12 MacbookPro speakerguardd[32596]: sense binding withdrawn

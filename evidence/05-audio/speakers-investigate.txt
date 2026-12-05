@@ -1,0 +1,70 @@
+=== speakerguardd 包内容 ===
+speakerguardd-v2 /usr/
+speakerguardd-v2 /usr/bin/
+speakerguardd-v2 /usr/bin/aurora-speaker-tuning
+speakerguardd-v2 /usr/lib/
+speakerguardd-v2 /usr/lib/lv2/
+speakerguardd-v2 /usr/lib/lv2/sgv2.lv2/
+speakerguardd-v2 /usr/lib/lv2/sgv2.lv2/libsgv2_lv2.so
+speakerguardd-v2 /usr/lib/lv2/sgv2.lv2/manifest.ttl
+speakerguardd-v2 /usr/lib/lv2/sgv2.lv2/sgv2.ttl
+speakerguardd-v2 /usr/lib/speakerguardd-v2/
+speakerguardd-v2 /usr/lib/speakerguardd-v2/gen.py
+speakerguardd-v2 /usr/lib/speakerguardd-v2/speakerguardd
+speakerguardd-v2 /usr/lib/speakerguardd-v2/speakerguardd-gate
+speakerguardd-v2 /usr/lib/speakerguardd-v2/speakerguardd-provision
+speakerguardd-v2 /usr/lib/speakerguardd-v2/speakerguardd-selfcheck
+speakerguardd-v2 /usr/lib/speakerguardd-v2/speakerguardd-session
+speakerguardd-v2 /usr/lib/speakerguardd-v2/wiring.py
+speakerguardd-v2 /usr/lib/systemd/
+speakerguardd-v2 /usr/lib/systemd/system/
+speakerguardd-v2 /usr/lib/systemd/system/multi-user.target.wants/
+
+=== 为什么被 mask ===
+lrwxrwxrwx 1 root root 9 Dec  5 00:30 /etc/systemd/system/speakerguardd.service -> /dev/null
+[   22.474191] 1028 systemd[1]: Started Follow seat0's user for speaker protection (speakerguardd v2).
+[   22.546507] 1028 systemd[1]: Starting Speaker protection provisioning (speakerguardd v2)...
+[   22.558803] 1028 systemd[1]: Starting Provision speaker protection for seat0's user (speakerguardd v2)...
+[   22.626549] 1028 speakerguardd-gate[927]: speakerguardd-gate: not starting: j704 is gated for v2 and the kernel serves both interfaces on AppleJ704, but the upgrade has not switched this Mac (/var/lib/aurora-speaker-upgrade/interface is not "v2"; aurora-speaker-upgrade run switches it): no speaker daemon runs, the kernel's own limit holds the speakers
+[   22.626935] 1028 speakerguardd-gate[889]: speakerguardd-gate: not starting: j704 is gated for v2 and the kernel serves both interfaces on AppleJ704, but the upgrade has not switched this Mac (/var/lib/aurora-speaker-upgrade/interface is not "v2"; aurora-speaker-upgrade run switches it): no speaker daemon runs, the kernel's own limit holds the speakers
+[   22.633399] 1028 systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+[   22.633572] 1028 systemd[1]: Condition check resulted in Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+[   22.633877] 1028 systemd[1]: speakerguardd-v2-provision.service: Skipped due to 'exec-condition'.
+[   22.634009] 1028 systemd[1]: Condition check resulted in Speaker protection provisioning (speakerguardd v2) being skipped.
+[   22.636750] 1028 systemd[1]: Starting Speaker wiring self-check, silent (speakerguardd v2)...
+[   22.696948] 1028 speakerguardd-gate[966]: speakerguardd-gate: not starting: j704 is gated for v2 and the kernel serves both interfaces on AppleJ704, but the upgrade has not switched this Mac (/var/lib/aurora-speaker-upgrade/interface is not "v2"; aurora-speaker-upgrade run switches it): no speaker daemon runs, the kernel's own limit holds the speakers
+[   22.703849] 1028 systemd[1]: speakerguardd-v2-selfcheck.service: Skipped due to 'exec-condition'.
+[   22.703997] 1028 systemd[1]: Condition check resulted in Speaker wiring self-check, silent (speakerguardd v2) being skipped.
+[   25.240641] 1028 systemd[1]: Starting Speaker wiring self-check, silent switch test after login (speakerguardd v2)...
+[   25.328217] 1028 systemd[1]: Starting Provision speaker protection for seat0's user (speakerguardd v2)...
+[   25.369525] 1028 speakerguardd-gate[1047]: speakerguardd-gate: not starting: j704 is gated for v2 and the kernel serves both interfaces on AppleJ704, but the upgrade has not switched this Mac (/var/lib/aurora-speaker-upgrade/interface is not "v2"; aurora-speaker-upgrade run switches it): no speaker daemon runs, the kernel's own limit holds the speakers
+[   25.371156] 1028 systemd[1]: speakerguardd-v2-switchtest.service: Skipped due to 'exec-condition'.
+[   25.371521] 1028 systemd[1]: Condition check resulted in Speaker wiring self-check, silent switch test after login (speakerguardd v2) being skipped.
+[   25.380487] 1028 systemd[1]: speakerguardd-v2-seat.service: Skipped due to 'exec-condition'.
+[   25.391202] 1028 systemd[1]: Condition check resulted in Provision speaker protection for seat0's user (speakerguardd v2) being skipped.
+
+=== speaker tuning 文件 ===
+-rw-r--r-- 1 root root 248 Dec  3 02:44 MacBook Pro J704 High-Power Audio Interface.conf
+-rw-r--r-- 1 root root  493 Dec  3 02:44 MacBook Pro J704.conf
+
+=== aurora-speaker-upgrade 状态 ===
+  speakerguardd-v2-seat.path                                                                                                                 loaded    active   waiting   Follow seat0's user for speaker protection (speakerguardd v2)
+  aurora-speaker-upgrade.service                                                                                                             loaded    inactive dead      Move the speakers to speakerguardd v2 with this Mac's own tuning
+  speakerguardd-v2-provision.service                                                                                                         loaded    inactive dead      Speaker protection provisioning (speakerguardd v2)
+  speakerguardd-v2-seat.service                                                                                                              loaded    inactive dead      Provision speaker protection for seat0's user (speakerguardd v2)
+  speakerguardd-v2-selfcheck.service                                                                                                         loaded    inactive dead      Speaker wiring self-check, silent (speakerguardd v2)
+  speakerguardd-v2-sleep.service                                                                                                             loaded    inactive dead      Speaker protection across system sleep (speakerguardd v2)
+  speakerguardd-v2-switchtest.service                                                                                                        loaded    inactive dead      Speaker wiring self-check, silent switch test after login (speakerguardd v2)
+  speakerguardd-v2.service                                                                                                                   loaded    inactive dead      Speaker protection supervisor (in-graph, macOS-parity)
+usage: aurora-speaker-upgrade [-h] [--check] [--json JSON] [--ipsw IPSW]
+                              [--no-switch] [--at-boot] [--force] [--out OUT]
+                              [--store STORE] [--adt ADT]
+                              [--installer-dir INSTALLER_DIRS]
+                              [--chosen CHOSEN] [--scratch SCRATCH] [-v]
+                              [{run,check,collect,status,interface-apply,revert}]
+
+aurora-speaker-upgrade: put this Mac's speakers on speakerguardd v2, with this
+Mac's own tuning.
+
+positional arguments:
+  {run,check,collect,status,interface-apply,revert}

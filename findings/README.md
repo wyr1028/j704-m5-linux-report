@@ -3,7 +3,7 @@
 | 文件 | 内容 | 状态 | 上游 |
 |---|---|---|---|
 | [01-touchid-sep.md](01-touchid-sep.md) | Touch ID/SEP 在 M5 上没有节点，setup 服务每次启动都失败 | ❌ | linux#3698 |
-| [02-speakers-locked.md](02-speakers-locked.md) | `speakerguardd` 被 mask → 内核互锁锁住扬声器 | ⚠️ | omarchy-aurora#10, speakerguardd#274 |
+| [02-speakers-locked.md](02-speakers-locked.md) | `speakerguardd` 被 gate 拦住 → 内核互锁锁住扬声器（**已通过 aurora-speaker-upgrade 解决**） | ✅ | omarchy-aurora#10, speakerguardd#274 |
 | [03-apple-aes.md](03-apple-aes.md) | 没有 `apple-aes`，加密走 ARM CE（2.9 GB/s） | ❌ | linux#4107 |
 | [04-prores-encode.md](04-prores-encode.md) | `prores_v4l2m2m` 打不开（EINVAL），H264/HEVC 正常 | ⚠️ | linux#4094 |
 | [05-nvme-trim.md](05-nvme-trim.md) | 加密根分区 `fstrim` 不支持；吞吐 15.6/10.4 GiB/s | ⚠️ | — |
@@ -12,3 +12,4 @@
 | [08-default-boot-1cpu.md](08-default-boot-1cpu.md) | 安装器默认引导只起 1 个 CPU，需手工 UKI | ❌ | alarm-aurora#551, linux#539 |
 | [09-vrr-not-exposed.md](09-vrr-not-exposed.md) | 内屏 6 档刷新率可切；VRR 桌面侧没有开关 | ⚠️ | linux#1633, #4405, #3107 |
 | [10-usb-not-enumerated.md](10-usb-not-enumerated.md) | 完全没有 USB 总线：dwc3 绑定但 role switch 无 role | ❌ | linux#4499 |
+| [11-speaker-upgrade-accept-ranges.md](11-speaker-upgrade-accept-ranges.md) | `aurora-speaker-upgrade` 因 CDN 不再发 `Accept-Ranges` 而拒绝；已绕过并成功 | ❌→✅ | speakerguardd |

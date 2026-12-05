@@ -1,0 +1,38 @@
+=== pw-play 直接跑 ===
+exit=0
+
+=== 播放中的流 ===
+S   ID  QUANT   RATE    WAIT    BUSY   W/Q   B/Q  ERR FORMAT           NAME 
+C   34      0      0    ---     ---   ---   ---     0                  Dummy-Driver
+C   35      0      0    ---     ---   ---   ---     0                  Freewheel-Driver
+C   36      0      0    ---     ---   ---   ---     0                  sgv2.speaker.j704
+C   37      0      0    ---     ---   ---   ---     0                  sgv2.sense.j704
+C   38      0      0    ---     ---   ---   ---     0                  sgv2.hold.j704
+C   39      0      0    ---     ---   ---   ---     0                  sgv2.mic.raw.j704
+C   47      0      0    ---     ---   ---   ---     0                  alsa_output.platform-sound.RawSpeakers
+C   48      0      0    ---     ---   ---   ---     0                  sgv2.protect.j704.out
+C   51      0      0    ---     ---   ---   ---     0                  sgv2.voicing.j704
+C   52      0      0    ---     ---   ---   ---     0                  sgv2.voicing.j704.out
+C   55      0      0    ---     ---   ---   ---     0                  sgv2.mic.j704.in
+
+=== 音频读数（sense / amp）===
+hwmon.macsmc_hwmon.curr1_input                                       0.011 A                  AC Input Current
+hwmon.macsmc_hwmon.in0_input                                         0.041 V                  Charger Input Voltage
+hwmon.macsmc_hwmon.in1_input                                         11.668 V                 Battery Voltage
+iio.aop-sensors-als-temp.in_temp_sampling_frequency                w 1 C                      
+psy.macsmc-battery.charge_term_current                               0.152 A                  
+psy.macsmc-battery.constant_charge_current_max                       7.499 A                  
+psy.macsmc-battery.constant_charge_voltage                           13.305 V                 
+psy.macsmc-battery.current_now                                       -1.115 A                 
+psy.macsmc-battery.voltage_max                                       13.309 V                 
+psy.macsmc-battery.voltage_max_design                                13.305 V                 
+psy.macsmc-battery.voltage_min                                       10.593 V                 
+psy.macsmc-battery.voltage_min_design                                9 V                      
+psy.macsmc-battery.voltage_now                                       11.674 V                 
+param.aurora.g17p_gpc_sample                                       w unreadable (Permission denied) mode 600
+param.aurora.m3_render_internal_timestamps                         w 1                        mode 644
+param.aurora.m3_render_stamp_coalesce                              w 0                        mode 644
+param.snd_soc_macaudio.please_blow_up_my_speakers                    0                        mode 644
+gpu.aurora.agx_stats.utilisation_samples                             0                        
+gpu.aurora.util                                                      0 %                      busy over the sample window
+subsys.i2c@3a5014000                                                 ok                       I2C (amps, PD controllers): bound to i2c-apple

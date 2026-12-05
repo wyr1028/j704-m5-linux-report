@@ -1,0 +1,17 @@
+=== PipeWire 播放 1 kHz 正弦（45% 音量）+ 麦克风回录 ===
+arecord: pcm_read:2285: read error: Interrupted system call
+--- pw-play ---
+--- 回录电平（基线静音时 max ≈ -45 dB）---
+[Parsed_volumedetect_0 @ 0xffff44002e10] mean_volume: -74.0 dB
+[Parsed_volumedetect_0 @ 0xffff44002e10] max_volume: -50.2 dB
+
+--- 频段能量（1 kHz 处应突出）---
+[Parsed_volumedetect_2 @ 0xfffeec0035d0] max_volume: -73.4 dB
+
+--- protection 日志 ---
+Dec 05 19:29:48 MacbookPro speakerguardd[32596]: sense binding offered: the engine's sense input is the one the self-check proved
+Dec 05 19:29:48 MacbookPro speakerguardd[32596]: protection granted
+Dec 05 19:29:48 MacbookPro speakerguardd[32596]: engine sense binding: not bound: the unit has no LSID companion
+Dec 05 19:29:51 MacbookPro speakerguardd[32596]: protection released: Observation { heartbeat_fresh: false, plugin_ok: true, links_ok: true, carrier_ok: true, pcm_owner_ok: true, pcm_state_ok: true, route_ok: true, amps_ok: true, demand: true } (pcm Some(Open { owner: 32962 }), engine beat Some(79) ms ago)
+Dec 05 19:29:51 MacbookPro speakerguardd[32596]: the engine has beaten steadily for 300 ms since the graph changed
+Dec 05 19:29:51 MacbookPro speakerguardd[32596]: protection granted
