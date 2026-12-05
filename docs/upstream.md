@@ -75,3 +75,28 @@
 | PR 正文里仍写着"USB 数据 broken、从来没有总线"，与新 USB 行（三口都能枚举）和 YAML 统计不符；要求统计对齐 YAML：21 working / 15 partial / 4 broken / 1 untested | 重写正文：USB 改成"插上数据设备时三个口都会枚举、配对跨口有效"，把"空闲时不注册"作为背景而不是故障；统计与列表改成 21/15/4/1，并逐项列出 |
 
 改完后 `pr-text.sh` 通过，并在 PR 下留了说明评论。
+
+## 7. 第三轮评审：通过（APPROVED，MERGE）
+
+| 时间 (UTC) | 机器人结论 |
+|---|---|
+| 11:27 | REQUEST_CHANGES（4 项） |
+| 11:47 | REQUEST_CHANGES（1 项：正文统计与 YAML 不符） |
+| **11:53** | **APPROVED — "Verdict: MERGE at dcc9499"** |
+
+评审原文要点（中译）：修改后的描述与 J704 的 YAML 完全一致（21 working / 15 partial / 4 broken / 1 untested）；USB-C 数据现在记录为"每个口配上数据设备即可用"，空闲观测留作背景；本地板子校验器通过，40 条证据链接全部可解析；源码 pin、仅能力探测的状态、issue 链接与之前的描述修正都保持有效。
+
+**还没合并**：`status/j704.yml` 在 main 上仍查不到，`Boards/j704.md` 还是 65 行全 ⬜，`Series/M5.md` 里 j704 那一列仍是唯一整列空白的 T8142 机型。合并需要维护者操作。
+
+已在 PR 下留话：<https://github.com/aurora-silicon/hardware-validation/pull/6#issuecomment-7437585237>。
+
+## 8. 还缺什么（不是代码，是硬件）
+
+| 想补的行 | 需要的东西 |
+|---|---|
+| `ext-display` / `ext-display-max` / `hdmi-out` / `hdmi-hfr` / `display-audio` / `hdmi-cec` | 外接显示器 + HDMI 线 |
+| `sdcard` | 一张 SD 卡 |
+| `usb4-pcie` / `tb-display-tunnel` / `egpu` | 雷电/USB4 坞站或 NVMe 盒（j316s 已在同一内核 pin 上验证 20 Gb/s） |
+| `headphones` / `headphones-hiz` | 耳机、高阻耳机 |
+| `s2idle` / `deep-sleep` / `reboot` / `nvram` | 可接受挂死风险后再做 |
+| `bench-cpu` / `bench-gpu` | Geekbench 6（Preview 版会强制公开上传成绩，需本人决定） |
