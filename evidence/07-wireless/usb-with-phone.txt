@@ -1,0 +1,48 @@
+=== 手机插上后的 USB（2026-12-05T19:38:00+08:00）===
+$ lsusb -t
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Imaging, Driver=[none], 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+
+$ lsusb -v (摘)
+Negotiated speed: High Speed (480Mbps)
+  bcdUSB               2.10
+  bDeviceClass            0 [unknown]
+  idVendor           0x05ac Apple, Inc.
+  idProduct          0x12a8 iPhone 5/5C/5S/6/SE/7/8/X/XR
+  iManufacturer           1 Apple Inc.
+  iProduct                2 iPhone
+    MaxPower              500mA
+    MaxPower              500mA
+    MaxPower              500mA
+    MaxPower              500mA
+  SuperSpeed USB Device Capability:
+
+=== 设备 sysfs ===
+== /sys/bus/usb/devices/1-1
+  speed = 480
+  bMaxPower = 500mA
+  bNumInterfaces =  1
+  idVendor = 05ac
+  idProduct = 12a8
+  product = iPhone
+  manufacturer = Apple Inc.
+== /sys/bus/usb/devices/1-1:1.0
+
+=== 接口驱动 ===
+ep_02
+ep_81
+ep_83
+
+=== 类型-C 口状态 ===
+port0: data_role=[host] device | partner=partner
+port0-partner: data_role=| partner=partner
+port1: data_role=host [device] | partner=partner
+port2: data_role=host [device] | partner=partner
+
+=== 网卡 / 供电 ===
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+wld0             UP             80:d1:ce:08:92:5f <BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+Discharging
+-2398000

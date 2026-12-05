@@ -13,3 +13,4 @@
 | [09-vrr-not-exposed.md](09-vrr-not-exposed.md) | 内屏 6 档刷新率可切；VRR 桌面侧没有开关 | ⚠️ | linux#1633, #4405, #3107 |
 | [10-usb-not-enumerated.md](10-usb-not-enumerated.md) | 完全没有 USB 总线：dwc3 绑定但 role switch 无 role | ❌ | linux#4499 |
 | [11-speaker-upgrade-accept-ranges.md](11-speaker-upgrade-accept-ranges.md) | `aurora-speaker-upgrade` 因 CDN 不再发 `Accept-Ranges` 而拒绝；已绕过并成功 | ❌→✅ | speakerguardd |
+| [12-ane-not-usable.md](12-ane-not-usable.md) | ANE：内核侧就绪，用户态没有 t8142 驱动 → 现在用不了 | ⚠️ | omarchy-ane#304 |

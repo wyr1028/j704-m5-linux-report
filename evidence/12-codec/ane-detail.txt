@@ -1,0 +1,27 @@
+=== å†…æ ¸ ANE æ—¥å¿— ===
+OF: reserved mem: 0x000001000207c000..0x000001000232bfff (2752 KiB) nomap non-reusable ane-firmware-data@1000207c000
+OF: reserved mem: 0x0000010000c44000..0x0000010000cfffff (752 KiB) nomap non-reusable ane-firmware-text@10000c44000
+apple-dart 421800000.iommu: cold ANE DART: inherited streams preserved; SID0 only
+apple-dart 421820000.iommu: cold ANE DART: inherited streams preserved; SID0 only
+apple-dart 421840000.iommu: cold ANE DART: inherited streams preserved; SID0 only
+platform 420000000.ane: Adding to iommu group 12
+watchdog: Hard watchdog permanently disabled
+apple-dcp 286e00000.dcp: panel peak luminance 1600 nits (ADT)
+apple-dcp 286e00000.dcp: panel ADT: parsed, panel node absent, dimensions 302x196 mm
+apple-dcp 286e00000.dcp: panel EDR headroom up to 16.000
+apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13519: IOMFB: panel charge parity violation [0x218309]
+apple-dcp 286e00000.dcp: no loader brightness reported; backlight starts at 300 nits without a panel change
+
+=== ANE è®¾å¤‡æ ‘å…³é”®å±žæ€§ ===
+apple,dapf-ranges = ¡f€¡f€€pè€pë€pÀ€pÀ‚f€‚f€
+apple,firmware-iovas = À
+apple,firmware-preloaded = 
+compatible = apple,t8142-ane
+interrupts = ïü
+iommus = -./
+memory-region = áâ
+memory-region-names = firmware-textfirmware-data
+name = ane
+power-domains = ,
+reg =  €p€€rv@4
+reg-names = enginepmgrpwgate

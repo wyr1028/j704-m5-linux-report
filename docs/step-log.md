@@ -139,3 +139,31 @@ PR_TITLE=... PR_BODY=... PR_CREATED=... bash /tmp/pr-text.sh
 结果：板上记录变成 `20 ✅ / 15 ⚠️ / 5 ❌ / 1 ⬜`，`tools/hv check` 与 `pr-text` 都通过，并在 PR 下回了一条说明。
 
 **冲突说明**：上游 `pre-pr-checklist` 把 no AI attribution 列为硬规则，所以 PR 正文里关于"英文由助手润色"的那句被要求删除；issue 和评论里的身份说明（不含工具名）保留。
+
+## 10. USB 判断修正（同日 19:38）
+
+用户插上手机后复查，发现总线正常出现：
+
+```
+lsusb -t   -> Bus 001 xhci-hcd 480M root hub + Dev 002 05ac:12a8 (Imaging)
+              Bus 002 xhci-hcd 10000M root hub
+```
+
+结论修正：**host 侧是按需注册**，没有 data-role partner 时不注册，之前几次检查只插着充电线，因此误判。处理：
+
+```bash
+# 撤回上游报告
+gh issue comment 4499 --repo aurora-silicon/linux --body-file c4499.md   # 更正说明
+gh issue close   4499 --repo aurora-silicon/linux --reason 'not planned'
+
+# 板子上 usb 行 broken -> working
+python3 tools/hv set j704 usb working --evidence .../usb-with-phone.txt --note "..."
+
+# usbmuxd 拿不到设备节点权限：补 udev 规则
+sudo install -m644 scripts/40-usbmuxd-access.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+sudo udevadm trigger --subsystem-match=usb --action=change
+sudo systemctl restart usbmuxd
+# -> /dev/bus/usb/001/002  crw-rw----+ usbmux usbmux；idevice_id -l 列出手机
+# -> idevicepair pair 目前停在手机上的"信任此电脑"对话框，需要人点
+```

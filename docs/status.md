@@ -51,14 +51,14 @@
 | 43 | 重启 / 关机 / watchdog | ⬜ | — | — | 没做受控重启实验 |
 | 44 | Boot NVRAM 启动盘选择 | ⬜ | — | — | 未测试（涉及 NVRAM，谨慎） |
 | 45 | NVMe（吞吐 / TRIM / 睡眠后 flush） | ⚠️ | `11-storage/*` | — | 顺序写 15.6 GiB/s、读 10.4 GiB/s、随机写 3.4 GiB/s、随机读 2.3 GiB/s；**`fstrim` 失败**：加密层没开 `allow_discards`，`dm-0 discard_max_bytes=0`（下层 nvme 支持）。睡眠后 flush 未测 |
-| 46 | Neural Engine | ⚠️ | `12-codec/ane.txt` | — | `accel0` 存在、`ane_t6021` 绑定、compatible `apple,t8142-ane`；**没有跑推理** |
+| 46 | Neural Engine | ⚠️ | `12-codec/ane-usability.txt`, `ane.txt` | — | 内核侧就绪（`/dev/accel/accel0`、`ane_t6021` 绑定、`apple,t8142-ane` DT `okay`、ANE 固件内存与 3 个 DART 已建）；**用户态没有 t8142 驱动**：`omarchy-ane-smoke` → `no omarchy-ane driver for this chip`，`generation`/`firmware_version` 为 null，`jobs 0`。设备是 `root:accel 0660`，用户不在 `accel` 组 |
 | 47 | 视频解码（AVD：H264/HEVC/VP9） | ✅ | `12-codec/decode-vaapi.txt`, `decode-vp9-av1.txt` | — | H264、VP9 都走 `decoding ... via /dev/video15 [avd]` |
 | 48 | AV1 硬件解码 | ✅ | `12-codec/decode-vp9-av1.txt` | — | `decoding av1 via /dev/video15 [avd]`，用 libaom 生成的 640x360 码流解成功 |
 | 49 | 视频编码（AVE：H264/HEVC）+ MCTF | ✅ | `12-codec/encode.txt` | — | `h264_v4l2m2m` / `hevc_v4l2m2m` 各产出 1.0 MB @720p60，`ffprobe` 读回正常；MCTF 未单独验证 |
 | 50 | JPEG 编解码（硬件） | ⚠️ | `12-codec/encode-extra.txt` | — | `apple-jpeg` 两个节点（video12/14），输出格式 NV12/NV16/NV24/GREY；`mjpeg_vaapi` 返回 ENOSYS，**没有成功跑通编码** |
 | 51 | ProRes 编解码（硬件） | ⚠️ | `12-codec/encode.txt` | [#4094](https://github.com/aurora-silicon/linux/issues/4094) | `apple-prores` / `apple-prores-decode` 节点存在；`prores_v4l2m2m` 用 `nv12` 与 `yuv422p10le` 都返回 `Invalid argument` |
 | 52 | 硬件 scaler / 色彩转换（M2M） | ✅ | `12-codec/decode-vp9-av1.txt` | — | AV1 解码时 libva 自己选中 `/dev/video16 [Apple scaler/CSC]` 做格式转换，说明 M2M 通路实际被用到 |
-| 53 | USB-C 数据 / USB4 / Thunderbolt | ❌ | `07-wireless/usb-topology.txt`, `usb-role-supplier.txt` | [#4499](https://github.com/aurora-silicon/linux/issues/4499) | **完全没有 USB 总线**：`lsusb` 空、`/sys/bus/usb/devices` 空、无 `/sys/class/usb_host`、无 `/sys/class/udc`；`dwc3_apple` 绑定 3 个控制器但 `usb-role-switch` 没有 role |
+| 53 | USB-C 数据 / USB4 / Thunderbolt | ✅ | `07-wireless/usb-with-phone.txt`, `usb-topology.txt` | — | 插上手机后 xHCI 注册：Bus 001 480M root hub + 手机 `05ac:12a8`（High Speed），Bus 002 10000M root hub。**没有 partner 时总线不出现是 host 按需注册**（原先误判为故障，已撤回 linux#4499）。USB4/TB 仍未测（无坞站） |
 | 54 | Thunderbolt PCIe 隧道（坞站/NVMe 盒） | ⬜ | — | — | 无硬件 |
 | 55 | Thunderbolt 隧道显示 | ⬜ | `07-wireless/usb-topology.txt` | — | 没有 `/sys/bus/thunderbolt`，没有 thunderbolt 模块；受 #4499 阻断 |
 | 56 | HDMI-CEC (`/dev/cec0`) | ⬜ | `07-wireless/usb-cec-typec.txt` | [#4117](https://github.com/aurora-silicon/linux/issues/4117) | 实测没有 `/dev/cec*`，但 #4117 的审计范围不含 J704，暂无覆盖本机的 tracker，所以上游板子上按“未测”记录，观测留在证据里 |

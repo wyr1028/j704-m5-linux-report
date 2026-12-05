@@ -1,0 +1,23 @@
+$ uname -r
+7.3.0-1-53-ARCH
+
+$ pacman -Q omarchy-ane-tools linux-aurora
+omarchy-ane-tools 0.5.14-1
+linux-aurora 7.3.0.aurora1-53
+
+$ omarchy-ane-smoke
+omarchy-ane-smoke: unavailable: t8142: no omarchy-ane driver for this chip
+{"name": "add-fixture", "chip": "t8142", "die": 0, "available": false, "reason": "t8142: no omarchy-ane driver for this chip"}
+
+$ echo "1028" | sudo -S aurora-diag ane  (关键字段)
+{'driver': 'ane_t6021', 'driver_bound': True, 'compatible': ['apple,t8142-ane'], 'generation': None, 'firmware_version': None, 'client_count': 0, 'power_state': 'suspended', 'wedged': 0, 'counters': {'busy_ns': 0, 'jobs': 0}}
+
+=== 支持的芯片表（工具内置）===
+grep: warning: stray \ before "
+grep: warning: stray \ before "
+"t6000" "t6001" "t6002" "t6020" "t6021" "t6022" "t6030" "t6031" "t6034" "t8103" "t8112" "t8122" 
+(没有 t8142 / t6050)
+
+=== 设备权限 ===
+crw-rw----+ 1 root accel 261, 0 Dec  5 18:57 /dev/accel/accel0
+uid=1000(wyr) gid=1000(wyr) groups=1000(wyr),998(wheel)

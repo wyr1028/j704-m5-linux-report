@@ -1,94 +1,83 @@
-# 没有任何 USB 总线：`dwc3_apple` 绑定了三个控制器，但没有 xhci HCD / UDC
+# USB 能不能用？能 —— 插上手机就起来了（原先的报告是错的，已撤回）
 
-**状态**：❌ USB-C 数据口不可用（供电正常）
+**结论（2026-12-05 19:40，J704 / T8142）**：**USB 数据通路可用**。手机插在 USB-C 口上，xHCI 主机才注册，总线随即出现。
 
-## 现象
-
-`lsusb` 输出为空，`/sys/bus/usb/devices` 是空目录，`/dev/bus/usb` 不存在：
+## 实测
 
 ```
 $ lsusb -t
-(空)
-$ ls /sys/bus/usb/devices/
-(空)
-$ ls /dev/bus/usb
-ls: cannot access '/dev/bus/usb': No such file or directory
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Imaging, Driver=[none], 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+
+$ lsusb
+Bus 001 Device 002: ID 05ac:12a8 Apple, Inc. iPhone
+
+$ cat /sys/bus/usb/devices/1-1/speed
+480
 ```
 
-但三个控制器**都**绑到了 `dwc3-apple`：
+`usbmuxd` + `libimobiledevice` 之后设备可被识别：
 
 ```
-$ ls /sys/bus/platform/drivers/dwc3-apple/
-402280000.usb  40a280000.usb  41a280000.usb  bind  module  uevent  unbind
+$ idevice_id -l
+<手机 UDID，本仓库不留存>
 ```
 
-角色切换器停在"等供应商"：
+## 之前为什么判断成"没有 USB 总线"
+
+之前几次检查时机器上只插着充电线（或什么都没插），此时：
 
 ```
-$ for d in /sys/class/usb_role/*; do echo -n "$(basename $d): "; cat $d/waiting_for_supplier; done
-402280000.usb-role-switch: 0
-40a280000.usb-role-switch: 0
-41a280000.usb-role-switch: 0
-$ ls /sys/class/usb_role/402280000.usb-role-switch/
-device  power  subsystem  uevent  waiting_for_supplier     ← 没有 role 文件
+/sys/bus/usb/devices       → 空
+/sys/class/usb_host        → 不存在
+/sys/class/udc             → 空
+/sys/class/typec/port*/partner → 空
+/sys/class/usb_role/*/role → 没有 role 文件（只有 waiting_for_supplier）
 ```
 
-Type-C 口也没有 partner，即使插着电：
+所以不是坏了，而是 **host 侧按需注册**：Type-C 口上没有带 data role 的 partner 时，角色切换器没有 role，xHCI 也就不会注册。插上手机以后三样都出现了。
+
+**已据此撤回上游报告**：[linux#4499](https://github.com/aurora-silicon/linux/issues/4499) 以 `not planned` 关闭，并附了更正说明。
+
+## 需要补的一条系统配置（本机改动，已记录）
+
+`usbmuxd` 以 `usbmux` 用户运行，默认拿不到 `/dev/bus/usb/...` 的写权限：
 
 ```
-$ for p in /sys/class/typec/port*; do echo "== $p"; ls $p/partner 2>/dev/null || echo "  (无 partner)"; done
-== /sys/class/typec/port0  (无 partner)
-== /sys/class/typec/port1  (无 partner)
-== /sys/class/typec/port2  (无 partner)
+usbmuxd: libusb: error [get_usbfs_fd] ... errno=13
+usbmuxd: libusb requires write access to USB device nodes
+usbmuxd: Could not open device 1-2: LIBUSB_ERROR_ACCESS
 ```
 
-也没有 host/user 侧对象：
+Arch 自带的 `39-usbmuxd.rules` 只加了 `TAG+="systemd"`，没有给 `usbmux` 组权限。新增规则（`scripts/40-usbmuxd-access.rules`）：
 
 ```
-$ ls /sys/class/usb_host        → 不存在
-$ ls /sys/class/udc             → 空
-$ lsmod | grep -E 'xhci|dwc3|udc' 
-dwc3_apple 81920 3
-xhci_plat_hcd 65536 0
-dwc3 180224 1 dwc3_apple
-udc_core 114688 1 dwc3
-phy_apple_atc 229376 34 dwc3_apple
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{PRODUCT}=="5ac/12[9a][0-9a-f]/*|5ac/8600/*", GROUP="usbmux", MODE="0660"
 ```
 
-内核日志里唯一的 USB 相关行是一堆 `Fixed dependency cycle(s)`（`usb@402280000` ↔ `phy@403000000` ↔ `usb-pd@c/connector`、`dcp/typec-routes/route@0`），`xhci_hcd` / `dwc3` 一行 probe 日志都没有：
-
-```
-$ journalctl -k -b -o cat | grep -iE 'dwc3|xhci'
-(空)
-```
-
-## 复现
+装法：
 
 ```bash
-lsusb -t
-ls /sys/bus/usb/devices/ /sys/class/usb_host /sys/class/udc
-ls -l /sys/bus/platform/drivers/dwc3-apple/
-cat /sys/class/usb_role/*/waiting_for_supplier
-ls /sys/class/typec/port*/partner
-journalctl -k -b -o cat | grep -iE 'dwc3|xhci|Fixed dependency cycle'
+sudo install -m644 scripts/40-usbmuxd-access.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+sudo udevadm trigger --subsystem-match=usb --action=change
+sudo systemctl restart usbmuxd
 ```
 
-## 期望 vs 实际
+之后 `ls -l /dev/bus/usb/001/002` → `crw-rw----+ 1 usbmux usbmux`，`idevice_id -l` 能列出手机。
 
-- 期望：插 U 盘/键盘到 USB-C 口时出现 xHCI 总线（`/sys/bus/usb/devices/*-0:1`），`lsusb` 能看到 root hub。
-- 实际：没有 host 侧也没有 gadget 侧对象，USB 完全不可用；供电（PD）走的是 `tps6598x*`/`macsmc-ac`，不受影响。
+## 下一步（需要手机上操作）
 
-## 影响
+```
+$ idevicepair pair
+ERROR: Please accept the trust dialog on the screen of device <UDID>, then attempt to pair again.
+```
 
-- `hardware-validation` 里 `USB-C data / USB4 / Thunderbolt`、`TB PCIe tunnelling`、`TB 隧道显示`、`HDMI-CEC`、外接 USB 键盘/网卡/存储 全部无法测——不是"没插设备"，是**没有总线**。
-- 与本机之前报过的 [#3723](https://github.com/aurora-silicon/linux/issues/3723)（MTP 崩溃、`pcie@1cb0000000` disabled）不是同一现象：那个是 MTP/PCIe，这个是 USB 角色切换没有完成。
+手机上点"信任 / Trust"并输入锁屏密码后，再跑 `idevicepair pair` → `ideviceinfo` 就能读到设备信息（文件名、型号、电量等）。这一步只能人来做。
 
 ## 证据
 
-- `evidence/07-wireless/usb-topology.txt`
-- `evidence/07-wireless/usb-dwc3.txt`
-- `evidence/07-wireless/usb-role-supplier.txt`
-- `evidence/07-wireless/usb-atc.txt`
-- `evidence/07-wireless/usb-controller-detail.txt`
-
-（不包含任何 USB 设备序列号——本机没有 USB 设备可枚举。）
+- `evidence/07-wireless/usb-with-phone.txt`（插上手机后的总线、速度、接口、供电）
+- `evidence/07-wireless/usb-topology.txt`（插手机之前：无总线，作为对照）
+- `scripts/40-usbmuxd-access.rules`

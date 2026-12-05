@@ -1,0 +1,2 @@
+# Let usbmuxd (which drops to the usbmux user) open Apple USB devices.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{PRODUCT}=="5ac/12[9a][0-9a-f]/*|5ac/8600/*", GROUP="usbmux", MODE="0660"

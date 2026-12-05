@@ -25,7 +25,7 @@
 | 位置 | 标题 | 内容 |
 |---|---|---|
 | [linux#4496](https://github.com/aurora-silicon/linux/issues/4496) | `apple_sep: aurora-touchid-setup fails on T8142-J704 (M5) where the SEP node and device identity are absent` | 本机无 SEP 节点、无设备身份（`chosen` 里没有任何身份属性），`aurora-touchid-setup` 每次启动退出码 2，应该在无 SEP 的板子上跳过；附带 `pam_fprintd` 的副作用日志 |
-| [linux#4499](https://github.com/aurora-silicon/linux/issues/4499) | `usb: T8142-J704 enumerates no USB bus (dwc3_apple binds three controllers, no xhci HCD or UDC)` | 三个控制器都绑到 `dwc3_apple`，但 `usb-role-switch` 没有 role、没有 `usb_host`/`udc`、`lsusb` 空；同时 `usb@* ↔ phy@* ↔ usb-pd@*/connector ↔ dcp/typec-routes` 之间全是 `Fixed dependency cycle(s)` |
+| [linux#4499](https://github.com/aurora-silicon/linux/issues/4499) | `usb: T8142-J704 enumerates no USB bus ...` — **已由本人以 not planned 关闭并更正** | 报告前提错了：没有 partner 时总线本来就不注册。插上手机后 xHCI 正常出现（`05ac:12a8`，High Speed 480M，另有 10000M root hub）。更正评论：[#issuecomment-7437327407](https://github.com/aurora-silicon/linux/issues/4499#issuecomment-7437327407) |
 
 ## 2. 在已有 issue 下补数据点
 
