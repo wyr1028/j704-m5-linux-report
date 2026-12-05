@@ -1,3 +1,36 @@
-cat: '/sys/class/powercap/*/energy_uj': No such file or directory
-cat: '/sys/class/powercap/*/energy_uj': No such file or directory
-/sys/class/powercap/*/energy_uj  0.00 W
+=== 功耗读数（macsmc hwmon, 30 次采样间隔 2s）===
+1796469460 ac=492uW battery=-17747000uW
+1796469462 ac=495uW battery=-15656000uW
+1796469464 ac=490uW battery=-15695000uW
+1796469466 ac=498uW battery=-9603000uW
+1796469468 ac=493uW battery=-10559000uW
+1796469470 ac=499uW battery=-9855000uW
+1796469472 ac=502uW battery=-9792000uW
+1796469474 ac=494uW battery=-10807000uW
+1796469476 ac=498uW battery=-10202000uW
+1796469478 ac=501uW battery=-9557000uW
+1796469480 ac=498uW battery=-10719000uW
+1796469482 ac=493uW battery=-9568000uW
+1796469484 ac=498uW battery=-9345000uW
+1796469486 ac=500uW battery=-10167000uW
+1796469488 ac=499uW battery=-10735000uW
+1796469490 ac=500uW battery=-10261000uW
+1796469492 ac=493uW battery=-11124000uW
+1796469495 ac=503uW battery=-11543000uW
+1796469497 ac=495uW battery=-10720000uW
+1796469499 ac=495uW battery=-9839000uW
+1796469501 ac=490uW battery=-9513000uW
+1796469503 ac=492uW battery=-12621000uW
+1796469505 ac=494uW battery=-11219000uW
+1796469507 ac=491uW battery=-13025000uW
+1796469509 ac=498uW battery=-12251000uW
+1796469511 ac=493uW battery=-11900000uW
+1796469513 ac=493uW battery=-13365000uW
+1796469515 ac=491uW battery=-12219000uW
+1796469517 ac=484uW battery=-11759000uW
+1796469519 ac=492uW battery=-11808000uW
+=== 汇总 ===
+samples=30
+macsmc_ac power1_input:  avg=0.000 W  (min 0.000 / max 0.001)
+macsmc_battery power1_input: avg=-11.44 W  (min -17.75 / max -9.35)
+注：battery 为负值 = 正在充电；屏幕 75% 亮度、桌面空闲、无外接设备

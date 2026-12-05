@@ -65,3 +65,22 @@
 | 建仓库 | `gh repo create j704-m5-linux-report --public`（本仓库） |
 | 报上游 | 先读 `agent-guidelines`（issue 结构、PR 结构、无工具/模型署名、不含序列号/ECID/校准数据），再搜重复：新开 1 个 issue（linux#4496）、在 4 个已有 issue 下补数据点、给 `hardware-validation` 提 1 个 PR（39 行 + `tester`）。清单见 `docs/upstream.md` |
 | 板子 PR 校验 | `python3 tools/hv check` → `ok`；提交信息带 `Signed-off-by`，正文按 What / Tested / Risk / Not yet + 折叠 Details/Evidence 写 |
+
+## 6. 第二轮：把"未测"再往前推（同日稍晚）
+
+| 实验 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| VP9 硬件解码 | `ffmpeg -hwaccel vaapi ... /tmp/t_vp9.webm` | `decoding vp9 via /dev/video15 [avd]` | `12-codec/decode-vp9-av1.txt` |
+| AV1 硬件解码 | `ffmpeg ... -c:v libaom-av1` 生成码流后用 vaapi 解 | `decoding av1 via /dev/video15 [avd]`，并且 libva 自动选中 `/dev/video16 [Apple scaler/CSC]` 做格式转换 | 同上 |
+| perf 全核 | `taskset -c N perf stat -e cycles,instructions`，N=0..9 | **10 个核全部可读** | `10-cpu/perf-all-cores.txt` |
+| 频率爬升 | 12 个 `while :` 占满后读 `scaling_cur_freq` | policy0 → 4608000（max）、policy1 → 3048000（max）；空闲回 300000 / 1992000 | `10-cpu/cpufreq-load.txt` |
+| MTE | `journalctl -k | grep -i mte`、`/proc/kallsyms`、`chosen/aurora,mte-tag-storage` | `detected: Memory Tagging Extension` + `Store Only MTE Tag Check`；保留 1 GB `mte-tag-storage`；`mte_allocate_tag_storage` 存在 | `10-cpu/mte-support.txt` |
+| USB 现状 | `lsusb -t`、`ls /sys/bus/usb/devices`、`/sys/class/usb_host`、`/sys/class/udc`、`usb_role` | **完全没有 USB 总线**；`dwc3_apple` 绑定 3 个控制器但 `usb-role-switch` 没有 role、`typec port*/partner` 为空；日志只有 `Fixed dependency cycle(s)` | `07-wireless/usb-*.txt` |
+| HDMI-CEC | `ls /dev/cec*` | 不存在 | `07-wireless/usb-cec-typec.txt` |
+| 摄像头档位 | `v4l2-ctl -d /dev/video0 --list-formats-ext` | 1280x720 与 1440x1080，30/25/24/20/15 fps | `06-camera/formats.txt` |
+| 指示灯 | `ls /sys/class/leds/` | 只有键盘背光与 input LED，没有 camera indicator | `07-wireless/usb-cec-typec.txt` |
+| 充电接口 | `charge_control_end_threshold` / `charge_behaviour` | 100 / auto、inhibit-charge、force-discharge、auto-discharge 都在 | `07-wireless/usb-cec-typec.txt` |
+| 待机功耗 | 30 次采样 `macsmc_battery/power1_input`（2 s 间隔） | 充电中平均 **−11.44 W**（−9.35 … −17.75），屏幕 75% 空闲 | `09-smc-power/idle-power.txt` |
+| 面板 VRR 能力 | `modetest -c` | eDP-1 的 `vrr_capable: value 1`、`max bpc: 8–12`；但 KWin 侧没有设置入口（未尝试强行开启，避免 M5 Pro 上 #3107 那类 DCP 崩溃） | `03-display/kscreen.txt` |
+
+第二轮补提：新 issue [linux#4499](https://github.com/aurora-silicon/linux/issues/4499)（无 USB 总线）、评论 [#4117](https://github.com/aurora-silicon/linux/issues/4117#issuecomment-7437069124)（CEC）与 [#4111](https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7437069446)（摄像头指示灯）、板子 PR 行数从 39 增到 41 并把 AV1/VP9/MTE/scaler/USB/CEC 改判。
