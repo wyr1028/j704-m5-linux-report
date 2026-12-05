@@ -287,3 +287,15 @@ cryptsetup benchmark aes-xts-256 → 4695 / 4684 MiB/s（ARM CE）
 本机（efi/UKI）:              execmem-confine: window ... enforcing; ... PASS；CPU 0-9 在线
 ```
 结论：❌ 成立（安装器默认 `protocol: linux` 路径仍只起 1 个 CPU）。
+
+## 13. 睡眠测试（s2idle）与脚本
+
+平台能力（`/sys/power/mem_sleep`）：**只有 `[s2idle]`**，没有 `deep`，所以 macOS 那种"深度睡眠/断电睡眠"在这里**没法测**（上游 [linux#4397](https://github.com/aurora-silicon/linux/issues/4397) 一类的工作在推进）。能测的是 s2idle：
+- `/sys/power/suspend_stats`: success=1, fail=0 → 之前已经成功睡醒过一次
+- 新增 `scripts/sleep-test.sh`：记录时间/电量 → `rtcwake -m mem -s N`（自动唤醒）→ 输出睡了多久、掉了多少电、每小时功耗、挂起统计、内核日志
+
+用法：
+
+    ./scripts/sleep-test.sh 120     # 睡 2 分钟自动唤醒
+
+注意：屏幕会锁，用密码或指纹解锁；万一不醒，长按电源 10 秒重开（默认项是能用的 UKI）。
