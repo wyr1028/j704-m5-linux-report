@@ -264,3 +264,26 @@ fprintd-list wyr
 ```
 
 **修正**：linux#4496 的前提不成立（不是"驱动没有 T8142 profile"，而是我引导用的设备树没有 sep 节点），已在该 issue 下更正并关闭。
+
+### 10.6 剩下两行 ❌ 的核实
+
+**crypto-aes**：
+```
+# release DTB 里有节点，但被禁用
+crypto@3a500c000 { compatible = "apple,t8142-aes", "apple,aes"; ... status = "disabled"; }
+# 本机这次启动的 DT
+ls /proc/device-tree/soc | grep -i aes   → 无
+# 模块存在却能绑不上
+ls /lib/modules/7.3.0-1-53-ARCH/kernel/drivers/crypto/apple-aes.ko
+modprobe apple-aes; grep -c apple-aes /proc/crypto → 0
+cryptsetup benchmark aes-xts-256 → 4695 / 4684 MiB/s（ARM CE）
+```
+结论：❌ 成立，且原因从"没有驱动"细化为"DT 节点 status=disabled"。已在 linux#4107 补评论。
+
+**boot**：
+```
+/boot/efi/Aurora/j704boot.log: ctxr-execmem: kernel image [...] does not fit window [...]
+                              ctxr-execmem: unusable window: keeping the secondary CPUs offline
+本机（efi/UKI）:              execmem-confine: window ... enforcing; ... PASS；CPU 0-9 在线
+```
+结论：❌ 成立（安装器默认 `protocol: linux` 路径仍只起 1 个 CPU）。

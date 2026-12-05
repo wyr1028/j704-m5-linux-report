@@ -1,0 +1,40 @@
+=== crypto-aes 验证（2026-12-05T21:20:40+08:00）===
+$ dtc -I dtb -O dts /usr/lib/modules/7.3.0-1-53-ARCH/dtbs/t8142-j704.dtb | grep -A8 "aes"
+		crypto@3a500c000 {
+			compatible = "apple,t8142-aes", "apple,aes";
+			reg = <0x03 0xa500c000 0x00 0x4000 0x03 0x882dc000 0x00 0x8000 0x03 0x88078000 0x00 0x4000>;
+			interrupts = <0x00 0x4de 0x04>;
+			power-domains = <0x21>;
+			iommus = <0x22 0x01>;
+			status = "disabled";
+		};
+
+
+$ ls /proc/device-tree/soc | grep -i aes   # 本机运行的 DT
+(无 crypto/aes 节点)
+
+$ modprobe apple-aes && grep -c apple-aes /proc/crypto
+请把您的右手食指放在指纹读取器上
+验证超时
+0
+
+$ ls /sys/bus/platform/drivers/apple-aes/
+
+$ cryptsetup benchmark --cipher aes-xts --key-size 256
+#算法       |      密钥 | 加密            | 解密
+    aes-xts        256b      4695.1 MiB/s      4683.6 MiB/s
+
+=== boot 行验证：ESP 上 protocol: linux 的启动日志 ===
+请把您的右手食指放在指纹读取器上
+验证超时
+/boot/efi/Aurora/j704boot.log:[    0.323504] archlinux kernel: ctxr-execmem: kernel image [0x00000106e7c00000, 0x00000106e9e20000) does not fit window [0x0000010006400000, +128 MiB)
+/boot/efi/Aurora/j704boot.log:[    0.323508] archlinux kernel: ctxr-execmem: unusable window: keeping the secondary CPUs offline
+/boot/efi/Aurora/j704kern.log:[    0.317588] archlinux kernel: ctxr-execmem: kernel image [0x00000106e7c00000, 0x00000106e9e20000) does not fit window [0x0000010006e00000, +128 MiB)
+/boot/efi/Aurora/j704kern.log:[    0.317592] archlinux kernel: ctxr-execmem: unusable window: keeping the secondary CPUs offline
+
+当前这次启动（efi/UKI）：
+ctxr-execmem: reserved exec window [0x0000010007400000, +128 MiB), enforcing
+execmem-confine: window [0x0000010007400000, 0x000001000f400000) (128 MiB), enforcing; 24016 KiB kept for module text
+ctxr-execmem: executable pool: 93 MiB usable in 2 range(s) of a 128 MiB window (34 MiB already reserved)
+execmem-confine: boot verify: 1224 executable mapping(s), 0 violation(s): PASS
+在线 CPU: 0-9

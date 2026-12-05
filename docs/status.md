@@ -6,7 +6,7 @@
 
 | # | 功能行 | 状态 | 证据 | 上游 | 备注 |
 |---|---|---|---|---|---|
-| 1 | Boot to desktop (default cmdline) | ❌ | `02-boot/*` | [alarm-aurora#551](https://github.com/aurora-silicon/alarm-aurora/issues/551) | 本机当前**不是**默认引导路径：用手工构建的 UKI（`protocol: efi`）+ 改动过的 cmdline。安装器的默认 `protocol: linux` 入口只起 1 个 CPU、greeter 黑屏 |
+| 1 | Boot to desktop (default cmdline) | ❌ | `13-crypto/crypto-aes-and-boot.txt` | [alarm-aurora#551](https://github.com/aurora-silicon/alarm-aurora/issues/551) | **已核实**：安装器的 `protocol: linux` 条目仍报 `ctxr-execmem: kernel image [...] does not fit window` 与 `unusable window: keeping the secondary CPUs offline`（ESP 上的 `j704boot.log`/`j704kern.log`）；本机走 `protocol: efi` 的 UKI 则 `execmem-confine ... enforcing`、CPU 0-9 全在线 |
 | 2 | On the 27.2 stub | ✅ | `01-machine/machine.txt` | — | `os-fw-version` / `system-fw-version` 都是 27.2，桌面正常 |
 | 3 | Internal display + brightness | ✅ | `03-display/backlight.txt`, `hdr-vrr.txt` | — | 3024x1964，`apple-panel-bl` max 600；30/100/75% → 181/600/450 |
 | 4 | Panel refresh rates | ✅ | `03-display/refresh-switch.txt` | 参考 [#1633](https://github.com/aurora-silicon/linux/issues/1633)（本机不适用） | 6 档模式：120 / 60 / 59.94 / 50 / 48 / 47.95；120↔60 往返两次无 DCP 崩溃 |
@@ -66,7 +66,7 @@
 | 58 | AOP 传感器（环境光/色温/开合角/加速度/陀螺仪） | ⚠️ | `09-smc-power/diag-sensors.txt`, `01-machine/status.txt` | [#4110](https://github.com/aurora-silicon/linux/issues/4110) | 环境光 869 lux、色温 4017 K、开合角 117° 正常；**加速度计/陀螺仪设备树里没有节点**（内核有驱动） |
 | 59 | 键盘背光 | ✅ | `08-input/kbd-backlight-test.txt` | — | `/sys/class/leds/kbd_backlight`，max 255；0/128/255 写入生效 |
 | 60 | 摄像头隐私指示灯 | ⬜ | `07-wireless/usb-cec-typec.txt` | [#4111](https://github.com/aurora-silicon/linux/issues/4111) | `/sys/class/leds/` 里没有任何 camera indicator 设备；灯是否物理点亮要人眼看，未验证 |
-| 61 | 硬件 AES 引擎（apple-aes） | ❌ | `13-crypto/aes-bench.txt`, `aes-driver.txt` | [#4107](https://github.com/aurora-silicon/linux/issues/4107) | `/proc/crypto` 没有 `apple-aes`；实际走 `xts-aes-ce`（priority 300），aes-xts-256 2950/2995 MiB/s |
+| 61 | 硬件 AES 引擎（apple-aes） | ❌ | `13-crypto/crypto-aes-and-boot.txt` | [#4107](https://github.com/aurora-silicon/linux/issues/4107) | **已核实**：release DTB 里 `crypto@3a500c000`（`apple,t8142-aes`, `apple,aes`）写着 `status = "disabled"`；本机这次启动的 DT 里干脆没有 AES 节点；`apple-aes.ko` 能加载但绑定不到任何设备，`/proc/crypto` 无 `apple-aes`，块加密走 `xts-aes-ce`（aes-xts-256 4695/4684 MiB/s） |
 | 62 | NFC（Stockholm SPMI） | ⬜ | — | [#4112](https://github.com/aurora-silicon/linux/issues/4112) | 没有 NFC 节点；未验证 |
 | 63 | CPU 识别（CPU-X） | ✅ | `10-cpu/cpu-x.txt`, `lscpu.txt` | — | 10 核（4P@4608 + 6E@3048），簇与最大频率可读 |
 | 64 | Geekbench 6 CPU | ⬜ | — | — | Preview 版会强制上传结果，本机没做（需要人决定是否公开分数） |
