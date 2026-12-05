@@ -2,7 +2,7 @@
 
 | 文件 | 内容 | 状态 | 上游 |
 |---|---|---|---|
-| [01-touchid-sep.md](01-touchid-sep.md) | Touch ID/SEP 在 M5 上没有节点，setup 服务每次启动都失败 | ❌ | linux#3698 |
+| [01-touchid-sep.md](01-touchid-sep.md) | Touch ID/SEP：**可用**（之前是引导用的设备树没有 sep 节点，非芯片不支持） | ✅ | linux#4496（已关闭） |
 | [02-speakers-locked.md](02-speakers-locked.md) | `speakerguardd` 被 gate 拦住 → 内核互锁锁住扬声器（**已通过 aurora-speaker-upgrade 解决**） | ✅ | omarchy-aurora#10, speakerguardd#274 |
 | [03-apple-aes.md](03-apple-aes.md) | 没有 `apple-aes`，加密走 ARM CE（2.9 GB/s） | ❌ | linux#4107 |
 | [04-prores-encode.md](04-prores-encode.md) | `prores_v4l2m2m` 打不开（EINVAL），H264/HEVC 正常 | ⚠️ | linux#4094 |

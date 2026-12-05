@@ -1,0 +1,45 @@
+=== Touch ID 现在可用（2026-12-05T20:53:25+08:00）===
+$ fprintd-list wyr
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user wyr on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
+
+$ ls -l /dev/sep-bio
+crw------- 1 root root 10, 261 Dec 5日 20:47 /dev/sep-bio
+
+$ ls /sys/bus/platform/drivers/apple_sep/
+30a600000.sep
+bind
+module
+uevent
+
+$ journalctl -k -b -o cat | grep -E "apple_sep.*(profile|ready|keybag)"
+apple_sep: apple_sep: SEP node already enabled
+apple_sep 30a600000.sep: SEP platform profile: T8142/J813, J815
+apple_sep 30a600000.sep: sks: identity keybag provisioned
+apple_sep 30a600000.sep: ready in 1497 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+apple_sep 30a600000.sep: hwrng: registered after ready-phase survey (attempt 1)
+apple_sep 30a600000.sep: sbio: device-view identity count Some(0), restore-ready before proof false
+
+$ systemctl status aurora-touchid-setup（本次启动）
+○ aurora-touchid-setup.service - Set up the Touch ID calibration when it is missing or refused
+     Active: inactive (dead) since Sat 2026-12-05 20:47:41 CST; 5min ago
+Dec 05 20:47:41 MacbookPro systemd[1]: Starting Set up the Touch ID calibration when it is missing or refused...
+Dec 05 20:47:41 MacbookPro aurora-touchid-setup[874]: aurora-touchid-setup: calibration /usr/lib/firmware/apple/mesacal-j704.bin: installed (missing)
+
+$ 启动项
+默认 /Aurora KDE (UKI) → boot():/j704new.efi
+
+$ aurora-xart status
+Platform     Apple MacBook Pro (14-inch, M5, 2025) (apple,j704 apple,t8142)
+SEP profile  none: the driver does not bind on this Mac
+Driver       apple_sep on 30a600000.sep, diag ABI 3, profile T8142/J813, J815
+             attach attached, endpoints 12, keystore open, keybag present
+             touchid ready, sensor online, sensor_attach attached, restore empty
+xART         writes enabled
+xART guard   level 1, as the driver reports it
+             list loaded, 0 refused, matching unverified
+Parameters   xart_guard=-1        default: the platform's level
+Keybag slot  unreadable (needs root)

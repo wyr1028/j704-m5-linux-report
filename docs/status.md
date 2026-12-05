@@ -35,7 +35,7 @@
 | 27 | Touch ID（内置） | ❌ | `14-sep-touchid/*` | [#4496](https://github.com/aurora-silicon/linux/issues/4496) | 无 `/dev/sep*`，设备树无 SEP 节点，内核 `apple_sep` 报 `no platform profile for this SoC; the SEP stays disabled`（模块加载但不绑定），`fprintd` 起不来，`aurora-touchid-setup` 退出码 2（原来指向 J514s 的 #3698，评审要求换成覆盖本机的 tracker） |
 | 28 | Touch ID（外接妙控键盘） | ⬜ | — | — | 无外接键盘 |
 | 29 | Touch ID 合盖禁用 | ⬜ | — | — | 依赖 27，未做 |
-| 30 | Secure Enclave（mailbox / secure storage / TRNG） | ❌ | `14-sep-touchid/sep-nodes.txt` | [#4496](https://github.com/aurora-silicon/linux/issues/4496) | M5 设备树里没有 SEP 节点，`aurora-diag` 标记 `SEP ... no SEP node in the device tree` |
+| 30 | Secure Enclave（mailbox / secure storage / TRNG） | ✅ | `14-sep-touchid/touchid-works.txt` | — | `apple_sep` 绑定 `30a600000.sep`，identity keybag provisioned，12 个 endpoint（含 sbio/sks/xars），keystore open，xART writes enabled |
 | 31 | SMC：传感器/风扇/电源键/合盖/RTC 唤醒 | ✅ | `09-smc-power/*` | — | 68 路温度、风扇 1 个（空闲 0 rpm）、power/lid 事件、macsmc-rtc 都绑定；**RTC 唤醒未单独验证** |
 | 32 | SMC 电池 + 充电 | ✅ | `09-smc-power/upower.txt` | — | 56% charging，61 循环，健康 96.3%；`charge_control_end_threshold` 存在（当前 100），`charge_behaviour` 支持 auto/inhibit-charge/force-discharge/auto-discharge |
 | 33 | MagSafe 3 + 指示灯 | ⬜ | `09-smc-power/power-meters.txt` | — | `macsmc-ac` online；灯的颜色要人眼确认 |

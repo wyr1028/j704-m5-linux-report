@@ -1,53 +1,74 @@
-# Touch ID / SEP 在 M5 (J704) 上不可用，且 `aurora-touchid-setup` 直接失败
+# Touch ID / SEP：**可用**（2026-12-05 20:53 修正）
 
-**状态**：❌ 不可用（服务失败，不是"跳过"）
+**状态**：✅ SEP 绑定、指纹已录入；sudo/锁屏解锁待本人按手指验证
 
-## 现象
+## 之前为什么会失败（已修正的错误结论）
 
-`aurora-touchid-setup.service` 每启动一次就失败一次，`systemctl --failed` 里永远有一条红：
-
-```
-× aurora-touchid-setup.service - Set up the Touch ID calibration when it is missing or refused
-     Active: failed (Result: exit-code)
-   Main PID: 862 (code=exited, status=2)
-
-Calibration /usr/lib/firmware/apple/mesacal-j704.bin: CANNOT BUILD
-  (the running Mac does not identify itself (CHIP, ECID and serial number))
-Root key /usr/lib/firmware/apple/msrk-j704.bin: CANNOT BUILD (same reason)
-Failed to start Set up the Touch ID calibration when it is missing or refused.
-```
-
-`aurora-diag status`：
+19:xx 那几次检查时，本机引导的是**手工构建的 UKI，其设备树里根本没有 `sep` 节点**，所以：
 
 ```
-ABSENT   SEP (Secure Enclave, Touch ID)   no  no  -   no SEP node in the device tree
-ABSENT   Touch ID                          no  no  -   no /dev/sep-bio (no SEP biometric driver bound)
-FAIL     aurora-touchid-setup.service      failed/failed
+apple_sep: no platform profile for this SoC; the SEP stays disabled
+aurora-touchid-setup: ... CANNOT BUILD (the running Mac does not identify itself ...)
 ```
 
-`ls /dev/sep*` → 不存在；设备树里没有 SEP 节点。
+我据此报了 [linux#4496](https://github.com/aurora-silicon/linux/issues/4496)，并把这条当成"芯片不支持"。**那个结论是错的**：缺的是设备树里的节点，不是芯片支持。
 
-## 复现
+## 现在（换了带 SEP 节点的 UKI 之后）
+
+默认启动项 `/Aurora KDE (UKI) → boot():/j704new.efi`，设备树里 `soc/sep@30a600000`（compatible `apple,sep`）：
+
+```
+apple_sep 30a600000.sep: SEP platform profile: T8142/J813, J815
+apple_sep 30a600000.sep: sks: identity keybag provisioned
+apple_sep 30a600000.sep: ready in 1497 ms: 12 endpoints
+     (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+
+$ ls -l /dev/sep-bio
+crw------- 1 root root 10, 261 /dev/sep-bio
+
+$ ls /sys/bus/platform/drivers/apple_sep/
+30a600000.sep
+```
+
+校准与根密钥这次都成功生成：
+
+```
+aurora-touchid-setup: calibration mesacal-j704.bin: installed (missing)
+aurora-touchid-setup: root key  msrk-j704.bin:      installed (missing)
+aurora-touchid-setup.service: Deactivated successfully.      ← 不再是 failed
+```
+
+## 录入指纹
 
 ```bash
-systemctl status aurora-touchid-setup.service
-journalctl -u aurora-touchid-setup.service -b
-ls /dev/sep*                      # → No such file or directory
-aurora-diag status | grep -i sep
+fprintd-enroll -f right-index-finger wyr     # 注意是两个 l
+# 反复按电源键 5~9 次
+# Enroll result: enroll-stage-passed  ×8
+# Enroll result: enroll-completed
+
+fprintd-list wyr
+ - #0: right-index-finger
 ```
 
-## 期望 vs 实际
+## PAM 现状
 
-- 期望：M5 上 SEP/生物识别尚未支持时，安装产物**不安装或 mask** 这个 unit（或让它 `skip` 并以 `ConditionPathExists` 退出 0），系统不带红字启动。
-- 实际：unit 是 `static`，每次启动都跑，每次失败；`fprintd` 相关的 `/etc/pam.d` 调用还会在 sudo/polkit 认证时打出 `GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint'`。
+```
+/etc/pam.d/sudo:      -auth sufficient pam_fprintd.so
+/etc/pam.d/polkit-1:  -auth sufficient pam_fprintd.so
+```
 
-## 相关上游 issue
+也就是 **sudo 和图形提权已经能用指纹**。锁屏 / greeter（`/etc/pam.d/kde`）**还没**接，需要额外加一行（未做，有锁死风险，需本人同意）。
 
-- [#3698](https://github.com/aurora-silicon/linux/issues/3698) — T6030 J514s：sep 节点被禁用，同类状态
-- [aurora-installer#38](https://github.com/aurora-silicon/aurora-installer/issues/38) — J713 上采集 Touch ID 根密钥/校准
+## 还要验证的两件事（只能人按手指）
+
+```bash
+fprintd-verify wyr        # 按一下，应出现 verify-match
+sudo -k; sudo true        # 应提示 fingerprint
+```
 
 ## 证据
 
+<<<<<<< HEAD
 - `evidence/14-sep-touchid/services.txt`
 - `evidence/14-sep-touchid/setup-log.txt`
 - `evidence/14-sep-touchid/sep-nodes.txt`
@@ -86,3 +107,8 @@ note: The SEP driver has no profile for this Mac (unknown chip), so it does not
 ## 上游支持进度
 
 [Linux PR #3823](https://github.com/aurora-silicon/linux/pull/3823) 已合并 J704 指纹传感器的设备树描述。其录入和比对测试还使用了带 [PR #3791](https://github.com/aurora-silicon/linux/pull/3791) 的开发内核。#3791 提供 J704 的 SEP 启用代码，当前仍开放。现有安装的实机日志明确显示 `no platform profile for this SoC`，也没有 `/dev/sep-bio`。这解释了当前构建里注册指纹和启动 fprintd 失败的现象。服务启动失败由 [Linux #4496](https://github.com/aurora-silicon/linux/issues/4496) 跟踪。
+=======
+- `evidence/14-sep-touchid/touchid-works.txt`（现在的状态）
+- `evidence/14-sep-touchid/touchid-cannot-test.txt`（旧引导下的失败，留作对照）
+- `evidence/14-sep-touchid/setup-log.txt`、`sep-nodes.txt`、`services.txt`
+>>>>>>> 2ad12c5 (sep: Touch ID works with a device tree that carries the SEP node)

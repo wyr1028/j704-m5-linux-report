@@ -242,3 +242,25 @@ aurora-xart status                           → "SEP profile none: the driver d
 ```
 
 即两个缺口：DT 无 SEP 节点 + 驱动无 T8142 的 platform profile。已在 linux#4496 补了这条评论。
+
+## 12. Touch ID 其实能用（20:47 换 UKI 后）
+
+用户把启动项换成 `/Aurora KDE (UKI) → boot():/j704new.efi`，该 UKI 的设备树带 `soc/sep@30a600000`（compatible `apple,sep`）。同一个内核包（7.3.0-1-53）立刻绑定：
+
+```
+apple_sep 30a600000.sep: SEP platform profile: T8142/J813, J815
+apple_sep 30a600000.sep: ready in 1497 ms: 12 endpoints (cntl sbio ... stac), key store open
+/usr/bin/aurora-touchid-setup: calibration mesacal-j704.bin: installed (missing)
+                               root key  msrk-j704.bin:      installed (missing)
+```
+
+于是：
+
+```bash
+fprintd-enroll -f right-index-finger wyr
+# enroll-stage-passed ×8 → enroll-completed
+fprintd-list wyr
+ - #0: right-index-finger
+```
+
+**修正**：linux#4496 的前提不成立（不是"驱动没有 T8142 profile"，而是我引导用的设备树没有 sep 节点），已在该 issue 下更正并关闭。
