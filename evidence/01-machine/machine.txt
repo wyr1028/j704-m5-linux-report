@@ -1,0 +1,11 @@
+$ aurora-diag machine
+
+compatible   ['apple,j704', 'apple,t8142', 'apple,arm-platform']
+model        Apple MacBook Pro (14-inch, M5, 2025)
+board        apple,j704
+soc          apple,t8142
+apple        True
+firmware     {'asahi,iboot1-version': 'mBoot-20457.41.3', 'asahi,iboot2-version': 'mBoot-20457.41.3', 'asahi,m1n1-stage1-version': '1.0.0b19', 'asahi,m1n1-stage2-version': '1.0.0b19', 'asahi,os-fw-version': '27.2', 'asahi,system-fw-version': '27.2', 'u-boot,version': '2026.07-g0eb95ea82e8a'}
+haptics      False
+fans         1
+root         False

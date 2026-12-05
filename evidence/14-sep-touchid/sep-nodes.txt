@@ -1,0 +1,5 @@
+$ bash -c ls -l /dev/sep* 2>&1; echo; find /sys/firmware/devicetree -iname "*sep*" 2>/dev/null | head; echo; grep -i sep /proc/device-tree/compatible 2>/dev/null
+
+ls: cannot access '/dev/sep*': No such file or directory
+
+

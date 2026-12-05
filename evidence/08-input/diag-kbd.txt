@@ -1,0 +1,3 @@
+$ aurora-diag kbd status
+
+aurora-diag: write failed: [Errno 13] Permission denied: '/sys/class/leds/kbd_backlight/brightness'

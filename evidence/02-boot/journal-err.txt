@@ -1,0 +1,87 @@
+$ journalctl -b -p err --no-pager -o short-monotonic
+
+[    0.528052] archlinux kernel: OF: reserved mem: OVERLAP DETECTED!
+                                 gfx-data (0x0000010002458000--0x0000010002518000) overlaps with fw-data (0x0000010002458000--0x00000100025dc000)
+[    0.528056] archlinux kernel: OF: reserved mem: OVERLAP DETECTED!
+                                 fw-data (0x0000010002458000--0x00000100025dc000) overlaps with gfx1-data (0x0000010002520000--0x00000100025d4000)
+[    0.536965] archlinux kernel: pcieport 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
+[   21.822567] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.834895] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.839843] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.843890] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.844070] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.844162] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.844288] 1028 kernel: brcmfmac 0000:01:00.0: of_irq_parse_pci: failed with rc=-22
+[   21.844589] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.845121] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   22.006074] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   22.689530] 1028 systemd[1]: Failed to start Set up the Touch ID calibration when it is missing or refused.
+[   25.010532] 1028 bluetoothd[995]: src/device.c:read_device_records() Unable to load key file from /var/lib/bluetooth/80:D1:CE:11:31:13/cache/A0:5A:5E:62:42:9E: (No such file or directory)
+[   25.243662] 1028 wpa_supplicant[1014]: wld0: nl80211: kernel reports: multicast RX registrations are not supported
+[   29.802087] 1028 wpa_supplicant[1014]: wld0: nl80211: kernel reports: multicast RX registrations are not supported
+[   31.714853] 1028 org_kde_powerdevil[1425]: [  1425][  0.036522] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   31.714856] 1028 org_kde_powerdevil[1425]: [  1425][  0.036530] Traced function stack 0xaaaac1235de0 for current thread [  1425]
+[   31.714859] 1028 org_kde_powerdevil[1425]: [  1425][  0.036533]    i2c_all_relevant_i2c_buses_rw
+[   31.714863] 1028 org_kde_powerdevil[1425]: [  1425][  0.036536]    i2c_simple_rw_test
+[   31.714863] 1028 org_kde_powerdevil[1425]: [  1425][  0.036537]    i2c_open_bus_basic
+[   31.817744] 1028 org_kde_powerdevil[1425]: [  1425][  0.139410] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   32.017837] 1028 org_kde_powerdevil[1425]: [  1425][  0.339503] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   32.417964] 1028 org_kde_powerdevil[1425]: [  1425][  0.739620] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   33.218155] 1028 org_kde_powerdevil[1425]: [  1425][  1.539810] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.018305] 1028 org_kde_powerdevil[1425]: [  1425][  2.339963] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818475] 1028 org_kde_powerdevil[1425]: [  1425][  3.140130] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818486] 1028 org_kde_powerdevil[1425]: [  1425][  3.140156] (i2c_open_bus_basic            ) open() failed with 6 EACCES errors, total retry ms = 3100
+[   34.818508] 1028 org_kde_powerdevil[1425]: [  1425][  3.140179] (i2c_open_bus_basic            ) Open failed for /dev/i2c-1, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818521] 1028 org_kde_powerdevil[1425]: [  1425][  3.140191] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   34.818532] 1028 org_kde_powerdevil[1425]: [  1425][  3.140202] (i2c_open_bus_basic            ) Open failed for /dev/i2c-2, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818542] 1028 org_kde_powerdevil[1425]: [  1425][  3.140213] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   34.818554] 1028 org_kde_powerdevil[1425]: [  1425][  3.140225] (i2c_open_bus_basic            ) Open failed for /dev/i2c-3, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818564] 1028 org_kde_powerdevil[1425]: [  1425][  3.140235] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   34.818576] 1028 org_kde_powerdevil[1425]: [  1425][  3.140246] (i2c_open_bus_basic            ) Open failed for /dev/i2c-4, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818586] 1028 org_kde_powerdevil[1425]: [  1425][  3.140258] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   34.818609] 1028 org_kde_powerdevil[1425]: [  1425][  3.140279] (ddci_init                     ) Returning EACCES
+[   34.818632] 1028 org_kde_powerdevil[1425]:                            Exception in function i2c_all_relevant_i2c_buses_rw: status=EACCES(-13): Permission denied
+[   34.818637] 1028 org_kde_powerdevil[1425]:                               libddcutil requires RW access to all /dev/i2c devices that might be used for DDC.
+[   34.818642] 1028 org_kde_powerdevil[1425]:                            Caused by:
+[   34.818648] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818654] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818659] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818663] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-1, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818668] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818675] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-2, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818681] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818686] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-3, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818692] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818697] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-4, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   37.580593] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
+                                        See https://wayland.freedesktop.org/libinput/doc/1.32.0/touchpad-jumping-cursors.html for details
+[  101.497418] 1028 sudo[2041]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[  312.324230] 1028 sudo[2179]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[  479.612728] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
+                                        See https://wayland.freedesktop.org/libinput/doc/1.32.0/touchpad-jumping-cursors.html for details
+[  562.142871] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
+                                        See https://wayland.freedesktop.org/libinput/doc/1.32.0/touchpad-jumping-cursors.html for details
+[  562.142879] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
+                                        See https://wayland.freedesktop.org/libinput/doc/1.32.0/touchpad-jumping-cursors.html for details
+[  587.679355] 1028 polkit-agent-helper-1[3589]: pam_fprintd(polkit-1:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 1546.534725] 1028 sudo[6150]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 1844.722689] 1028 sudo[6569]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 1871.297231] 1028 kioworker[6640]: "TIFF directory is missing required \"ImageLength\" field"
+[ 1873.477135] 1028 kioworker[6644]: "TIFF directory is missing required \"ImageLength\" field"
+[ 1900.408594] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: libinput bug: invalid gesture event GESTURE_EVENT_TAP_TIMEOUT in state GESTURE_STATE_HOLD
+[ 2310.272479] 1028 sudo[7586]:      wyr : a password is required ; PWD=/home/wyr ; USER=root ; COMMAND=/usr/bin/true
+[ 2387.978148] 1028 sudo[7875]:      wyr : a password is required ; PWD=/home/wyr ; USER=root ; COMMAND=/usr/bin/true
+[ 2395.984297] 1028 sudo[7878]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2397.552087] MacbookPro sudo[7909]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2414.206208] MacbookPro sudo[7957]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2416.771744] MacbookPro sudo[7984]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2425.549389] MacbookPro sudo[8036]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2435.492292] MacbookPro sudo[8104]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2439.745760] MacbookPro sudo[8311]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2574.176240] MacbookPro sudo[8948]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2577.138212] MacbookPro sudo[9094]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2609.323417] MacbookPro sudo[9381]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2609.460569] MacbookPro polkit-agent-helper-1[9405]: pam_fprintd(polkit-1:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2628.667836] MacbookPro sudo[10037]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2808.758623] MacbookPro sudo[12391]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2989.375978] MacbookPro sudo[18679]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed

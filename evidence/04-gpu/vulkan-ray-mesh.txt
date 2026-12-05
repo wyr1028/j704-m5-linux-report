@@ -1,0 +1,5 @@
+$ bash -c vulkaninfo 2>/dev/null | grep -iE "ray_query|ray_tracing|mesh_shader|acceleration_structure" | sort -u
+
+	VK_EXT_mesh_shader                            : extension revision 1
+	VK_KHR_acceleration_structure                 : extension revision 13
+	VK_KHR_ray_query                              : extension revision 1

@@ -1,0 +1,12 @@
+$ bash -c echo "== pinned to cpu8"; taskset -c 8 perf stat -e cycles -- sleep 0.2 2>&1 | tail -4; echo "== pinned to cpu0"; taskset -c 0 perf stat -e cycles -- sleep 0.2 2>&1 | tail -4
+
+== pinned to cpu8
+       0.000719000 seconds user
+       0.000000000 seconds sys
+
+
+== pinned to cpu0
+       0.000713000 seconds user
+       0.000000000 seconds sys
+
+

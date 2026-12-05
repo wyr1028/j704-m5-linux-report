@@ -1,0 +1,7 @@
+=== 抓帧 ===
+codec_name=mjpeg
+width=1280
+height=720
+lavfi.signalstats.YAVG=40.8479
+lavfi.signalstats.YMAX=255
+lavfi.signalstats.SATAVG=4.89639

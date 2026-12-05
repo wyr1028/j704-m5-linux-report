@@ -1,0 +1,247 @@
+$ aurora-diag report
+
+aurora-diag report 0.5.0  <host>  2026-12-05T11:00:27Z  (personal data removed)
+
+Machine
+  model                        Apple MacBook Pro (14-inch, M5, 2025)
+  compatible                   apple,j704 apple,t8142 apple,arm-platform
+  asahi,iboot1-version         mBoot-20457.41.3
+  asahi,iboot2-version         mBoot-20457.41.3
+  asahi,m1n1-stage1-version    1.0.0b19
+  asahi,m1n1-stage2-version    1.0.0b19
+  asahi,os-fw-version          27.2
+  asahi,system-fw-version      27.2
+  u-boot,version               2026.07-g0eb95ea82e8a
+Kernel
+  release                      7.3.0-1-53-ARCH
+  version                      #1 SMP PREEMPT_DYNAMIC Fri, 04 Dec 2026 14:54:41 +0000
+  cmdline                      root=UUID=<uuid> rw rootflags=subvol=root plymouth.ignore-serial-consoles user4k=on console=tty0 loglevel=4 systemd.show_status=1 plymouth.enable=0 log_buf_len=4M systemd.unit=graphical.target systemd.wants=aurora-j704-uki-log.service systemd.set_credential_binary=systemd.extra-unit.aurora-j704-uki-log.service:W1VuaXRdCkRlc2NyaXB0aW9uPVJlY29yZCB0aGUgSjcwNCBVS0kgYm9vdApSZXF1aXJlc01vdW50c0Zvcj0vYm9vdC9lZmkKQ29uZGl0aW9uUGF0aElzTW91bnRQb2ludD0vYm9vdC9lZmkKW1NlcnZpY2VdClR5cGU9c2ltcGxlCldvcmtpbmdEaXJlY3Rvcnk9L2Jvb3QvZWZpL2F1cm9yYQpFeGVjU3RhcnQ9L3Vzci9iaW4vYmFzaCAtYyAnZm9yIGRlbGF5IGluIDAgMTAgMzA7IGRvIHNsZWVwICIkJGRlbGF5IjsgeyBkYXRlIC1JczsgdW5hbWUgLXI7IGNhdCAvc3lzL2RldmljZXMvc3lzdGVtL2NwdS9vbmxpbmU7IGxzIC1sIC9kZXYvZHJpOyBscyAtbGQgL3N5cy9idXMvcGxhdGZvcm0vZGV2aWNlcy81ODI2MDAwMDAuZ3B1L2RyaXZlcjsgc3lzdGVtY3RsIHNob3cgLXAgQWN0aXZlU3RhdGUgLXAgUmVzdWx0IHBsYXNtYWxvZ2luLnNlcnZpY2U7IGpvdXJuYWxjdGwgLWIgX0NPTU09a3dpbl93YXlsYW5kIC1uIDQwIC0tbm8tcGFnZXI7IH0gPiBqNzA0dWtpLnRtcCAyPiYxOyBtdiAtZiBqNzA0dWtpLnRtcCBqNzA0dWtpLmxvZzsgam91cm5hbGN0bCAtayAtYiAtLW5vLXBhZ2VyIC1vIHNob3J0LW1vbm90b25pYyA+IGo3MDR1a2lrLnRtcDsgbXYgLWYgajcwNHVraWsudG1wIGo3MDR1a2lrLmxvZzsgc3luYyAtZiBqNzA0dWtpay5sb2c7IGRvbmUnCg== systemd.wants=aurora-desktop-delivery.service systemd.set_credential_binary=systemd.extra-unit.aurora-desktop-delivery.service:W1VuaXRdCkRlc2NyaXB0aW9uPUNvcHkgdGhlIHByZXBhcmVkIGZpbGVzIHRvIHRoZSBMaW51eCBkZXNrdG9wClJlcXVpcmVzTW91bnRzRm9yPS9ib290L2VmaQpDb25kaXRpb25QYXRoSXNNb3VudFBvaW50PS9ib290L2VmaQpDb25kaXRpb25QYXRoRXhpc3RzPSEvYm9vdC9lZmkvajcwNHVraS5lZmkuZXh0cmEuZC9kZWxpdmVyeS5kb25lCltTZXJ2aWNlXQpUeXBlPXNpbXBsZQpFeGVjU3RhcnQ9L3Vzci9iaW4vYmFzaCAvYm9vdC9lZmkvajcwNHVraS5lZmkuZXh0cmEuZC9kZWxpdmVyLnNoCg==
+  tainted                      4
+  os                           Arch Linux ARM
+ANE
+  /sys/firmware/devicetree/base/soc/ane@420000000 status okay, driver ane_t6021, generation unknown, compatible apple,t8142-ane
+  /dev/accel/accel0            ane_t6021, unknown
+    dt_node                      /sys/firmware/devicetree/base/soc/ane@420000000
+    dt_status                    okay
+    compatible                   ['apple,t8142-ane']
+    firmware_version             None
+    firmware_source              None
+    client_count                 None
+    clients_complete             False
+    performance_level            None
+    memory_vote                  None
+    performance_error            None
+    power_state                  suspended
+    wedged                       0
+    error_counters               {}
+    counters                     {'busy_ns': 0, 'jobs': 0}
+    last_benchmark               None
+  warn                         Unavailable telemetry (generation, firmware_version, client_count, complete client visibility); use a matching Aurora ANE kernel and grant the administrator access to restricted status files.
+  warn                         No saved benchmark exists for this device; save a result from the separately installed ANE smoke tool.
+GPU (kernel)
+  582600000.gpu                aurora 1.0.0 Aurora GPU for Apple AGX, nodes /dev/dri/card0 /dev/dri/renderD128
+    driver                       aurora
+    nodes                        /dev/dri/card0 /dev/dri/renderD128
+    kernel_driver                aurora 1.0.0 (Aurora GPU for Apple AGX)
+    runtime_status               active
+    agx_stats.utilisation_status valid
+    agx_stats.util_tiler_percent 0
+    agx_stats.util_renderer_percent 0
+    agx_stats.util_device_percent 0
+    agx_stats.pstate_status      valid
+    agx_stats.pstate             0
+    agx_stats.requested_frequency_hz unsupported
+    agx_stats.achieved_frequency_hz 0
+    agx_stats.busy_ns            4704923185
+    agx_stats.power_mw           unsupported
+    agx_stats.temperature_raw    unsupported
+    agx_stats.utilisation_source firmware-statistics-tag-0x13
+    agx_stats.utilisation_samples 0
+    agx_stats.utilisation_host_ns 3006789150037
+    util                         0.0
+    gpu_mem_limit_pct            50
+    gpu_memory.user_committed    2300184920
+    gpu_memory.user_resident     2300180968
+    gpu_memory.kernel_resident   107347968
+    gpu_memory.limit             21376386662
+    gpu_memory.client_limit      15952527360
+    gpu_memory.refused           0
+    gpu_memory.user_kept         0
+    idle_off_delay_ms            2
+    temp.GPU_Temperature_1       39.968
+    temp.GPU_Temperature_2       39.937
+    temp.GPU_Temperature_3       39.953
+    temp.GPU_Temperature_4       39.921
+    temp.GPU_Temperature_5       39.953
+    temp.GPU_Temperature_6       40.0
+    temp.GPU_Temperature_7       39.968
+    temp.GPU_Temperature_8       39.921
+    client plasmashell[1355]     866.5 MiB resident, 1 clients
+    client WebKitWebProces[2510] 377.7 MiB resident, 1 clients
+    client firefox[19003]        261.5 MiB resident, 2 clients
+    client Xwayland[1450]        134.6 MiB resident, 2 clients
+    client clash-verge[2430]     76.4 MiB resident, 1 clients
+    client xdg-desktop-por[1904] 0.5 MiB resident, 1 clients
+Mesa
+  asahi_icd.aarch64.json       /usr/lib/libvulkan_asahi.so (api 1.4.363)
+  intel_hasvk_icd.aarch64.json /usr/lib/libvulkan_intel_hasvk.so (api 1.3.363)
+  intel_icd.aarch64.json       /usr/lib/libvulkan_intel.so (api 1.4.363)
+  nouveau_icd.aarch64.json     /usr/lib/libvulkan_nouveau.so (api 1.4.363)
+  radeon_icd.aarch64.json      /usr/lib/libvulkan_radeon.so (api 1.4.363)
+  package                      mesa-aurora
+  package                      vulkan-aurora
+Vulkan
+  instance                     1.4.363
+  GPU0 Apple M5 (G17G C0)
+    deviceType                   PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+    apiVersion                   1.4.363
+    driverVersion                26.2.99
+    driverID                     UNKNOWN_VkDriverId_value35
+    driverName                   Borealis
+    driverInfo                   Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+    conformanceVersion           <ip>
+    extension_count              186
+    features_enabled             262
+    features_total               324
+    format_count                 223
+    core features off            depthBounds, shaderFloat64, shaderStorageImageMultisample, sparseResidency16Samples, sparseResidency2Samples, sparseResidency4Samples, sparseResidency8Samples, variableMultisampleRate
+    heap0                        14.86 GiB (budget 10.95 GiB) MEMORY_HEAP_DEVICE_LOCAL_BIT
+    maxImageDimension2D          16384
+    maxComputeWorkGroupInvocations 1024
+    maxComputeSharedMemorySize   32768
+    maxBoundDescriptorSets       16
+    maxPushConstantsSize         256
+    maxMemoryAllocationCount     4096
+    maxSamplerAnisotropy         16
+    maxViewports                 16
+    maxColorAttachments          8
+    timestampPeriod              1
+OpenGL / GLES (EGL 1.5, platform surfaceless)
+  gl_core                      Apple M5 (G17G C0) | 4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) | GLSL 4.60 | core profile | 215 extensions | native
+                                 TEXTURE_SIZE 16384, SAMPLES 4, COLOR_ATTACHMENTS 8, COMPUTE_WORK_GROUP_INVOCATIONS 1024, TEXTURE_ANISOTROPY 16.0
+  gl_compat                    Apple M5 (G17G C0) | 4.6 (Compatibility Profile) Mesa 26.3.0-devel (git-d1c183b2c3) | GLSL 4.60 | compatibility profile | 293 extensions | native
+                                 TEXTURE_SIZE 16384, SAMPLES 4, COLOR_ATTACHMENTS 8, COMPUTE_WORK_GROUP_INVOCATIONS 1024, TEXTURE_ANISOTROPY 16.0
+  gles                         Apple M5 (G17G C0) | OpenGL ES 3.2 Mesa 26.3.0-devel (git-d1c183b2c3) | GLSL OpenGL ES GLSL ES 3.20 | es profile | 155 extensions | native
+                                 TEXTURE_SIZE 16384, SAMPLES 4, COLOR_ATTACHMENTS 8, COMPUTE_WORK_GROUP_INVOCATIONS 1024, TEXTURE_ANISOTROPY 16.0
+  zink forced                  no
+Compliance (spot checks, see docs/COMPLIANCE.md)
+  vulkan:Apple M5 (G17G C0)    1.4.363, 53 checked, missing: none, conformance <ip> (not submitted)
+  gl:gl_core                   4.6, 23 checked, missing: none
+  gl:gl_compat                 4.6, 23 checked, missing: none
+  gl:gles                      ES 3.2, 19 checked, missing: none
+Clocks
+  cpu policy0                  300.0 MHz now, 300.0-4608.0, 20-step ladder, schedutil
+  cpu policy1                  972.0 MHz now, 300.0-3048.0, 9-step ladder, schedutil
+  opp-table-0                  1152 1584 1992 2352 2700 2964 300 3048 972 MHz
+  opp-table-1                  1308 1608 1932 2220 2508 2820 300 3072 3300 3516 3720 3876 4020 4176 4248 4272 4332 4428 4512 4608 MHz
+  opp-table-gpu                0 338 486 636 796 888 988 1084 1182 1278 1374 1470 1578 1620 MHz
+  memory                       29.7 GiB, speed not exposed by the kernel (no memory-controller devfreq, no SMBIOS type 17)
+Sensors
+  lid_angle_deg                117.0
+  ambient_lux                  872.188537
+  hottest_die                  {"sensor": "zone:macsmc_soc_die", "C": 41.343}
+  backlight                    450
+  battery                      {"capacity": 58, "power_now": 28.639, "status": "Charging", "temp": 30.5, "voltage_now": 12.008}
+  power_W                      {"macsmc_battery power1_input": 28.639, "macsmc_ac power1_input": 42.928, "Total System Power": 15.27, "AC Input Power": 42.928, "3.8 V Rail Power": 5.414, "Heatpipe Power": 2.512}
+  speaker_protection           {"speakerguardd_v2": "inactive", "speakerguardd_v2_graph": null, "speakerguardd": "inactive", "speakersafetyd": "inactive", "armed": null, "hottest_coil_C": null}
+  fans                         Fan 0 rpm
+  haptics                      no trackpad actuator HID device
+  temperatures                 68 channels
+Drivers
+  apple-admac                  393800000.dma-controller,3aa140000.dma-controller,3d3200000.dma-controller,506140000.dma-controller
+  apple-ave                    281100000.video-codec
+  apple-cio-reset              not bound
+  apple-clpc                   382700000.power-management:performance-controller@1
+  apple-dart                   281080000.iommu,2810a0000.iommu,286300000.iommu,286340000.iommu,301020000.iommu,305260000.iommu,380300000.iommu,390fc0000.iommu,394800000.iommu,3a1020000.iommu,3aa180000.iommu,3aa300000.iommu,3aa340000.iommu,402f00000.iommu,402f80000.iommu,40af00000.iommu,40af80000.iommu,41af00000.iommu,41af80000.iommu,421800000.iommu,421820000.iommu,421840000.iommu,488000000.iommu,4a28c0000.iommu,4a28e0000.iommu,4a2900000.iommu,501020000.iommu,506180000.iommu,506300000.iommu,506340000.iommu
+  apple-dcp                    286e00000.dcp,3aae00000.dcp,506e00000.dcp
+  apple-display-crossbar       40304c000.mux-controller,40b04c000.mux-controller,41304c000.mux-controller
+  apple-dockchannel-uart       38812c000.serial
+  apple-drm                    display-subsystem
+  apple-gfx-tvm                not bound
+  apple-gpio-pinctrl           3881f0000.pinctrl,390824000.pinctrl,39a000000.pinctrl
+  apple-isp                    4a0000000.isp
+  apple-jpeg                   301000000.jpeg,301060000.jpeg
+  apple-m1-cpu-pmu             pmu
+  apple-mailbox                286e08000.mailbox,380e08000.mailbox,38c608000.mailbox,390608000.mailbox,394608000.mailbox,3aae08000.mailbox,3d067c000.mailbox,481608000.mailbox,506e08000.mailbox,582600000.mailbox,582e00000.mailbox
+  apple-mcc                    not bound
+  apple-pmc                    382700000.power-management
+  apple-pmgr-misc              not bound
+  apple-pmgr-psd               not bound
+  apple-pmgr-pwrstate          380700000.power-management:power-controller@190,380700000.power-management:power-controller@198,380700000.power-management:power-controller@298,380700000.power-management:power-controller@2a0,380700000.power-management:power-controller@2a8,380700000.power-management:power-controller@2b8,380700000.power-management:power-controller@2c0,380700000.power-management:power-controller@2c8,380700000.power-management:power-controller@2d0,380700000.power-management:power-controller@2d8,380700000.power-management:power-controller@2e0,380700000.power-management:power-controller@2e8,380700000.power-management:power-controller@2f0,380700000.power-management:power-controller@2f8,380700000.power-management:power-controller@300,380700000.power-management:power-controller@308,380700000.power-management:power-controller@310,380700000.power-management:power-controller@320,380700000.power-management:power-controller@330,380700000.power-management:power-controller@350,380700000.power-management:power-controller@360,380700000.power-management:power-controller@390,380700000.power-management:power-controller@3a8,380700000.power-management:power-controller@3b0,380700000.power-management:power-controller@3b8,380700000.power-management:power-controller@4000,380700000.power-management:power-controller@4008,380700000.power-management:power-controller@4018,380700000.power-management:power-controller@4020,380700000.power-management:power-controller@4030,380700000.power-management:power-controller@4048,380700000.power-management:power-controller@4050,380700000.power-management:power-controller@408,380700000.power-management:power-controller@410,380700000.power-management:power-controller@418,380700000.power-management:power-controller@420,380700000.power-management:power-controller@428,380700000.power-management:power-controller@440,380700000.power-management:power-controller@460,380700000.power-management:power-controller@520,380700000.power-management:power-controller@560,380700000.power-management:power-controller@598,380700000.power-management:power-controller@5a0,380700000.power-management:power-controller@8000,380700000.power-management:power-controller@8008,380700000.power-management:power-controller@8010,380700000.power-management:power-controller@8018,380700000.power-management:power-controller@8020,388280000.power-management:power-controller@100,388280000.power-management:power-controller@70,388280000.power-management:power-controller@78,388280000.power-management:power-controller@c8,388280000.power-management:power-controller@d0,388280000.power-management:power-controller@d8,388280000.power-management:power-controller@e0,388280000.power-management:power-controller@e8,388280000.power-management:power-controller@f0,388280000.power-management:power-controller@f8,388284000.power-management:power-controller@100,388284000.power-management:power-controller@108,388284000.power-management:power-controller@110,388284000.power-management:power-controller@118,388284000.power-management:power-controller@120,388284000.power-management:power-controller@128,388284000.power-management:power-controller@130,388284000.power-management:power-controller@140,388284000.power-management:power-controller@150,580e80000.power-management:power-controller@0,580e80000.power-management:power-controller@110
+  apple-pmp-report             3803c0000.pmp-report
+  apple-pmp-report-entry       3803c0000.pmp-report:report@13,3803c0000.pmp-report:report@1a
+  apple-pmu-rtc                not bound
+  apple-prores                 3a1000000.prores
+  apple-pwm                    3a5040000.pwm
+  apple-qspi                   3a5118000.spi
+  apple-sart                   485c50000.iommu
+  apple-scaler                 305000000.scaler
+  apple-sio                    not bound
+  apple-sleep                  not bound
+  apple-spi                    3a5108000.spi
+  apple-spmi                   388714000.spmi,388908000.spmi,388a08000.spmi
+  apple-t6041-cio-reconfig     not bound
+  apple-t6050-dp-phy           not bound
+  apple-t8140-bootstrap        not bound
+  apple-watchdog               3882b0000.watchdog
+  apple_aop                    390c00000.aop
+  apple_pmp                    380500000.pmp
+  apple_sep                    not bound
+  aurora                       582600000.gpu
+  aurora-g15                   not bound
+  aurora-g16                   not bound
+  aurora-g18                   not bound
+  avd                          501080000.avd
+  cpuidle-apple                cpuidle-apple
+  dcp-dp-audio                 audio-controller-1,audio-controller-2
+  dockchannel                  394b14000.fifo
+  dockchannel-hid              394b30000.input
+  dwc3                         not bound
+  dwc3-apple                   402280000.usb,40a280000.usb,41a280000.usb
+  i2c-apple                    3a5014000.i2c,3a501c000.i2c
+  iio_aop_als                  als.4.auto
+  iio_aop_las                  las.2.auto
+  isp1760                      not bound
+  macsmc                       38c600000.smc
+  macsmc-gpio                  macsmc-gpio
+  macsmc-hwmon                 macsmc-hwmon
+  macsmc-input                 macsmc-input
+  macsmc-power                 macsmc-power
+  macsmc-reboot                macsmc-reboot
+  macsmc-rtc                   macsmc-rtc
+  nvme-apple                   4c5cc0000.nvme
+  pcie-apple                   not bound
+  pcie-apple-msi               488028000.msi-controller
+  phy-apple-atc                403000000.phy,40b000000.phy,413000000.phy,41b000000.phy
+  phy-apple-t6040-usb2         not bound
+  rtkit-helper                 394600000.mtp
+  snd-soc-macaudio             sound
+  snd_soc_t8152_aop_audio      audio.6.auto
+  t6050-aop                    not bound
+Kernel errors and warnings
+  count                        23
+    OF: reserved mem: OVERLAP DETECTED!
+    gfx-data (0x0000010002458000--0x0000010002518000) overlaps with fw-data (0x0000010002458000--0x00000100025dc000)
+    OF: reserved mem: OVERLAP DETECTED!
+    fw-data (0x0000010002458000--0x00000100025dc000) overlaps with gfx1-data (0x0000010002520000--0x00000100025d4000)
+    pcieport 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
+    apple-drm display-subsystem: [drm] format XR24 little-endian (0x34325258) not supported
+    platform led-controller: deferred probe pending: leds_pwm: unable to request PWM for kbd_backlight
+    hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+    hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+    hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+    hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+    hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+    hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+    brcmfmac 0000:01:00.0: of_irq_parse_pci: failed with rc=-22
+    hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+    hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+    spi-nor spi1.0: supply vcc not found, using dummy regulator
+    aurora 582600000.gpu: GPU operating points not used (Voltage(0)), the board's tables instead
+    hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+    FAT-fs (nvme0n1p4): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+    Bluetooth: hci0: HCI LE Coded PHY feature bit is set, but its usage is not supported.
+    workqueue: work func _RNvXsd_NtCs5lxGbhOOw2k_6kernel9workqueueINtNtNtB7_4sync3arc3ArcNtCsca1YkfrSzMp_15t8152_aop_audio13T8152AopAudioEINtB5_15WorkItemPointerKy1_E3runB11_ [snd_soc_t8152_aop_audio] enq
+    FAT-fs (nvme0n1p4): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+
+generated in 1.1 s

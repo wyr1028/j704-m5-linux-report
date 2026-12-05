@@ -1,0 +1,10 @@
+$ bash -c for d in /dev/video*; do n=$(cat /sys/class/video4linux/$(basename $d)/name 2>/dev/null); echo -n "$d $n: "; v4l2-ctl -d $d --info 2>&1 | grep -oE "Driver name *: .*" | head -1; done
+
+/dev/video0 apple-isp: Driver name      : apple-isp
+/dev/video10 apple-prores: Driver name      : apple-prores
+/dev/video11 apple-prores-decode: Driver name      : apple-prores
+/dev/video12 apple-jpeg: Driver name      : apple-jpeg
+/dev/video13 apple-ave: Driver name      : apple-ave
+/dev/video14 apple-jpeg: Driver name      : apple-jpeg
+/dev/video15 avd: Driver name      : avd
+/dev/video16 apple-scaler: Driver name      : apple-scaler

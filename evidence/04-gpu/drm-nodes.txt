@@ -1,0 +1,25 @@
+$ bash -c ls -l /dev/dri; echo; for d in /dev/dri/card*; do echo "== $d"; cat /sys/class/drm/$(basename $d)/device/uevent 2>/dev/null; done
+
+total 0
+drwxr-xr-x  2 root root        100 Dec  5 10:10 by-path
+crw-rw----+ 1 root video  226,   0 Dec  5 11:00 card0
+crw-rw----+ 1 root video  226,   1 Dec  5 10:57 card1
+crw-rw-rw-  1 root render 226, 128 Dec  5 11:00 renderD128
+
+== /dev/dri/card0
+DRIVER=aurora
+OF_NAME=gpu
+OF_FULLNAME=/soc/gpu@582600000
+OF_COMPATIBLE_0=apple,agx-t8142
+OF_COMPATIBLE_N=1
+MODALIAS=of:NgpuT(null)Capple,agx-t8142
+== /dev/dri/card1
+DRIVER=apple-drm
+OF_NAME=display-subsystem
+OF_FULLNAME=/display-subsystem
+OF_COMPATIBLE_0=apple,t8142-display-subsystem
+OF_COMPATIBLE_1=apple,display-subsystem
+OF_COMPATIBLE_N=2
+OF_ALIAS_0=disp0
+OF_ALIAS_1=dispext1
+MODALIAS=of:Ndisplay-subsystemT(null)Capple,t8142-display-subsystemCapple,display-subsystem

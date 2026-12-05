@@ -1,0 +1,24 @@
+=== nvme id-ctrl ===
+sn        : <nvme-serial-redacted>
+mn        : APPLE SSD AP1024Z
+fr        : 241.40.4
+vwci      : 0
+oncs      : 0x4
+vwc       : 0x1
+trattr    : 0
+
+=== nvme smart ===
+Smart Log for NVME device:nvme0 namespace-id:ffffffff
+critical_warning                         : 0
+temperature                              : 39 °C (312 K, 102 °F)
+available_spare                          : 100%
+available_spare_threshold                : 99%
+percentage_used                          : 1%
+endurance group critical warning summary : 0
+informative warning                      : 0
+Data Units Read                          : 40569982 (20.77 TB)
+Data Units Written                       : 37898120 (19.40 TB)
+host_read_commands                       : 364267199
+host_write_commands                      : 404884066
+
+=== fstrim ===

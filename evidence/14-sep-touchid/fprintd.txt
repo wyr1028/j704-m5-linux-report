@@ -1,0 +1,3 @@
+$ bash -c fprintd-list $(whoami) 2>&1 | head -10
+
+Impossible to get devices: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'net.reactivated.Fprint': unit failed

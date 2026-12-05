@@ -1,0 +1,26 @@
+$ bash -c aplay -l; echo; arecord -l
+
+**** List of PLAYBACK Hardware Devices ****
+card 1: AppleJ704 [MacBook Pro J704], device 0: Primary (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: AppleJ704 [MacBook Pro J704], device 1: Secondary (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 8: HDMI [Apple HDMI], device 0: Apple HDMI [Apple HDMI]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 9: USBC [Apple USB-C DisplayPort], device 0: Apple USB-C DisplayPort [Apple USB-C DisplayPort]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+
+**** List of CAPTURE Hardware Devices ****
+card 0: AppleJ704HPAI [MacBook Pro J704 HPAI], device 0: hpai [Microphone Array]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: AppleJ704 [MacBook Pro J704], device 0: Primary (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: AppleJ704 [MacBook Pro J704], device 2: Speaker Sense (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0

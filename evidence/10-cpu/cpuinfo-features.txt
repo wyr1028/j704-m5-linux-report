@@ -1,0 +1,3 @@
+$ bash -c grep -m1 -E "^Features|^flags" /proc/cpuinfo
+
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti mte ecv afp rpres sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16 cssc sme2 sme2p1 smei16i32 smebi32i32 smeb16b16 smef16f16 hbc mtefar mtestoreonly apple_apflg

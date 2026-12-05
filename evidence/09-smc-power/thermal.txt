@@ -1,0 +1,9 @@
+$ bash -c ls /sys/class/thermal; echo; for z in /sys/class/thermal/thermal_zone*; do echo -n "$(cat $z/type): "; cat $z/temp; done
+
+cooling_device0
+cooling_device1
+thermal_zone0
+thermal_zone1
+
+macsmc-battery: 30500
+macsmc_soc_die: 42109

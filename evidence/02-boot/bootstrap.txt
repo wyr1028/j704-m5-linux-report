@@ -1,0 +1,6 @@
+$ ls -l /boot/efi /boot/efi/EFI /boot/efi/EFI/BOOT /boot/efi/aurora
+
+ls: cannot access '/boot/efi/EFI': Permission denied
+ls: cannot access '/boot/efi/EFI/BOOT': Permission denied
+ls: cannot access '/boot/efi/aurora': Permission denied
+ls: cannot open directory '/boot/efi': Permission denied

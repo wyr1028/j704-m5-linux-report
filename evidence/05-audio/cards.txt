@@ -1,0 +1,10 @@
+$ cat /proc/asound/cards
+
+ 0 [AppleJ704HPAI  ]: aop_audio - MacBook Pro J704 HPAI
+                      MacBook Pro J704 High-Power Audio Interface
+ 1 [AppleJ704      ]: macaudio - MacBook Pro J704
+                      MacBook Pro J704
+ 8 [HDMI           ]: apple_dcp - Apple HDMI
+                      Apple HDMI audio
+ 9 [USBC           ]: apple_dcp - Apple USB-C DisplayPort
+                      Apple USB-C DisplayPort audio

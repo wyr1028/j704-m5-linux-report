@@ -1,0 +1,16 @@
+=== AVD 硬件解码 (vaapi -> /dev/dri/renderD128) ===
+libva-v4l2request: detected 1 Request API decoder
+libva-v4l2request: detected 1 stateful V4L2 encoder
+libva-v4l2request: decoding h264 via /dev/video15 [avd] (media /dev/media0)
+libva-v4l2request: surface 0x04000000 was exported before its first decode; decoding into client-exported dma-bufs
+libva-v4l2request: using CAPTURE format NV12 (1280x720)
+
+real	0m0.120s
+user	0m0.044s
+sys	0m0.021s
+
+=== 软件解码对照 ===
+
+real	0m0.100s
+user	0m0.294s
+sys	0m0.021s

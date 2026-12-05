@@ -1,0 +1,10 @@
+$ bash -c grep -H . /sys/class/video4linux/*/name | sort
+
+/sys/class/video4linux/video0/name:apple-isp
+/sys/class/video4linux/video10/name:apple-prores
+/sys/class/video4linux/video11/name:apple-prores-decode
+/sys/class/video4linux/video12/name:apple-jpeg
+/sys/class/video4linux/video13/name:apple-ave
+/sys/class/video4linux/video14/name:apple-jpeg
+/sys/class/video4linux/video15/name:avd
+/sys/class/video4linux/video16/name:apple-scaler

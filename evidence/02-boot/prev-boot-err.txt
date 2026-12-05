@@ -1,0 +1,65 @@
+$ journalctl -b -1 -p err --no-pager -o short-monotonic
+
+[    0.438630] archlinux kernel: OF: reserved mem: OVERLAP DETECTED!
+                                 gfx-data (0x0000010002458000--0x0000010002518000) overlaps with fw-data (0x0000010002458000--0x00000100025dc000)
+[    0.438646] archlinux kernel: OF: reserved mem: OVERLAP DETECTED!
+                                 fw-data (0x0000010002458000--0x00000100025dc000) overlaps with gfx1-data (0x0000010002520000--0x00000100025d4000)
+[    0.487504] archlinux kernel: pcieport 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
+[    9.988437] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[    9.992164] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[    9.999310] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.004597] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.008196] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.008282] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.008452] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.008627] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.008705] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.015542] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.018560] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.019591] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.019697] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.019790] 1028 kernel: brcmfmac 0000:01:00.0: of_irq_parse_pci: failed with rc=-22
+[   10.023756] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.026644] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.027419] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.032168] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.032271] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.033255] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   10.778843] 1028 systemd[1]: Failed to start Set up the Touch ID calibration when it is missing or refused.
+[   13.067279] 1028 bluetoothd[870]: src/device.c:read_device_records() Unable to load key file from /var/lib/bluetooth/80:D1:CE:11:31:13/cache/A0:5A:5E:62:42:9E: (No such file or directory)
+[   13.292155] 1028 wpa_supplicant[889]: wld0: nl80211: kernel reports: multicast RX registrations are not supported
+[   17.863270] 1028 wpa_supplicant[889]: wld0: nl80211: kernel reports: multicast RX registrations are not supported
+[   19.964548] 1028 org_kde_powerdevil[1345]: [  1345][  0.031405] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   19.964552] 1028 org_kde_powerdevil[1345]: [  1345][  0.031416] Traced function stack 0xaaaaca5012b0 for current thread [  1345]
+[   19.964554] 1028 org_kde_powerdevil[1345]: [  1345][  0.031420]    i2c_all_relevant_i2c_buses_rw
+[   19.964557] 1028 org_kde_powerdevil[1345]: [  1345][  0.031421]    i2c_simple_rw_test
+[   19.964558] 1028 org_kde_powerdevil[1345]: [  1345][  0.031422]    i2c_open_bus_basic
+[   20.068294] 1028 org_kde_powerdevil[1345]: [  1345][  0.135150] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   20.268396] 1028 org_kde_powerdevil[1345]: [  1345][  0.335250] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   20.668478] 1028 org_kde_powerdevil[1345]: [  1345][  0.735338] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   21.468559] 1028 org_kde_powerdevil[1345]: [  1345][  1.535417] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   22.268655] 1028 org_kde_powerdevil[1345]: [  1345][  2.335511] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068748] 1028 org_kde_powerdevil[1345]: [  1345][  3.135604] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068751] 1028 org_kde_powerdevil[1345]: [  1345][  3.135615] (i2c_open_bus_basic            ) open() failed with 6 EACCES errors, total retry ms = 3100
+[   23.068760] 1028 org_kde_powerdevil[1345]: [  1345][  3.135625] (i2c_open_bus_basic            ) Open failed for /dev/i2c-1, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068766] 1028 org_kde_powerdevil[1345]: [  1345][  3.135629] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   23.068770] 1028 org_kde_powerdevil[1345]: [  1345][  3.135634] (i2c_open_bus_basic            ) Open failed for /dev/i2c-2, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068773] 1028 org_kde_powerdevil[1345]: [  1345][  3.135638] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   23.068778] 1028 org_kde_powerdevil[1345]: [  1345][  3.135642] (i2c_open_bus_basic            ) Open failed for /dev/i2c-3, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068783] 1028 org_kde_powerdevil[1345]: [  1345][  3.135647] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   23.068787] 1028 org_kde_powerdevil[1345]: [  1345][  3.135651] (i2c_open_bus_basic            ) Open failed for /dev/i2c-4, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068797] 1028 org_kde_powerdevil[1345]: [  1345][  3.135662] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   23.068805] 1028 org_kde_powerdevil[1345]: [  1345][  3.135669] (ddci_init                     ) Returning EACCES
+[   23.068813] 1028 org_kde_powerdevil[1345]:                            Exception in function i2c_all_relevant_i2c_buses_rw: status=EACCES(-13): Permission denied
+[   23.068815] 1028 org_kde_powerdevil[1345]:                               libddcutil requires RW access to all /dev/i2c devices that might be used for DDC.
+[   23.068816] 1028 org_kde_powerdevil[1345]:                            Caused by:
+[   23.068817] 1028 org_kde_powerdevil[1345]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   23.068820] 1028 org_kde_powerdevil[1345]:                                  Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068820] 1028 org_kde_powerdevil[1345]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   23.068823] 1028 org_kde_powerdevil[1345]:                                  Open failed for /dev/i2c-1, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068823] 1028 org_kde_powerdevil[1345]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   23.068825] 1028 org_kde_powerdevil[1345]:                                  Open failed for /dev/i2c-2, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068827] 1028 org_kde_powerdevil[1345]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   23.068828] 1028 org_kde_powerdevil[1345]:                                  Open failed for /dev/i2c-3, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   23.068829] 1028 org_kde_powerdevil[1345]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   23.068832] 1028 org_kde_powerdevil[1345]:                                  Open failed for /dev/i2c-4, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293

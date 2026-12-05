@@ -1,0 +1,8 @@
+$ bash -c cryptsetup benchmark --cipher aes-xts --key-size 256 2>&1 | tail -6; echo; cryptsetup benchmark --cipher aes-cbc --key-size 256 2>&1 | tail -4
+
+# Tests are approximate using memory only (no storage IO).
+# Algorithm |       Key |      Encryption |      Decryption
+    aes-xts        256b      2973.8 MiB/s      2973.5 MiB/s
+
+Cipher aes-cbc (with 256 bits key) is not available.
+# Tests are approximate using memory only (no storage IO).

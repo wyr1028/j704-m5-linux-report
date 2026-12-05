@@ -1,0 +1,9 @@
+$ bash -c systemctl status speakerguardd --no-pager; echo; ls -l /etc/systemd/system/speakerguardd.service; echo; journalctl -u speakerguardd -b --no-pager | tail -20
+
+○ speakerguardd.service
+     Loaded: masked (Reason: Unit speakerguardd.service is masked.)
+     Active: inactive (dead)
+
+lrwxrwxrwx 1 root root 9 Dec  4 16:30 /etc/systemd/system/speakerguardd.service -> /dev/null
+
+-- No entries --

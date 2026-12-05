@@ -1,0 +1,65 @@
+$ aurora-diag audio
+
+speaker.speakerguardd-v2.service                 inactive                 
+speaker.speakerguardd.service                    inactive                 
+speaker.speakersafetyd.service                   inactive                 
+alsa.AppleJ704HPAI.card                          0                        
+alsa.AppleJ704.card                              1                        
+alsa.AppleJ704.Headphone_Jack                  w off                      numid=1 CARD
+alsa.AppleJ704.Headset_Mic_Jack                w off                      numid=2 CARD
+alsa.AppleJ704.Headphone_Switch                w on                       numid=41 MIXER
+alsa.AppleJ704.Headphone_Playback_Mux          w 0                        numid=50 MIXER
+alsa.AppleJ704.Headset_Mic_Switch              w off                      numid=42 MIXER
+alsa.AppleJ704.Jack_ADC_HPF_Switch             w off                      numid=8 MIXER
+alsa.AppleJ704.Jack_ADC_PGA_Capture_Volume     w 0                        numid=5 MIXER
+alsa.AppleJ704.Jack_ADC_Preamp_Capture_Volume  w 0                        numid=4 MIXER
+alsa.AppleJ704.Jack_ADC_WNF_Switch             w off                      numid=6 MIXER
+alsa.AppleJ704.Jack_DAC_Playback_Volume        w 209,209                  numid=3 MIXER
+alsa.AppleJ704.Jack_DACA_Select                w 2                        numid=51 MIXER
+alsa.AppleJ704.Jack_DACB_Select                w 3                        numid=52 MIXER
+alsa.AppleJ704.Jack_HPF_Corner_Frequency       w 0                        numid=9 MIXER
+alsa.AppleJ704.Jack_SDOUT1_Select              w 1                        numid=53 MIXER
+alsa.AppleJ704.Jack_WNF_Corner_Frequency       w 0                        numid=7 MIXER
+alsa.AppleJ704.Left_Tweeter_Amp_Fault_Status   w 0,0,0                    numid=34 MIXER
+alsa.AppleJ704.Left_Tweeter_Amp_Gain_Volume    w 15                       numid=31 MIXER
+alsa.AppleJ704.Left_Tweeter_ISENSE_Switch      w off                      numid=67 MIXER
+alsa.AppleJ704.Left_Tweeter_Speaker_Volume     w 1                        numid=30 MIXER
+alsa.AppleJ704.Left_Tweeter_VSENSE_Switch      w off                      numid=68 MIXER
+alsa.AppleJ704.Left_Woofer_1_Amp_Fault_Status  w 0,0,0                    numid=14 MIXER
+alsa.AppleJ704.Left_Woofer_1_Amp_Gain_Volume   w 15                       numid=11 MIXER
+alsa.AppleJ704.Left_Woofer_1_ISENSE_Switch     w off                      numid=55 MIXER
+alsa.AppleJ704.Left_Woofer_1_Speaker_Volume    w 1                        numid=10 MIXER
+alsa.AppleJ704.Left_Woofer_1_VSENSE_Switch     w off                      numid=56 MIXER
+alsa.AppleJ704.Left_Woofer_2_Amp_Fault_Status  w 0,0,0                    numid=24 MIXER
+alsa.AppleJ704.Left_Woofer_2_Amp_Gain_Volume   w 15                       numid=21 MIXER
+alsa.AppleJ704.Left_Woofer_2_ISENSE_Switch     w off                      numid=61 MIXER
+alsa.AppleJ704.Left_Woofer_2_Speaker_Volume    w 1                        numid=20 MIXER
+alsa.AppleJ704.Left_Woofer_2_VSENSE_Switch     w off                      numid=62 MIXER
+alsa.AppleJ704.Right_Tweeter_Amp_Fault_Status  w 0,0,0                    numid=39 MIXER
+alsa.AppleJ704.Right_Tweeter_Amp_Gain_Volume   w 15                       numid=36 MIXER
+alsa.AppleJ704.Right_Tweeter_ISENSE_Switch     w off                      numid=70 MIXER
+alsa.AppleJ704.Right_Tweeter_Speaker_Volume    w 1                        numid=35 MIXER
+alsa.AppleJ704.Right_Tweeter_VSENSE_Switch     w off                      numid=71 MIXER
+alsa.AppleJ704.Right_Woofer_1_Amp_Fault_Status w 0,0,0                    numid=19 MIXER
+alsa.AppleJ704.Right_Woofer_1_Amp_Gain_Volume  w 15                       numid=16 MIXER
+alsa.AppleJ704.Right_Woofer_1_ISENSE_Switch    w off                      numid=58 MIXER
+alsa.AppleJ704.Right_Woofer_1_Speaker_Volume   w 1                        numid=15 MIXER
+alsa.AppleJ704.Right_Woofer_1_VSENSE_Switch    w off                      numid=59 MIXER
+alsa.AppleJ704.Right_Woofer_2_Amp_Fault_Status w 0,0,0                    numid=29 MIXER
+alsa.AppleJ704.Right_Woofer_2_Amp_Gain_Volume  w 15                       numid=26 MIXER
+alsa.AppleJ704.Right_Woofer_2_ISENSE_Switch    w off                      numid=64 MIXER
+alsa.AppleJ704.Right_Woofer_2_Speaker_Volume   w 1                        numid=25 MIXER
+alsa.AppleJ704.Right_Woofer_2_VSENSE_Switch    w off                      numid=65 MIXER
+alsa.AppleJ704.Speaker_Playback_Mux            w 1                        numid=49 MIXER
+alsa.AppleJ704.Speaker_Protection_Sleeps       w 0                        numid=45 MIXER
+alsa.AppleJ704.Speaker_Sample_Rate             w 0                        numid=43 MIXER
+alsa.AppleJ704.Speaker_Switch                  w on                       numid=40 MIXER
+alsa.AppleJ704.Speaker_Volume_Unlock           w 0                        numid=46 MIXER
+alsa.HDMI.card                                   8                        
+alsa.HDMI.HDMI/DP_Jack                         w off                      numid=3 CARD
+alsa.HDMI.ELD                                  w 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x... numid=2 PCM
+alsa.HDMI.Playback_Channel_Map                 w 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 numid=1 PCM
+alsa.USBC.card                                   9                        
+alsa.USBC.HDMI/DP_Jack                         w off                      numid=3 CARD
+alsa.USBC.ELD                                  w 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x... numid=2 PCM
+alsa.USBC.Playback_Channel_Map                 w 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 numid=1 PCM

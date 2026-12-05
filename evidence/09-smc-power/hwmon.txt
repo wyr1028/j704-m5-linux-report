@@ -1,0 +1,30 @@
+$ bash -c for d in /sys/class/hwmon/hwmon*; do echo "== $d ($(cat $d/name 2>/dev/null))"; for t in "$d"/temp*_input; do [ -e "$t" ] && echo -n "$(basename $t): $(cat $t) "; done; echo; done
+
+== /sys/class/hwmon/hwmon0 (macsmc_battery)
+temp1_input: 30500 
+== /sys/class/hwmon/hwmon1 (macsmc_ac)
+
+== /sys/class/hwmon/hwmon10 (tas2764)
+temp1_input: 32000 
+== /sys/class/hwmon/hwmon11 (tps6598x_source_psy_0_0a)
+
+== /sys/class/hwmon/hwmon12 (tps6598x_source_psy_0_0c)
+
+== /sys/class/hwmon/hwmon13 (tps6598x_source_psy_1_0c)
+
+== /sys/class/hwmon/hwmon2 (nvme)
+temp1_input: 35850 
+== /sys/class/hwmon/hwmon3 (macsmc_hwmon)
+temp10_input: 41718 temp11_input: 40406 temp12_input: 40703 temp13_input: 40781 temp14_input: 40828 temp15_input: 40906 temp16_input: 41062 temp17_input: 39781 temp18_input: 40921 temp19_input: 40750 temp1_input: 36324 temp20_input: 41125 temp21_input: 41062 temp22_input: 40421 temp23_input: 40468 temp24_input: 40437 temp25_input: 40453 temp26_input: 40421 temp27_input: 40437 temp28_input: 40515 temp29_input: 40453 temp2_input: 30500 temp30_input: 40421 temp31_input: 30500 temp32_input: 29799 temp33_input: 30273 temp34_input: 40984 temp35_input: 41250 temp36_input: 41484 temp37_input: 40750 temp38_input: 42109 temp39_input: 41718 temp3_input: 39391 temp40_input: 40406 temp41_input: 40703 temp42_input: 40781 temp43_input: 40828 temp44_input: 40906 temp45_input: 41062 temp46_input: 39781 temp47_input: 40921 temp48_input: 40750 temp49_input: 41125 temp4_input: 37968 temp50_input: 41062 temp51_input: 40421 temp52_input: 40468 temp53_input: 40437 temp54_input: 40453 temp55_input: 40421 temp56_input: 40437 temp57_input: 40515 temp58_input: 40453 temp59_input: 40421 temp5_input: 40984 temp6_input: 41250 temp7_input: 41484 temp8_input: 40750 temp9_input: 42109 
+== /sys/class/hwmon/hwmon4 (macsmc_soc_die)
+temp1_input: 42109 
+== /sys/class/hwmon/hwmon5 (tas2764)
+temp1_input: 32000 
+== /sys/class/hwmon/hwmon6 (tas2764)
+temp1_input: 32000 
+== /sys/class/hwmon/hwmon7 (tas2764)
+temp1_input: 30000 
+== /sys/class/hwmon/hwmon8 (tas2764)
+temp1_input: 33000 
+== /sys/class/hwmon/hwmon9 (tas2764)
+temp1_input: 30000 

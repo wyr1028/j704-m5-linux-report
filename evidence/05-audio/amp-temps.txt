@@ -1,0 +1,2 @@
+$ bash -c grep -r . /sys/class/hwmon/hwmon*/name | grep -i amp; for d in /sys/class/hwmon/hwmon*; do if grep -qi amp "$d/name" 2>/dev/null; then echo "== $d"; for t in "$d"/temp*_input; do echo -n "$(basename $t): "; cat "$t"; done; fi; done
+

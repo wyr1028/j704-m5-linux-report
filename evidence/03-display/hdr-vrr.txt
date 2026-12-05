@@ -1,0 +1,22 @@
+=== 亮度 30% -> 100% -> 75% ===
+181
+600
+450
+
+=== HDR enable ===
+[01;33m	HDR: [0;0menabled
+[01;33m	Wide Color Gamut: [0;0mdisabled
+
+=== HDR disable ===
+[01;33m	HDR: [0;0mdisabled
+
+=== VRR 尝试 ===
+Unable to parse arguments: output.eDP-1.vrrPolicy.always
+
+=== 内核 HDR/VRR 日志 ===
+apple-dcp 286e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11504: virtual IOMFBStatus UnifiedPipeline::mode_set_gated(uint32_t, uint32_t): 3024x1964@120 Hz DSC=NO VRR=NO link: 1
+apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:22685: handle_stage1_enable blm_en 1 ltm_en 0
+apple-dcp 286e00000.dcp: RTKit: syslog message: ck_PCC2DLTM_v1.cpp:1107: IOMFBStatus IOMFB::UPBlock_PCC2DLTM_v1::set_mcpu_power(AppleRegisterStream *, bool, bool) Loading M3 Hal
+apple-dcp 286e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:249: IOMFB: load LTM M3 IMem : size 0xc4b4
+apple-dcp 286e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:249: IOMFB: load LTM M3 DMem : size 0xf7d8
+apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:22685: handle_stage1_enable blm_en 1 ltm_en 1

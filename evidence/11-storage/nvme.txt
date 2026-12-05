@@ -1,0 +1,20 @@
+$ bash -c lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT; echo; nvme list 2>/dev/null
+
+NAME          SIZE FSTYPE      MOUNTPOINT
+nvme0n1     931.8G             
+├─nvme0n1p1   550M apfs        
+├─nvme0n1p2 855.5G apfs        
+├─nvme0n1p3   5.6G apfs        
+├─nvme0n1p4   512M vfat        /boot/efi
+├─nvme0n1p5     1G ext4        /boot
+├─nvme0n1p6  63.7G crypto_LUKS 
+│ └─root     63.7G btrfs       /home
+└─nvme0n1p7     5G apfs        
+nvme0n2         3M             
+nvme0n3       128M             
+
+Node                  Generic               SN                   Model                                    Namespace  Usage                      Format           FW Rev
+--------------------- --------------------- -------------------- ---------------------------------------- ---------- -------------------------- ---------------- --------
+/dev/nvme0n1          /dev/ng0n1            <nvme-serial-redacted>     APPLE SSD AP1024Z                        0x1          1.00  TB /   1.00  TB      4 KiB +  0 B   241.40.4
+/dev/nvme0n2          /dev/ng0n2            <nvme-serial-redacted>     APPLE SSD AP1024Z                        0x2          3.15  MB /   3.15  MB      4 KiB +  0 B   241.40.4
+/dev/nvme0n3          /dev/ng0n3            <nvme-serial-redacted>     APPLE SSD AP1024Z                        0x3        134.22  MB / 134.22  MB      4 KiB +  0 B   241.40.4

@@ -1,0 +1,84 @@
+$ aurora-diag status
+
+Apple MacBook Pro (14-inch, M5, 2025)  (apple,j704, apple,t8142)
+
+Software
+  distribution           Arch Linux ARM
+  kernel                 7.3.0-1-53-ARCH
+  kernel build           #1 SMP PREEMPT_DYNAMIC Fri, 04 Dec 2026 14:54:41 +0000
+  kernel package         linux-aurora
+  fleet                  none (not a fleet kernel)
+  tainted                4
+  asahi,iboot1-version   mBoot-20457.41.3
+  asahi,iboot2-version   mBoot-20457.41.3
+  asahi,m1n1-stage1-version 1.0.0b19
+  asahi,m1n1-stage2-version 1.0.0b19
+  asahi,os-fw-version    27.2
+  asahi,system-fw-version 27.2
+  u-boot,version         2026.07-g0eb95ea82e8a
+  mesa                   mesa-aurora, vulkan-aurora
+  aurora-diag            0.5.0
+
+Hardware  (reported: the kernel exposes it; working: bound, no kernel error, readings or devices present)
+  state    block                          reported working  firmware             detail
+  WORKS    ANE (Neural Engine)            yes      yes      -                    4/4 bound (ane_t6021, apple-dart)
+  WORKS    AVE (video encoder)            yes      yes      -                    1/1 bound (apple-ave)
+  WORKS    AVD (video decoder)            yes      yes      40020                1/1 bound (avd)
+  WORKS    ISP (camera)                   yes      yes      27.2.0               1/1 bound (apple-isp)
+  ABSENT   SEP (Secure Enclave, Touch ID) no       no       -                    no SEP node in the device tree
+  WORKS    AOP (always-on processor)      yes      yes      -                    5/5 bound (apple-mailbox, apple_aop, iio_aop_als, iio_aop_las, snd_soc_t8152_aop_audio)
+  WORKS    PMP (power manager)            yes      yes      -                    4/4 bound (apple-pmp-report, apple-pmp-report-entry, apple_pmp)
+  WORKS    DCP (display)                  yes      yes      27.2.0               3/3 bound (apple-dcp)
+  WORKS    GPU (AGX)                      yes      yes      -                    1/1 bound (aurora)
+  WORKS    SMC                            yes      yes      -                    5/5 bound (macsmc, macsmc-gpio, macsmc-hwmon, macsmc-reboot, macsmc-rtc)
+  WORKS    MTP (keyboard, trackpad)       yes      yes      AppleMTPFirmwareMac- 4/4 bound (apple-dockchannel-uart, dockchannel, dockchannel-hid, rtkit-helper)
+  ABSENT   SIO (audio DMA)                no       no       -                    no SIO node in the device tree
+  WORKS    ANS (NVMe)                     yes      yes      -                    1/1 bound (nvme-apple)
+  WORKS    JPEG                           yes      yes      -                    2/2 bound (apple-jpeg)
+  WORKS    ProRes                         yes      yes      -                    1/1 bound (apple-prores)
+  WORKS    Scaler                         yes      yes      -                    1/1 bound (apple-scaler)
+  WORKS    drm aurora                     yes      yes      -                    kernel driver aurora 1.0.0, nodes /dev/dri/card0 /dev/dri/renderD128
+  WORKS    eDP-1                          yes      yes      -                    Apple Panel, 3024x1964@120Hz, VRR capable, HDR via dcp
+  WORKS    backlight                      yes      yes      -                    apple-panel-bl 450 / 600 (75%)
+  WORKS    notch                          yes      yes      -                    notch 74 px (apple,notch-height), appledrm show_notch=None
+  WORKS    Wi-Fi wld0                     yes      yes      23.10.1042.0.41.51.2 brcmfmac, firmware 23.10.1042.0.41.51.242, <ssid-redacted>, 5 GHz -65 dBm
+  WORKS    Bluetooth hci0                 yes      yes      -                    hci_bcm4377, powered, 5 paired, 0 connected
+  ABSENT   speakerguardd                  no       no       -                    speakerguardd inactive, armed None, governor None, hottest coil None C
+  WORKS    amplifier temperatures         yes      yes      -                    6 amps
+  WORKS    ALSA cards                     yes      yes      -                    AppleJ704HPAI, AppleJ704, HDMI, USBC
+  WORKS    ambient light                  yes      yes      -                    873.37799 lux (aop-sensors-als)
+  WORKS    colour temperature             yes      yes      -                    4021.878173 K (aop-sensors-als)
+  WORKS    lid angle                      yes      yes      -                    117.0 deg (aop-sensors-las)
+  ABSENT   accelerometer                  no       no       -                    no accel node under /soc/aop@390c00000 in the live device tree, this kernel has a driver (
+  ABSENT   gyroscope                      no       no       -                    no gyro node under /soc/aop@390c00000 in the live device tree, this kernel has a driver (a
+  WORKS    lid switch                     yes      yes      -                    Apple SMC power/lid events: state unreadable (Permission denied)
+  WORKS    power button                   yes      yes      -                    Apple SMC power/lid events, Apple MTP keyboard
+  WORKS    headphone jack                 yes      yes      -                    MacBook Pro J704 Headphone Jack: nothing plugged in
+  WORKS    NVMe nvme0                     yes      yes      241.40.4             APPLE SSD AP1024Z fw 241.40.4, 36 C
+  WORKS    battery                        yes      yes      -                    58% Charging, 61 cycles, health 96.3%
+  WORKS    external power                 yes      yes      -                    online: macsmc-ac, tps6598x-source-psy-1-0c
+  WORKS    power meters                   yes      yes      -                    6 power channels
+  WORKS    temperature sensors            yes      yes      -                    68 hwmon temperature channels
+  WORKS    fans                           yes      yes      -                    Fan 0 rpm
+  ABSENT   Touch ID                       no       no       -                    no /dev/sep-bio (no SEP biometric driver bound)
+
+GPU APIs
+  Vulkan                 Apple M5 (G17G C0), Borealis Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp, API 1.4.363, conformance 0.0.0.0
+  OpenGL core            4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) (Apple M5 (G17G C0))
+  OpenGL compat          4.6 (Compatibility Profile) Mesa 26.3.0-devel (git-d1c183b2c3) (Apple M5 (G17G C0))
+  OpenGL ES              OpenGL ES 3.2 Mesa 26.3.0-devel (git-d1c183b2c3) (Apple M5 (G17G C0))
+
+Services
+  OFF      speaker protection             no speaker protection daemon running (speakers stay locked by the kernel)
+  OK       aurora-sep.service             active/exited
+  OK       aurora-touchid-boot.service    active/exited
+  FAIL     aurora-touchid-setup.service   failed/failed
+  OK       bluetooth.service              active/running
+  OK       fprintd.service                inactive/dead (starts on demand)
+  OK       iio-sensor-proxy.service       active/running
+  OK       NetworkManager.service         active/running
+  OK       power-profiles-daemon.service  active/running
+  OK       upower.service                 active/running
+  OK       aurora-sep.timer               active/running
+
+34 works, 0 partial, 0 broken, 6 off or absent  (4.0 s; run as root to see more)

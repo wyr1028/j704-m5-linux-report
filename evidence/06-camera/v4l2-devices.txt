@@ -1,0 +1,27 @@
+$ v4l2-ctl --list-devices
+
+apple-isp (no bus info):
+	/dev/media1
+
+Apple AVE video encoder (platform:281100000.video-codec):
+	/dev/video13
+
+Apple JPEG encoder (platform:301000000.jpeg):
+	/dev/video12
+
+Apple JPEG encoder (platform:301060000.jpeg):
+	/dev/video14
+
+Apple scaler/CSC (platform:305000000.scaler):
+	/dev/video16
+
+Apple ProRes encoder (platform:3a1000000.prores):
+	/dev/video10
+	/dev/video11
+
+FaceTime HD Camera (platform:4a0000000.isp):
+	/dev/video0
+
+avd (platform:501080000.avd):
+	/dev/video15
+	/dev/media0

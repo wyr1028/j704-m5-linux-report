@@ -1,0 +1,93 @@
+$ aurora-diag ane
+
+{
+ "schema": "aurora-diag/ane",
+ "version": 1,
+ "devices": [
+  {
+   "name": "accel0",
+   "node": "/dev/accel/accel0",
+   "node_present": true,
+   "path": "/sys/class/accel/accel0/device",
+   "platform_device": "420000000.ane",
+   "driver": "ane_t6021",
+   "driver_bound": true,
+   "compatible": [
+    "apple,t8142-ane"
+   ],
+   "chips": [
+    "t8142"
+   ],
+   "die": 0,
+   "generation": null,
+   "firmware_version": null,
+   "firmware_source": null,
+   "client_count": null,
+   "clients_complete": false,
+   "performance_level": null,
+   "performance_source": null,
+   "memory_vote": null,
+   "performance_error": null,
+   "dt_node": "/sys/firmware/devicetree/base/soc/ane@420000000",
+   "dt_status": "okay",
+   "power_state": "suspended",
+   "wedged": 0,
+   "issues": [],
+   "counters": {
+    "busy_ns": 0,
+    "jobs": 0
+   },
+   "error_counters": {},
+   "last_benchmark": null
+  }
+ ],
+ "dt_nodes": [
+  {
+   "path": "/sys/firmware/devicetree/base/soc/ane@420000000",
+   "compatible": [
+    "apple,t8142-ane"
+   ],
+   "generation": null,
+   "status": "okay",
+   "driver": "ane_t6021",
+   "platform_device": "420000000.ane",
+   "issues": [],
+   "driver_bound": true,
+   "accelerators": [
+    "accel0"
+   ]
+  }
+ ],
+ "issues": [],
+ "benchmark_error": null,
+ "checks": [
+  {
+   "group": "ane",
+   "name": "/dev/accel/accel0",
+   "level": "pass",
+   "reason": "driver ane_t6021, generation unknown",
+   "device": "/dev/accel/accel0"
+  },
+  {
+   "group": "ane",
+   "name": "/dev/accel/accel0 telemetry",
+   "level": "warn",
+   "reason": "Unavailable telemetry (generation, firmware_version, client_count, complete client visibility); use a matching Aurora ANE kernel and grant the administrator access to restricted status files.",
+   "device": "/dev/accel/accel0"
+  },
+  {
+   "group": "ane",
+   "name": "/dev/accel/accel0 health",
+   "level": "pass",
+   "reason": "wedged 0; power suspended; error counters unavailable (cumulative)",
+   "device": "/dev/accel/accel0"
+  },
+  {
+   "group": "ane",
+   "name": "/dev/accel/accel0 last benchmark",
+   "level": "warn",
+   "reason": "No saved benchmark exists for this device; save a result from the separately installed ANE smoke tool.",
+   "device": "/dev/accel/accel0"
+  }
+ ]
+}

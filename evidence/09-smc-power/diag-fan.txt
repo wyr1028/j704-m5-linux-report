@@ -1,0 +1,25 @@
+$ aurora-diag fan list
+
+{
+ "fans": [
+  {
+   "hwmon": "hwmon3",
+   "name": "macsmc_hwmon",
+   "fan": 1,
+   "label": "Fan",
+   "rpm": 0,
+   "min": 2317,
+   "max": 6550,
+   "target": 0,
+   "target_path": "/sys/class/hwmon/hwmon3/fan1_target",
+   "target_writable": true
+  }
+ ],
+ "fan_control": null,
+ "hottest_die": [
+  "zone:macsmc_soc_die",
+  42.109
+ ],
+ "guard": false,
+ "lease": null
+}

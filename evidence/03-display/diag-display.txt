@@ -1,0 +1,54 @@
+$ aurora-diag display status
+
+{
+ "connectors": [
+  {
+   "name": "card1-DP-1",
+   "status": "disconnected",
+   "enabled": "disabled",
+   "dpms": "On",
+   "modes": []
+  },
+  {
+   "name": "card1-DP-2",
+   "status": "disconnected",
+   "enabled": "disabled",
+   "dpms": "On",
+   "modes": []
+  },
+  {
+   "name": "card1-HDMI-A-1",
+   "status": "disconnected",
+   "enabled": "disabled",
+   "dpms": "On",
+   "modes": []
+  },
+  {
+   "name": "card1-eDP-1",
+   "status": "connected",
+   "enabled": "enabled",
+   "dpms": "On",
+   "modes": [
+    "3024x1964",
+    "3024x1964",
+    "3024x1964",
+    "3024x1964",
+    "3024x1964",
+    "3024x1964"
+   ]
+  }
+ ],
+ "notch": {
+  "param": null,
+  "param_writable": false,
+  "connector": "card1-eDP-1",
+  "modes": [
+   "3024x1964",
+   "3024x1964",
+   "3024x1964"
+  ],
+  "live": false,
+  "note": "appledrm latches show_notch at DCP probe: a change takes effect at the next boot"
+ },
+ "backlight": "/sys/class/backlight/apple-panel-bl"
+}

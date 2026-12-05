@@ -1,0 +1,41 @@
+=== 试 1: yuv420p 明确指定, 640x480 ===
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 640x480 [SAR 1:1 DAR 4:3], 30 fps, 30 tbr, 30 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> h264 (h264_v4l2m2m))
+[h264_v4l2m2m @ 0xaaaaf0fb3670] requesting formats: output=NV12/yuv420p capture=H264/none
+[vost#0:0/h264_v4l2m2m @ 0xaaaaf1026360] [enc:h264_v4l2m2m @ 0xaaaaf1026940] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.
+[vf#0:0 @ 0xaaaaf1026ae0] Error sending frames to consumers: Invalid argument
+[vf#0:0 @ 0xaaaaf1026ae0] Task finished with error: Invalid argument
+[vf#0:0 @ 0xaaaaf1026ae0] Terminating thread with error: Invalid argument
+[vost#0:0/h264_v4l2m2m @ 0xaaaaf1026360] Task finished with error: Invalid argument
+[vost#0:0/h264_v4l2m2m @ 0xaaaaf1026360] Terminating thread with error: Invalid argument
+
+=== 试 2: 直接喂 rawvideo ===
+[h264_v4l2m2m @ 0xaaaafc101930] Encoder requires nv12 pixel format.
+[vost#0:0/h264_v4l2m2m @ 0xaaaafc173960] [enc:h264_v4l2m2m @ 0xaaaafc173f40] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.
+[vf#0:0 @ 0xaaaafc1740e0] Error sending frames to consumers: Invalid argument
+[vf#0:0 @ 0xaaaafc1740e0] Task finished with error: Invalid argument
+[vf#0:0 @ 0xaaaafc1740e0] Terminating thread with error: Invalid argument
+[vost#0:0/h264_v4l2m2m @ 0xaaaafc173960] [enc:h264_v4l2m2m @ 0xaaaafc173f40] Could not open encoder before EOF
+-rw-r--r-- 1 wyr wyr 0 Dec  5 11:02 /tmp/e2.h264
+
+=== AVE 设备能力 ===
+Driver Info:
+	Driver name      : apple-ave
+	Card type        : Apple AVE video encoder
+	Bus info         : platform:281100000.video-codec
+	Driver version   : 7.3.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'P010' (10-bit Y/UV 4:2:0)

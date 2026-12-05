@@ -1,0 +1,3 @@
+$ cat /boot/efi/limine.conf
+
+cat: /boot/efi/limine.conf: Permission denied

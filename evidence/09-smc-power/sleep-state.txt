@@ -1,0 +1,10 @@
+$ bash -c cat /sys/power/mem_sleep /sys/power/state; echo; systemctl status systemd-suspend.service --no-pager | head -5
+
+[s2idle]
+freeze mem
+
+○ systemd-suspend.service - System Suspend
+     Loaded: loaded (/usr/lib/systemd/system/systemd-suspend.service; static)
+    Drop-In: /usr/lib/systemd/system/systemd-suspend.service.d
+             └─aurora-sep.conf
+     Active: inactive (dead)

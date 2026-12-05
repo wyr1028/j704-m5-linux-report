@@ -1,0 +1,18 @@
+$ bash -c for p in /sys/devices/system/cpu/cpufreq/policy*; do echo "== $p"; for f in affected_cpus related_cpus scaling_driver scaling_governor scaling_cur_freq cpuinfo_min_freq cpuinfo_max_freq; do [ -e "$p/$f" ] && { echo -n "$f: "; cat "$p/$f"; }; done; done
+
+== /sys/devices/system/cpu/cpufreq/policy0
+affected_cpus: 0 7 8 9
+related_cpus: 0 7 8 9
+scaling_driver: apple-cpufreq
+scaling_governor: schedutil
+scaling_cur_freq: 3072000
+cpuinfo_min_freq: 300000
+cpuinfo_max_freq: 4608000
+== /sys/devices/system/cpu/cpufreq/policy1
+affected_cpus: 1 2 3 4 5 6
+related_cpus: 1 2 3 4 5 6
+scaling_driver: apple-cpufreq
+scaling_governor: schedutil
+scaling_cur_freq: 1992000
+cpuinfo_min_freq: 300000
+cpuinfo_max_freq: 3048000

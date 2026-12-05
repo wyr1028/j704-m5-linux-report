@@ -1,0 +1,51 @@
+$ bash -c aurora-xart --help 2>&1 | head -20; echo; aurora-xart list 2>&1 | head -30
+
+usage: aurora-xart [-h] [--version] [--root DIR] command ...
+
+Inspect and manage the Linux side of the Secure Enclave and xART state on an
+Aurora Linux install, in the spirit of xartutil on macOS.
+
+The Secure Enclave keeps its anti-replay state in xART, a store on the iBoot
+system container that every OS on the Mac shares. Linux's driver, apple_sep,
+keeps its own state in /var/lib: the Touch ID identity keybag slot, the
+catacombs, the machine ref-key and the xART guard's list of the session
+records Linux created. aurora-xart reads that state, explains it, and can move
+the Touch ID state aside to start Touch ID over. It never talks to the
+enclave, never writes xART and never deletes a file.
+
+positional arguments:
+  command
+    status         the driver's state and what it means
+    list           Linux's xART records and state files
+    reset-touchid  start Touch ID over (root)
+
+options:
+
+Linux's xART records (/var/lib/aurora-sep-xart-owned.bin): none (the guard creates it when it first runs)
+
+One-time allowance (/var/lib/aurora-sep-xart-allow-once.bin): none armed
+Saved previous values (/var/lib/aurora-sep-xart-policy-previous.bin): none
+
+Keybag slot (/var/lib/aurora-sep-keybag.bin): none stored
+
+State files:
+  absent   /var/lib/aurora-sep-host-state.bin                                            host state store
+  absent   /var/lib/apple-sep-catacomb-master.bin                                        catacomb (master)
+  absent   /var/lib/apple-sep-catacomb-owner.bin                                         catacomb (owner)
+  absent   /var/lib/apple-sep-catacomb-user.bin                                          catacomb (user)
+  absent   /var/lib/aurora-sep-refkey.bin                                                machine ref-key
+  absent   /var/lib/aurora-sep-refkey-v2.bin                                             machine ref-key (recovery slot)
+  absent   /var/lib/aurora-sep-touchid-lockout.bin                                       Touch ID lockout record
+  absent   /var/lib/aurora-sep-xart-owned.bin                                            xART guard list
+  absent   /var/lib/aurora-sep-xart-allow-once.bin                                       one-time xART allowance
+  absent   /var/lib/aurora-sep-xart-policy-previous.bin                                  saved previous xART values
+  absent   /var/lib/aurora-sep-keybag.bin                                                identity keybag slot
+  prints   /var/lib/fprint: needs root
+  calibration  none found
+
+note: The SEP driver has no profile for this Mac (unknown chip), so it does not
+  bind and Touch ID is unavailable.
+warning: apple_sep is loaded but not bound to the Secure Enclave (no diag
+  attributes).
+  -> Check `journalctl -b -k | grep apple_sep`.
+note: No identity keybag is stored yet: Touch ID is not set up.

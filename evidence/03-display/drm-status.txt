@@ -1,0 +1,10 @@
+$ bash -c for f in /sys/class/drm/*/status /sys/class/drm/*/enabled; do echo -n "$f: "; cat "$f"; done
+
+/sys/class/drm/card1-DP-1/status: disconnected
+/sys/class/drm/card1-DP-2/status: disconnected
+/sys/class/drm/card1-eDP-1/status: connected
+/sys/class/drm/card1-HDMI-A-1/status: disconnected
+/sys/class/drm/card1-DP-1/enabled: disabled
+/sys/class/drm/card1-DP-2/enabled: disabled
+/sys/class/drm/card1-eDP-1/enabled: enabled
+/sys/class/drm/card1-HDMI-A-1/enabled: disabled

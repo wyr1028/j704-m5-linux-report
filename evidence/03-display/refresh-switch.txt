@@ -1,0 +1,28 @@
+=== 当前 ===
+	[01;34mModes: [0;0m 1:[01;32m3024x1964@120.00*[0;0m!  2:3024x1964@60.00  3:3024x1964@59.94  4:3024x1964@50.00  5:3024x1964@48.00  6:3024x1964@47.95 
+[01;33m	Vrr: [0;0mNever
+[01;33m	HDR: [0;0mdisabled
+[01;33m	Brightness control: [0;0msupported, set to 75% and dimming to 100%
+
+=== 切到 60Hz ===
+	[01;34mModes: [0;0m 1:3024x1964@120.00!  2:[01;32m3024x1964@60.00*[0;0m  3:3024x1964@59.94  4:3024x1964@50.00  5:3024x1964@48.00  6:3024x1964@47.95 
+[01;33m	Vrr: [0;0mNever
+
+=== 切到 47.95Hz ===
+Unable to parse arguments: output.eDP-1.mode.3024x1964@47.95
+	[01;34mModes: [0;0m 1:3024x1964@120.00!  2:[01;32m3024x1964@60.00*[0;0m  3:3024x1964@59.94  4:3024x1964@50.00  5:3024x1964@48.00  6:3024x1964@47.95 
+
+=== 回到 120Hz ===
+	[01;34mModes: [0;0m 1:[01;32m3024x1964@120.00*[0;0m!  2:3024x1964@60.00  3:3024x1964@59.94  4:3024x1964@50.00  5:3024x1964@48.00  6:3024x1964@47.95 
+
+=== 内核是否报错 ===
+apple-dcp 286e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:249: IOMFB: load LTM M3 IMem : size 0xc4b4
+apple-dcp 286e00000.dcp: RTKit: syslog message: MxHal_v1.cpp:249: IOMFB: load LTM M3 DMem : size 0xf7d8
+apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7552: IOMFB enable_backlight_gated: enable: 1
+apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7589: enable_backlight_gated: enable: 1, skip backlight dark_boot: 1, is_dark_boot: 0, aot 0, ESD state: 0
+apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:22685: handle_stage1_enable blm_en 1 ltm_en 1
+apple-dcp 286e00000.dcp: RTKit: syslog message: ck_PCC2DBrc_v1.cpp:1049: calculate_total_psf_size() 2644992
+apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7552: IOMFB enable_backlight_gated: enable: 1
+apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7589: enable_backlight_gated: enable: 1, skip backlight dark_boot: 1, is_dark_boot: 0, aot 0, ESD state: 0
+apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:7652: IOMFB enable_backlight_gated: enabling backlight
+apple-dcp 286e00000.dcp: RTKit: syslog message: ipeDCP_H17GSCD.cpp:2985: brightness_changed: brightness value: 29491200

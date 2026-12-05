@@ -1,0 +1,4 @@
+$ bash -c for f in /sys/class/drm/*/vrr_range /sys/class/drm/*/vrr_enabled; do echo -n "$f: "; cat "$f" 2>/dev/null; echo; done
+
+/sys/class/drm/*/vrr_range: 
+/sys/class/drm/*/vrr_enabled: 

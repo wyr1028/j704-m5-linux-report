@@ -1,0 +1,4 @@
+$ aurora-diag display notch
+
+usage: aurora-diag display notch [-h] [--hold] {on,off,status}
+aurora-diag display notch: error: the following arguments are required: state

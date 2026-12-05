@@ -1,0 +1,25 @@
+$ bash -c for d in /sys/class/power_supply/*; do echo "== $d"; for f in type status capacity voltage_now current_now power_now online cycle_count charge_full charge_full_design; do [ -e "$d/$f" ] && { echo -n "$f: "; cat "$d/$f"; }; done; done
+
+== /sys/class/power_supply/macsmc-ac
+type: Mains
+power_now: 42919967
+online: 1
+== /sys/class/power_supply/macsmc-battery
+type: Battery
+status: Charging
+capacity: 58
+voltage_now: 12007000
+current_now: 2307000
+power_now: 27700000
+cycle_count: 61
+charge_full: 6020000
+charge_full_design: 6249000
+== /sys/class/power_supply/tps6598x-source-psy-0-0a
+type: USB
+online: 0
+== /sys/class/power_supply/tps6598x-source-psy-0-0c
+type: USB
+online: 0
+== /sys/class/power_supply/tps6598x-source-psy-1-0c
+type: USB
+online: 1

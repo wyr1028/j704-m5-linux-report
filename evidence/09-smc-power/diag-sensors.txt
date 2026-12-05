@@ -1,0 +1,1021 @@
+$ aurora-diag sensors
+
+hwmon.macsmc_battery.curr1_input                                     2.243 A                  
+hwmon.macsmc_battery.in0_input                                       11.988 V                 
+hwmon.macsmc_battery.in0_max                                         13.309 V                 
+hwmon.macsmc_battery.in0_min                                         10.593 V                 
+hwmon.macsmc_battery.power1_input                                    26.889 W                 
+hwmon.macsmc_battery.temp1_input                                     30.5 C                   temp
+hwmon.macsmc_ac.power1_input                                         42.924 W                 
+hwmon.tas2764-1.temp1_fault                                          -140735309103464         
+hwmon.tas2764-1.temp1_input                                          32 C                     
+hwmon.nvme.temp1_alarm                                               0                        Composite
+hwmon.nvme.temp1_input                                               35.85 C                  Composite
+hwmon.macsmc_hwmon.curr1_input                                       2.214 A                  AC Input Current
+hwmon.macsmc_hwmon.fan1_input                                        0 rpm                    Fan
+hwmon.macsmc_hwmon.fan1_max                                          6550 rpm                 Fan
+hwmon.macsmc_hwmon.fan1_min                                          2317 rpm                 Fan
+hwmon.macsmc_hwmon.fan1_target                                     w 0 rpm                    Fan
+hwmon.macsmc_hwmon.in0_input                                         19.379 V                 Charger Input Voltage
+hwmon.macsmc_hwmon.in1_input                                         11.987 V                 Battery Voltage
+hwmon.macsmc_hwmon.power1_input                                      15.641 W                 Total System Power
+hwmon.macsmc_hwmon.power2_input                                      42.924 W                 AC Input Power
+hwmon.macsmc_hwmon.power3_input                                      6.626 W                  3.8 V Rail Power
+hwmon.macsmc_hwmon.power4_input                                      3.392 W                  Heatpipe Power
+hwmon.macsmc_hwmon.temp10_input                                      41.796 C                 CPU P-cluster Temperature 2
+hwmon.macsmc_hwmon.temp11_input                                      40.296 C                 CPU P-cluster Temperature 3
+hwmon.macsmc_hwmon.temp12_input                                      40.64 C                  CPU P-cluster Temperature 4
+hwmon.macsmc_hwmon.temp13_input                                      40.531 C                 CPU P-cluster Temperature 5
+hwmon.macsmc_hwmon.temp14_input                                      40.531 C                 CPU P-cluster Temperature 6
+hwmon.macsmc_hwmon.temp15_input                                      40.312 C                 CPU P-cluster Temperature 7
+hwmon.macsmc_hwmon.temp16_input                                      40.593 C                 CPU P-cluster Temperature 8
+hwmon.macsmc_hwmon.temp17_input                                      39.671 C                 CPU P-cluster Temperature 9
+hwmon.macsmc_hwmon.temp18_input                                      40.687 C                 CPU P-cluster Temperature 10
+hwmon.macsmc_hwmon.temp19_input                                      40.593 C                 CPU P-cluster Temperature 11
+hwmon.macsmc_hwmon.temp1_input                                       36.509 C                 NAND Flash Temperature
+hwmon.macsmc_hwmon.temp20_input                                      40.937 C                 CPU P-cluster Temperature 12
+hwmon.macsmc_hwmon.temp21_input                                      40.89 C                  CPU P-cluster Temperature 13
+hwmon.macsmc_hwmon.temp22_input                                      40.25 C                  CPU P-cluster Temperature 14
+hwmon.macsmc_hwmon.temp23_input                                      40.296 C                 GPU Temperature 1
+hwmon.macsmc_hwmon.temp24_input                                      40.25 C                  GPU Temperature 2
+hwmon.macsmc_hwmon.temp25_input                                      40.265 C                 GPU Temperature 3
+hwmon.macsmc_hwmon.temp26_input                                      40.234 C                 GPU Temperature 4
+hwmon.macsmc_hwmon.temp27_input                                      40.265 C                 GPU Temperature 5
+hwmon.macsmc_hwmon.temp28_input                                      40.375 C                 GPU Temperature 6
+hwmon.macsmc_hwmon.temp29_input                                      40.296 C                 GPU Temperature 7
+hwmon.macsmc_hwmon.temp2_input                                       30.5 C                   Battery Hotspot
+hwmon.macsmc_hwmon.temp30_input                                      40.25 C                  GPU Temperature 8
+hwmon.macsmc_hwmon.temp31_input                                      30.5 C                   Battery Temperature 1
+hwmon.macsmc_hwmon.temp32_input                                      29.799 C                 Battery Temperature 2
+hwmon.macsmc_hwmon.temp33_input                                      30.289 C                 Ambient (TAOL)
+hwmon.macsmc_hwmon.temp34_input                                      41 C                     SoC die Te04
+hwmon.macsmc_hwmon.temp35_input                                      41.14 C                  SoC die Te08
+hwmon.macsmc_hwmon.temp36_input                                      40.843 C                 SoC die Te0C
+hwmon.macsmc_hwmon.temp37_input                                      40.531 C                 SoC die Te0R
+hwmon.macsmc_hwmon.temp38_input                                      42.296 C                 SoC die Tp00
+hwmon.macsmc_hwmon.temp39_input                                      41.796 C                 SoC die Tp04
+hwmon.macsmc_hwmon.temp3_input                                       39.887 C                 Charge Regulator Temp
+hwmon.macsmc_hwmon.temp40_input                                      40.296 C                 SoC die Tp0C
+hwmon.macsmc_hwmon.temp41_input                                      40.64 C                  SoC die Tp0G
+hwmon.macsmc_hwmon.temp42_input                                      40.531 C                 SoC die Tp0O
+hwmon.macsmc_hwmon.temp43_input                                      40.531 C                 SoC die Tp0R
+hwmon.macsmc_hwmon.temp44_input                                      40.312 C                 SoC die Tp0X
+hwmon.macsmc_hwmon.temp45_input                                      40.593 C                 SoC die Tp0a
+hwmon.macsmc_hwmon.temp46_input                                      39.671 C                 SoC die Tp0p
+hwmon.macsmc_hwmon.temp47_input                                      40.687 C                 SoC die Tp0u
+hwmon.macsmc_hwmon.temp48_input                                      40.593 C                 SoC die Tp0y
+hwmon.macsmc_hwmon.temp49_input                                      40.937 C                 SoC die Tp12
+hwmon.macsmc_hwmon.temp4_input                                       38.144 C                 WiFi/BT Module Temp
+hwmon.macsmc_hwmon.temp50_input                                      40.89 C                  SoC die Tp16
+hwmon.macsmc_hwmon.temp51_input                                      40.25 C                  SoC die Tp1E
+hwmon.macsmc_hwmon.temp52_input                                      40.296 C                 SoC die Tg0U
+hwmon.macsmc_hwmon.temp53_input                                      40.25 C                  SoC die Tg0X
+hwmon.macsmc_hwmon.temp54_input                                      40.265 C                 SoC die Tg0d
+hwmon.macsmc_hwmon.temp55_input                                      40.234 C                 SoC die Tg0g
+hwmon.macsmc_hwmon.temp56_input                                      40.265 C                 SoC die Tg0j
+hwmon.macsmc_hwmon.temp57_input                                      40.375 C                 SoC die Tg1Y
+hwmon.macsmc_hwmon.temp58_input                                      40.296 C                 SoC die Tg1c
+hwmon.macsmc_hwmon.temp59_input                                      40.25 C                  SoC die Tg1g
+hwmon.macsmc_hwmon.temp5_input                                       41 C                     CPU E-cluster Temperature 1
+hwmon.macsmc_hwmon.temp6_input                                       41.14 C                  CPU E-cluster Temperature 2
+hwmon.macsmc_hwmon.temp7_input                                       40.843 C                 CPU E-cluster Temperature 3
+hwmon.macsmc_hwmon.temp8_input                                       40.531 C                 CPU E-cluster Temperature 4
+hwmon.macsmc_hwmon.temp9_input                                       42.296 C                 CPU P-cluster Temperature 1
+hwmon.macsmc_soc_die.temp1_input                                     42.296 C                 
+hwmon.tas2764-2.temp1_fault                                          -140735309103464         
+hwmon.tas2764-2.temp1_input                                          32 C                     
+hwmon.tas2764-3.temp1_fault                                          -140735309103464         
+hwmon.tas2764-3.temp1_input                                          32 C                     
+hwmon.tas2764-4.temp1_fault                                          -140735309103464         
+hwmon.tas2764-4.temp1_input                                          30 C                     
+hwmon.tas2764-5.temp1_fault                                          -140735309103464         
+hwmon.tas2764-5.temp1_input                                          33 C                     
+hwmon.tas2764-6.temp1_fault                                          -140735309103464         
+hwmon.tas2764-6.temp1_input                                          30 C                     
+iio.aop-sensors-las.in_angl_raw                                      117 deg                  lid angle
+iio.aop-sensors-als.in_colortemp_input                               4021.85 K                colour temperature
+iio.aop-sensors-als.in_illuminance_input                             871.538 lux              ambient light
+iio.aop-sensors-als-temp.in_temp_input                               30257 C                  
+iio.aop-sensors-als-temp.in_temp_sampling_frequency                w 1 C                      
+iio.aop-sensors-devmotion6.in_rot_quaternion_raw                     unreadable (No data available) 
+cooling.cooling_device0.cur_state                                  w 0                        cpufreq-cpu0
+cooling.cooling_device0.max_state                                    19                       cpufreq-cpu0
+cooling.cooling_device1.cur_state                                  w 0                        cpufreq-cpu1
+cooling.cooling_device1.max_state                                    8                        cpufreq-cpu1
+thermal.thermal_zone0.available_policies                             power_allocator user_space step_wise bang_bang fair_share macsmc-battery
+thermal.thermal_zone0.mode                                           enabled                  macsmc-battery
+thermal.thermal_zone0.policy                                       w power_allocator          macsmc-battery
+thermal.thermal_zone0.sustainable_power                            w 0                        macsmc-battery
+thermal.thermal_zone0.temp                                           30.5 C                   macsmc-battery
+thermal.thermal_zone1.available_policies                             power_allocator user_space step_wise bang_bang fair_share macsmc_soc_die
+thermal.thermal_zone1.mode                                           disabled                 macsmc_soc_die
+thermal.thermal_zone1.policy                                       w power_allocator          macsmc_soc_die
+thermal.thermal_zone1.sustainable_power                            w 0                        macsmc_soc_die
+thermal.thermal_zone1.temp                                           44.859 C                 macsmc_soc_die
+psy.macsmc-ac.input_power_limit                                      45 W                     
+psy.macsmc-ac.online                                                 1                        
+psy.macsmc-ac.power_now                                              42.921 W                 
+psy.macsmc-ac.type                                                   Mains                    
+psy.macsmc-battery.capacity                                          58                       
+psy.macsmc-battery.capacity_level                                    Normal                   
+psy.macsmc-battery.charge_behaviour                                w [auto] inhibit-charge force-discharge auto-discharge 
+psy.macsmc-battery.charge_control_end_threshold                    w 100                      
+psy.macsmc-battery.charge_control_start_threshold                  w 100                      
+psy.macsmc-battery.charge_counter                                    -0.321 Ah                
+psy.macsmc-battery.charge_full                                       6.02 Ah                  
+psy.macsmc-battery.charge_full_design                                6.249 Ah                 
+psy.macsmc-battery.charge_now                                        3.471 Ah                 
+psy.macsmc-battery.charge_term_current                               0.152 A                  
+psy.macsmc-battery.constant_charge_current_max                       7.499 A                  
+psy.macsmc-battery.constant_charge_voltage                           13.305 V                 
+psy.macsmc-battery.current_now                                       2.052 A                  
+psy.macsmc-battery.cycle_count                                       61                       
+psy.macsmc-battery.energy_full                                       68.628 Wh                
+psy.macsmc-battery.energy_full_design                                71.239 Wh                
+psy.macsmc-battery.energy_now                                        39.569 Wh                
+psy.macsmc-battery.health                                            Good                     
+psy.macsmc-battery.manufacture_day                                   28                       
+psy.macsmc-battery.manufacture_month                                 3                        
+psy.macsmc-battery.manufacture_year                                  2026                     
+psy.macsmc-battery.model_name                                        bq40z651                 
+psy.macsmc-battery.power_now                                         24.585 W                 
+psy.macsmc-battery.present                                           1                        
+psy.macsmc-battery.scope                                             System                   
+psy.macsmc-battery.status                                            Charging                 
+psy.macsmc-battery.temp                                              30.5 C                   
+psy.macsmc-battery.time_to_empty_now                                 unreadable (No data available) 
+psy.macsmc-battery.time_to_full_now                                  7440                     
+psy.macsmc-battery.type                                              Battery                  
+psy.macsmc-battery.voltage_max                                       13.309 V                 
+psy.macsmc-battery.voltage_max_design                                13.305 V                 
+psy.macsmc-battery.voltage_min                                       10.593 V                 
+psy.macsmc-battery.voltage_min_design                                9 V                      
+psy.macsmc-battery.voltage_now                                       11.981 V                 
+psy.tps6598x-source-psy-0-0a.online                                  0                        
+psy.tps6598x-source-psy-0-0a.type                                    USB                      
+psy.tps6598x-source-psy-0-0a.usb_type                                [C] PD                   
+psy.tps6598x-source-psy-0-0a.waiting_for_supplier                    0                        
+psy.tps6598x-source-psy-0-0c.online                                  0                        
+psy.tps6598x-source-psy-0-0c.type                                    USB                      
+psy.tps6598x-source-psy-0-0c.usb_type                                [C] PD                   
+psy.tps6598x-source-psy-0-0c.waiting_for_supplier                    0                        
+psy.tps6598x-source-psy-1-0c.online                                  1                        
+psy.tps6598x-source-psy-1-0c.type                                    USB                      
+psy.tps6598x-source-psy-1-0c.usb_type                                C [PD]                   
+psy.tps6598x-source-psy-1-0c.waiting_for_supplier                    0                        
+cpufreq.policy0.affected_cpus                                        0 7 8 9                  
+cpufreq.policy0.cpuinfo_cur_freq                                     unreadable (Permission denied) 
+cpufreq.policy0.cpuinfo_max_freq                                     4608 MHz                 
+cpufreq.policy0.cpuinfo_min_freq                                     300 MHz                  
+cpufreq.policy0.cpuinfo_transition_latency                           4000000                  
+cpufreq.policy0.related_cpus                                         0 7 8 9                  
+cpufreq.policy0.scaling_available_frequencies                        300000 1308000 1608000 1932000 2220000 2508000 2820000 30... 
+cpufreq.policy0.scaling_available_governors                          conservative ondemand userspace powersave performance sch... 
+cpufreq.policy0.scaling_cur_freq                                     1308 MHz                 
+cpufreq.policy0.scaling_driver                                       apple-cpufreq            
+cpufreq.policy0.scaling_governor                                   w schedutil                
+cpufreq.policy0.scaling_max_freq                                   w 4608 MHz                 
+cpufreq.policy0.scaling_min_freq                                   w 300 MHz                  
+cpufreq.policy0.scaling_setspeed                                   w <unsupported>            
+cpufreq.policy1.affected_cpus                                        1 2 3 4 5 6              
+cpufreq.policy1.cpuinfo_cur_freq                                     unreadable (Permission denied) 
+cpufreq.policy1.cpuinfo_max_freq                                     3048 MHz                 
+cpufreq.policy1.cpuinfo_min_freq                                     300 MHz                  
+cpufreq.policy1.cpuinfo_transition_latency                           4000000                  
+cpufreq.policy1.related_cpus                                         1 2 3 4 5 6              
+cpufreq.policy1.scaling_available_frequencies                        300000 972000 1152000 1584000 1992000 2352000 2700000 296... 
+cpufreq.policy1.scaling_available_governors                          conservative ondemand userspace powersave performance sch... 
+cpufreq.policy1.scaling_cur_freq                                     300 MHz                  
+cpufreq.policy1.scaling_driver                                       apple-cpufreq            
+cpufreq.policy1.scaling_governor                                   w schedutil                
+cpufreq.policy1.scaling_max_freq                                   w 3048 MHz                 
+cpufreq.policy1.scaling_min_freq                                   w 300 MHz                  
+cpufreq.policy1.scaling_setspeed                                   w <unsupported>            
+backlight.apple-panel-bl.brightness                                w 450                      
+backlight.apple-panel-bl.max_brightness                              600                      
+backlight.apple-panel-bl.actual_brightness                           450                      
+backlight.apple-panel-bl.bl_power                                  w 0                        
+leds.input8::capslock.brightness                                   w 0                        
+leds.input8::capslock.max_brightness                                 1                        
+leds.input8::capslock.trigger                                      w kbd-capslock             
+leds.input8::compose.brightness                                    w 0                        
+leds.input8::compose.max_brightness                                  1                        
+leds.input8::compose.trigger                                       w none                     
+leds.input8::kana.brightness                                       w 0                        
+leds.input8::kana.max_brightness                                     1                        
+leds.input8::kana.trigger                                          w kbd-kanalock             
+leds.input8::numlock.brightness                                    w 0                        
+leds.input8::numlock.max_brightness                                  1                        
+leds.input8::numlock.trigger                                       w kbd-numlock              
+leds.input8::scrolllock.brightness                                 w 0                        
+leds.input8::scrolllock.max_brightness                               1                        
+leds.input8::scrolllock.trigger                                    w kbd-scrolllock           
+leds.kbd_backlight.brightness                                      w 0                        
+leds.kbd_backlight.max_brightness                                    255                      
+leds.kbd_backlight.trigger                                         w none                     
+drm.card1-DP-1.status                                                disconnected             
+drm.card1-DP-1.enabled                                               disabled                 
+drm.card1-DP-1.dpms                                                  On                       
+drm.card1-DP-1.modes                                                                          
+drm.card1-DP-1.edid_bytes                                            0                        
+drm.card1-DP-2.status                                                disconnected             
+drm.card1-DP-2.enabled                                               disabled                 
+drm.card1-DP-2.dpms                                                  On                       
+drm.card1-DP-2.modes                                                                          
+drm.card1-DP-2.edid_bytes                                            0                        
+drm.card1-HDMI-A-1.status                                            disconnected             
+drm.card1-HDMI-A-1.enabled                                           disabled                 
+drm.card1-HDMI-A-1.dpms                                              On                       
+drm.card1-HDMI-A-1.modes                                                                      
+drm.card1-HDMI-A-1.edid_bytes                                        0                        
+drm.card1-eDP-1.status                                               connected                
+drm.card1-eDP-1.enabled                                              enabled                  
+drm.card1-eDP-1.dpms                                                 On                       
+drm.card1-eDP-1.modes                                                3024x1964,3024x1964,3024x1964,3024x1964,3024x1964,3024x1964 
+drm.card1-eDP-1.edid_bytes                                           256                      
+typec.port0.contaminant                                              none                     
+typec.port0.data_role                                              w device                   
+typec.port0.power_operation_mode                                     default                  
+typec.port0.power_role                                             w sink                     
+typec.port0.preferred_role                                                                    
+typec.port0.supported_accessory_modes                                none                     
+typec.port0.usb_power_delivery_revision                              2.0                      
+typec.port0.usb_typec_revision                                       1.2                      
+typec.port0.vconn_source                                             no                       
+typec.port0.waiting_for_supplier                                     0                        
+typec.port1.contaminant                                              none                     
+typec.port1.data_role                                              w device                   
+typec.port1.power_operation_mode                                     default                  
+typec.port1.power_role                                             w sink                     
+typec.port1.preferred_role                                                                    
+typec.port1.supported_accessory_modes                                none                     
+typec.port1.usb_power_delivery_revision                              2.0                      
+typec.port1.usb_typec_revision                                       1.2                      
+typec.port1.vconn_source                                             no                       
+typec.port1.waiting_for_supplier                                     0                        
+typec.port2.contaminant                                              none                     
+typec.port2.data_role                                              w device                   
+typec.port2.power_operation_mode                                     usb_power_delivery       
+typec.port2.power_role                                             w sink                     
+typec.port2.preferred_role                                                                    
+typec.port2.supported_accessory_modes                                none                     
+typec.port2.usb_power_delivery_revision                              2.0                      
+typec.port2.usb_typec_revision                                       1.2                      
+typec.port2.vconn_source                                             no                       
+typec.port2.waiting_for_supplier                                     0                        
+typec.port2-partner.accessory_mode                                   none                     
+typec.port2-partner.supports_usb_power_delivery                      yes                      
+typec.port2-partner.type                                             not_dfp                  
+typec.port2-partner.usb_power_delivery_revision                      0.0                      
+typec.port2-partner.identity.cert_stat                               0x00000000               
+typec.port2-partner.identity.id_header                               0x00000000               
+typec.port2-partner.identity.product                                 0x00000000               
+typec.port2-partner.identity.product_type_vdo1                       0x00000000               
+typec.port2-partner.identity.product_type_vdo2                       0x00000000               
+typec.port2-partner.identity.product_type_vdo3                       0x00000000               
+input.Apple_HDMI_HDMI/DP                                             event0                   
+input.Apple_USB-C_DisplayPort_HDMI/DP                                event1                   
+input.Apple_SMC_power/lid_events                                     kbd event3               
+input.Apple_MTP_keyboard                                             sysrq kbd leds event4    
+input.Apple_MTP_multi-touch_Force_Click                              event2                   
+input.Apple_MTP_multi-touch                                          mouse0 event5            
+input.MacBook_Pro_J704_Headphone_Jack                                kbd event6               
+hidraw.hidraw0                                                       Apple MTP stm (0019:00000000:00000000) 
+hidraw.hidraw1                                                       Apple MTP multi-touch (0019:000005AC:00000359) 
+hidraw.hidraw2                                                       Apple MTP keyboard (0019:000005AC:00000359) 
+rfkill.hci0.soft                                                   w 0                        bluetooth
+rfkill.hci0.hard                                                     0                        bluetooth
+rfkill.hci0.state                                                  w 1                        bluetooth
+rfkill.phy0.soft                                                   w 0                        wlan
+rfkill.phy0.hard                                                     0                        wlan
+rfkill.phy0.state                                                  w 1                        wlan
+net.lo.operstate                                                     unknown                  
+net.lo.carrier                                                     w 1                        
+net.lo.mtu                                                         w 65536                    
+net.wld0.operstate                                                   up                       
+net.wld0.carrier                                                   w 1                        
+net.wld0.mtu                                                       w 1500                     
+net.wld0.driver                                                      brcmfmac                 
+bt.hci0                                                              present                  hci_bcm4377
+v4l2.video0.name                                                     apple-isp                
+v4l2.video10.name                                                    apple-prores             
+v4l2.video11.name                                                    apple-prores-decode      
+v4l2.video12.name                                                    apple-jpeg               
+v4l2.video13.name                                                    apple-ave                
+v4l2.video14.name                                                    apple-jpeg               
+v4l2.video15.name                                                    avd                      
+v4l2.video16.name                                                    apple-scaler             
+regulator.regulator-dummy.num_users                                  2                        
+driver.apple-admac                                                   4                        393800000.dma-controller,3aa140000.dma-controller,3d3200000.dma-controller,506140000.dma-controller
+driver.apple-ave                                                     1                        281100000.video-codec
+driver.apple-cio-reset                                               0                        not bound
+driver.apple-clpc                                                    1                        382700000.power-management:performance-controller@1
+driver.apple-dart                                                    30                       281080000.iommu,2810a0000.iommu,286300000.iommu,286340000.iommu,301020000.iommu,305260000.iommu,380300000.iommu,390fc0000.iommu,394800000.iommu,3a1020000.iommu,3aa180000.iommu,3aa300000.iommu,3aa340000.iommu,402f00000.iommu,402f80000.iommu,40af00000.iommu,40af80000.iommu,41af00000.iommu,41af80000.iommu,421800000.iommu,421820000.iommu,421840000.iommu,488000000.iommu,4a28c0000.iommu,4a28e0000.iommu,4a2900000.iommu,501020000.iommu,506180000.iommu,506300000.iommu,506340000.iommu
+driver.apple-dcp                                                     3                        286e00000.dcp,3aae00000.dcp,506e00000.dcp
+driver.apple-display-crossbar                                        3                        40304c000.mux-controller,40b04c000.mux-controller,41304c000.mux-controller
+driver.apple-dockchannel-uart                                        1                        38812c000.serial
+driver.apple-drm                                                     1                        display-subsystem
+driver.apple-gfx-tvm                                                 0                        not bound
+driver.apple-gpio-pinctrl                                            3                        3881f0000.pinctrl,390824000.pinctrl,39a000000.pinctrl
+driver.apple-isp                                                     1                        4a0000000.isp
+driver.apple-jpeg                                                    2                        301000000.jpeg,301060000.jpeg
+driver.apple-m1-cpu-pmu                                              1                        pmu
+driver.apple-mailbox                                                 11                       286e08000.mailbox,380e08000.mailbox,38c608000.mailbox,390608000.mailbox,394608000.mailbox,3aae08000.mailbox,3d067c000.mailbox,481608000.mailbox,506e08000.mailbox,582600000.mailbox,582e00000.mailbox
+driver.apple-mcc                                                     0                        not bound
+driver.apple-pmc                                                     1                        382700000.power-management
+driver.apple-pmgr-misc                                               0                        not bound
+driver.apple-pmgr-psd                                                0                        not bound
+driver.apple-pmgr-pwrstate                                           69                       380700000.power-management:power-controller@190,380700000.power-management:power-controller@198,380700000.power-management:power-controller@298,380700000.power-management:power-controller@2a0,380700000.power-management:power-controller@2a8,380700000.power-management:power-controller@2b8,380700000.power-management:power-controller@2c0,380700000.power-management:power-controller@2c8,380700000.power-management:power-controller@2d0,380700000.power-management:power-controller@2d8,380700000.power-management:power-controller@2e0,380700000.power-management:power-controller@2e8,380700000.power-management:power-controller@2f0,380700000.power-management:power-controller@2f8,380700000.power-management:power-controller@300,380700000.power-management:power-controller@308,380700000.power-management:power-controller@310,380700000.power-management:power-controller@320,380700000.power-management:power-controller@330,380700000.power-management:power-controller@350,380700000.power-management:power-controller@360,380700000.power-management:power-controller@390,380700000.power-management:power-controller@3a8,380700000.power-management:power-controller@3b0,380700000.power-management:power-controller@3b8,380700000.power-management:power-controller@4000,380700000.power-management:power-controller@4008,380700000.power-management:power-controller@4018,380700000.power-management:power-controller@4020,380700000.power-management:power-controller@4030,380700000.power-management:power-controller@4048,380700000.power-management:power-controller@4050,380700000.power-management:power-controller@408,380700000.power-management:power-controller@410,380700000.power-management:power-controller@418,380700000.power-management:power-controller@420,380700000.power-management:power-controller@428,380700000.power-management:power-controller@440,380700000.power-management:power-controller@460,380700000.power-management:power-controller@520,380700000.power-management:power-controller@560,380700000.power-management:power-controller@598,380700000.power-management:power-controller@5a0,380700000.power-management:power-controller@8000,380700000.power-management:power-controller@8008,380700000.power-management:power-controller@8010,380700000.power-management:power-controller@8018,380700000.power-management:power-controller@8020,388280000.power-management:power-controller@100,388280000.power-management:power-controller@70,388280000.power-management:power-controller@78,388280000.power-management:power-controller@c8,388280000.power-management:power-controller@d0,388280000.power-management:power-controller@d8,388280000.power-management:power-controller@e0,388280000.power-management:power-controller@e8,388280000.power-management:power-controller@f0,388280000.power-management:power-controller@f8,388284000.power-management:power-controller@100,388284000.power-management:power-controller@108,388284000.power-management:power-controller@110,388284000.power-management:power-controller@118,388284000.power-management:power-controller@120,388284000.power-management:power-controller@128,388284000.power-management:power-controller@130,388284000.power-management:power-controller@140,388284000.power-management:power-controller@150,580e80000.power-management:power-controller@0,580e80000.power-management:power-controller@110
+driver.apple-pmp-report                                              1                        3803c0000.pmp-report
+driver.apple-pmp-report-entry                                        2                        3803c0000.pmp-report:report@13,3803c0000.pmp-report:report@1a
+driver.apple-pmu-rtc                                                 0                        not bound
+driver.apple-prores                                                  1                        3a1000000.prores
+driver.apple-pwm                                                     1                        3a5040000.pwm
+driver.apple-qspi                                                    1                        3a5118000.spi
+driver.apple-sart                                                    1                        485c50000.iommu
+driver.apple-scaler                                                  1                        305000000.scaler
+driver.apple-sio                                                     0                        not bound
+driver.apple-sleep                                                   0                        not bound
+driver.apple-spi                                                     1                        3a5108000.spi
+driver.apple-spmi                                                    3                        388714000.spmi,388908000.spmi,388a08000.spmi
+driver.apple-t6041-cio-reconfig                                      0                        not bound
+driver.apple-t6050-dp-phy                                            0                        not bound
+driver.apple-t8140-bootstrap                                         0                        not bound
+driver.apple-watchdog                                                1                        3882b0000.watchdog
+driver.apple_aop                                                     1                        390c00000.aop
+driver.apple_pmp                                                     1                        380500000.pmp
+driver.apple_sep                                                     0                        not bound
+driver.aurora                                                        1                        582600000.gpu
+driver.aurora-g15                                                    0                        not bound
+driver.aurora-g16                                                    0                        not bound
+driver.aurora-g18                                                    0                        not bound
+driver.avd                                                           1                        501080000.avd
+driver.cpuidle-apple                                                 1                        cpuidle-apple
+driver.dcp-dp-audio                                                  2                        audio-controller-1,audio-controller-2
+driver.dockchannel                                                   1                        394b14000.fifo
+driver.dockchannel-hid                                               1                        394b30000.input
+driver.dwc3                                                          0                        not bound
+driver.dwc3-apple                                                    3                        402280000.usb,40a280000.usb,41a280000.usb
+driver.i2c-apple                                                     2                        3a5014000.i2c,3a501c000.i2c
+driver.iio_aop_als                                                   1                        als.4.auto
+driver.iio_aop_las                                                   1                        las.2.auto
+driver.isp1760                                                       0                        not bound
+driver.macsmc                                                        1                        38c600000.smc
+driver.macsmc-gpio                                                   1                        macsmc-gpio
+driver.macsmc-hwmon                                                  1                        macsmc-hwmon
+driver.macsmc-input                                                  1                        macsmc-input
+driver.macsmc-power                                                  1                        macsmc-power
+driver.macsmc-reboot                                                 1                        macsmc-reboot
+driver.macsmc-rtc                                                    1                        macsmc-rtc
+driver.nvme-apple                                                    1                        4c5cc0000.nvme
+driver.pcie-apple                                                    0                        not bound
+driver.pcie-apple-msi                                                1                        488028000.msi-controller
+driver.phy-apple-atc                                                 4                        403000000.phy,40b000000.phy,413000000.phy,41b000000.phy
+driver.phy-apple-t6040-usb2                                          0                        not bound
+driver.rtkit-helper                                                  1                        394600000.mtp
+driver.snd-soc-macaudio                                              1                        sound
+driver.snd_soc_t8152_aop_audio                                       1                        audio.6.auto
+driver.t6050-aop                                                     0                        not bound
+param.apple_mailbox.ascwrap_v8_cpu_control                           Y                        mode 444
+param.apple_pmgr_misc.idle_fabric_pstate                           w 0                        mode 644
+param.apple_sep.keystore_only                                        0                        mode 444
+param.apple_sep.sensor_spi_mode                                      4294967295               mode 444
+param.apple_sep.sleep_refuse_before_send                           w N                        mode 644
+param.apple_sleep.acc_wake                                         w N                        mode 644
+param.apple_sleep.boot_auto                                        w Y                        mode 644
+param.apple_sleep.boot_auto_dry                                    w Y                        mode 644
+param.apple_sleep.clk_restore                                      w Y                        mode 644
+param.apple_sleep.deep                                               N                        mode 444
+param.apple_sleep.dispext                                          w Y                        mode 644
+param.apple_sleep.dry_regs                                         w N                        mode 644
+param.apple_sleep.early_wfi                                        w Y                        mode 644
+param.apple_sleep.ed_release                                       w Y                        mode 644
+param.apple_sleep.el1_wfi                                          w 0                        mode 644
+param.apple_sleep.extra_off                                        w Y                        mode 644
+param.apple_sleep.j813_smc_late                                      Y                        mode 444
+param.apple_sleep.m5_pwrdn                                         w Y                        mode 644
+param.apple_sleep.m5_quiet                                         w Y                        mode 644
+param.apple_sleep.mem_boot                                         w N                        mode 644
+param.apple_sleep.mem_floor                                        w N                        mode 644
+param.apple_sleep.mem_restore                                      w Y                        mode 644
+param.apple_sleep.observer_ms                                      w 0                        mode 644
+param.apple_sleep.pmp_off                                          w Y                        mode 644
+param.apple_sleep.pmu_alarm                                        w Y                        mode 644
+param.apple_sleep.pmu_notes                                        w Y                        mode 644
+param.apple_sleep.post_commit_ed                                   w N                        mode 644
+param.apple_sleep.post_commit_ms                                   w 0                        mode 644
+param.apple_sleep.ps_keep                                          w 3                        mode 644
+param.apple_sleep.refuse_late                                      w N                        mode 644
+param.apple_sleep.untested_commit                                  w N                        mode 644
+param.appledrm.enable_verbose_logging                              w N                        mode 644
+param.appledrm.ext272_power_off                                    w Y                        mode 644
+param.appledrm.ext272_rpcs                                         w Y                        mode 644
+param.appledrm.ext272_stop                                         w Y                        mode 644
+param.appledrm.ext272_win5                                           N                        mode 444
+param.appledrm.fw27_panel_boot_mode                                w -1                       mode 644
+param.appledrm.hdmi_audio                                          w Y                        mode 644
+param.appledrm.idle_cache_ms                                       w 1000                     mode 644
+param.appledrm.j613_25g83_refresh                                    120                      mode 444
+param.appledrm.notify_clients_form                                 w 0                        mode 644
+param.appledrm.power_gate_ms                                       w 0                        mode 644
+param.appledrm.s2r_untested                                          Y                        mode 444
+param.appledrm.t6041_dcpext                                          Y                        mode 444
+param.appledrm.t6050_ext_services                                  w Y                        mode 644
+param.appledrm.t6050_ext_sleep                                     w 1                        mode 644
+param.appledrm.t8132_ext_swap_depth                                w 2                        mode 644
+param.appledrm.tiled_split                                         w Y                        mode 644
+param.appledrm.typec_hybrid_first                                  w -1                       mode 644
+param.appledrm.unstable_edid                                       w Y                        mode 644
+param.appledrm.v27_a115                                            w Y                        mode 644
+param.appledrm.v27_a442                                            w Y                        mode 644
+param.appledrm.v27_cycle_disp_rewrite                              w Y                        mode 644
+param.appledrm.v27_cycle_hold_ms                                   w 12                       mode 644
+param.appledrm.v27_cycle_pmc                                       w Y                        mode 644
+param.appledrm.v27_cycle_power                                     w Y                        mode 644
+param.appledrm.v27_ext_a442                                        w Y                        mode 644
+param.appledrm.v27_ext_a500_again                                  w N                        mode 644
+param.appledrm.v27_ext_cycles                                      w Y                        mode 644
+param.appledrm.v27_ext_rounds                                      w Y                        mode 644
+param.appledrm.v27_keep_level                                      w Y                        mode 644
+param.appledrm.v27_lit_delay_ms                                    w 0                        mode 644
+param.appledrm.v27_rtkit_cycles                                    w 1                        mode 644
+param.appledrm.v27_session_rounds                                  w Y                        mode 644
+param.appledrm.v27_sleep_power_oob                                 w N                        mode 644
+param.appledrm.v27_soft_first                                      w Y                        mode 644
+param.appledrm.v27_two_stage                                       w Y                        mode 644
+param.appledrm.wake_light                                          w Y                        mode 644
+param.appledrm.wake_prewarm_ms                                     w 10000                    mode 644
+param.aurora.g17_mesh_tvb_floor                                    w 1                        mode 644
+param.aurora.g17p_completion_buffer                                w unreadable (Permission denied) mode 600
+param.aurora.g17p_diag_knobs                                       w unreadable (Permission denied) mode 600
+param.aurora.g17p_dvfs_parity                                      w unreadable (Permission denied) mode 600
+param.aurora.g17p_e2e                                              w unreadable (Permission denied) mode 600
+param.aurora.g17p_early_depth                                      w unreadable (Permission denied) mode 600
+param.aurora.g17p_feed_perf_pct                                    w unreadable (Permission denied) mode 600
+param.aurora.g17p_feed_perf_pct_e                                  w unreadable (Permission denied) mode 600
+param.aurora.g17p_feed_perf_pct_p                                  w unreadable (Permission denied) mode 600
+param.aurora.g17p_fw_peek                                          w unreadable (Permission denied) mode 600
+param.aurora.g17p_gpc_sample                                       w unreadable (Permission denied) mode 600
+param.aurora.g17p_grid_peek                                        w unreadable (Permission denied) mode 600
+param.aurora.g17p_host_path                                        w unreadable (Permission denied) mode 600
+param.aurora.g17p_mem_path                                         w unreadable (Permission denied) mode 600
+param.aurora.g17p_msglog                                           w unreadable (Permission denied) mode 600
+param.aurora.g17p_queue_slots                                        unreadable (Permission denied) mode 400
+param.aurora.g17p_recovery_isolation                               w unreadable (Permission denied) mode 600
+param.aurora.g17p_recovery_path                                    w unreadable (Permission denied) mode 600
+param.aurora.g17p_render_dep_stats                                   unreadable (Permission denied) mode 400
+param.aurora.g17p_stack_watch                                      w unreadable (Permission denied) mode 600
+param.aurora.g17p_stats_pstate                                     w unreadable (Permission denied) mode 600
+param.aurora.g17p_timing_buffer                                    w unreadable (Permission denied) mode 600
+param.aurora.g18_app_a731                                          w 0                        mode 644
+param.aurora.g18_app_d514                                          w 4294967295               mode 644
+param.aurora.g18_app_d62a                                          w 1                        mode 644
+param.aurora.g18_app_pool_test                                     w 0                        mode 644
+param.aurora.g18_app_preempt_mode                                  w 1                        mode 644
+param.aurora.g18_app_prepare_test                                  w 0                        mode 644
+param.aurora.g18_app_sma_pair                                      w 393232                   mode 644
+param.aurora.g18_app_sma_units                                     w 0                        mode 644
+param.aurora.g18_msaa4_fragment_word                               w 851977                   mode 644
+param.aurora.gem_stats                                               unreadable (Permission denied) mode 400
+param.aurora.m3_compute_batch_override                             w 0                        mode 644
+param.aurora.m3_consistent_perf                                    w 0                        mode 644
+param.aurora.m3_mixed_batch                                        w 0                        mode 644
+param.aurora.m3_pipeline_depth                                     w 0                        mode 644
+param.aurora.m3_render_batch_budget_us                             w 18446744073709551615     mode 644
+param.aurora.m3_render_batch_override                              w 0                        mode 644
+param.aurora.m3_render_internal_timestamps                         w 1                        mode 644
+param.aurora.m3_render_stamp_coalesce                              w 0                        mode 644
+param.aurora.m3_retire_mmio                                        w 18446744073709551615     mode 644
+param.brcmfmac.alternative_fw_path                                   unreadable (Permission denied) mode 400
+param.brcmfmac.awdl                                                  1                        mode 444
+param.brcmfmac.awdl_bssid                                            <mac-redacted>        mode 444
+param.brcmfmac.awdl_trace                                          w 0                        mode 644
+param.brcmfmac.debug                                               w unreadable (Permission denied) mode 600
+param.brcmfmac.roamoff                                               unreadable (Permission denied) mode 400
+param.cpufreq.default_governor                                       schedutil                mode 444
+param.cpufreq.off                                                    0                        mode 444
+param.hid_apple.fnmode                                             w 3                        mode 644
+param.hid_apple.iso_layout                                         w -1                       mode 644
+param.hid_apple.swap_ctrl_cmd                                      w 0                        mode 644
+param.hid_apple.swap_fn_leftctrl                                   w 0                        mode 644
+param.hid_apple.swap_opt_cmd                                       w 0                        mode 644
+param.hid_magicmouse.dump_tp26_frames                              w N                        mode 644
+param.hid_magicmouse.emulate_3button                               w Y                        mode 644
+param.hid_magicmouse.emulate_scroll_wheel                          w Y                        mode 644
+param.hid_magicmouse.haptic_click_level                            w medium                   mode 644
+param.hid_magicmouse.haptic_deep_gap_ms                            w 15                       mode 644
+param.hid_magicmouse.haptic_deep_keycode                             358                      mode 444
+param.hid_magicmouse.haptic_deep_pulses                            w 1                        mode 644
+param.hid_magicmouse.haptic_deep_release_threshold                 w 350                      mode 644
+param.hid_magicmouse.haptic_deep_softness                          w 0                        mode 644
+param.hid_magicmouse.haptic_deep_strength                          w 0                        mode 644
+param.hid_magicmouse.haptic_deep_threshold                         w 500                      mode 644
+param.hid_magicmouse.haptic_deep_waveform                          w Y                        mode 644
+param.hid_magicmouse.haptic_press                                  w N                        mode 644
+param.hid_magicmouse.haptic_press_pulses                           w 1                        mode 644
+param.hid_magicmouse.haptic_press_threshold                        w 120                      mode 644
+param.hid_magicmouse.haptic_pulse_gap_ms                           w 25                       mode 644
+param.hid_magicmouse.haptic_release_pulses                         w 1                        mode 644
+param.hid_magicmouse.haptic_release_threshold                      w 75                       mode 644
+param.hid_magicmouse.haptic_softness                               w 0                        mode 644
+param.hid_magicmouse.haptic_strength                               w 0                        mode 644
+param.hid_magicmouse.report_undeciphered                           w N                        mode 644
+param.hid_magicmouse.scroll_acceleration                           w N                        mode 644
+param.hid_magicmouse.scroll_speed                                  w 32                       mode 644
+param.macsmc_input.lid_wake_settle_ms                                -1                       mode 444
+param.macsmc_power.log_power                                       w N                        mode 644
+param.nvme_apple.flush_interval                                    w 1000                     mode 644
+param.nvme_apple.sleep_untested                                      N                        mode 444
+param.pcie_apple.cio_s2r                                             unreadable (Permission denied) mode 400
+param.pcie_apple.link_up_timeout                                   w 500                      mode 644
+param.pcie_apple.s2idle_keep_link                                  w Y                        mode 644
+param.pcie_apple.t6050_sd_port_wake                                w 2                        mode 644
+param.phy_apple_t6040_usb2.recovery_dwell_ms                       w 50                       mode 644
+param.pmp_report.agx_vote                                          w Y                        mode 644
+param.pmp_report.agx_vote_idle_ms                                  w 250                      mode 644
+param.snd_soc_core.prealloc_buffer_size_kbytes                       512                      mode 444
+param.snd_soc_macaudio.please_blow_up_my_speakers                    0                        mode 644
+param.spi_apple_qspi.read_only                                       Y                        mode 644
+sep.sep-bio                                                          absent                   
+sep.driver                                                           -                        
+gpu.aurora.driver                                                    aurora                   
+gpu.aurora.nodes                                                     /dev/dri/card0 /dev/dri/renderD128 
+gpu.aurora.kernel_driver                                             aurora 1.0.0 (Aurora GPU for Apple AGX) 
+gpu.aurora.runtime_status                                            active                   
+gpu.aurora.agx_stats.utilisation_status                              valid                    
+gpu.aurora.agx_stats.util_tiler_percent                              0                        
+gpu.aurora.agx_stats.util_renderer_percent                           0                        
+gpu.aurora.agx_stats.util_device_percent                             0                        
+gpu.aurora.agx_stats.pstate_status                                   valid                    
+gpu.aurora.agx_stats.pstate                                          0                        
+gpu.aurora.agx_stats.requested_frequency_hz                          unsupported              
+gpu.aurora.agx_stats.achieved_frequency_hz                           0                        
+gpu.aurora.agx_stats.busy_ns                                         4704923185               
+gpu.aurora.agx_stats.power_mw                                        unsupported              
+gpu.aurora.agx_stats.temperature_raw                                 unsupported              
+gpu.aurora.agx_stats.utilisation_source                              firmware-statistics-tag-0x13 
+gpu.aurora.agx_stats.utilisation_samples                             0                        
+gpu.aurora.agx_stats.utilisation_host_ns                             3006789150037            
+gpu.aurora.util                                                      0 %                      busy over the sample window
+gpu.aurora.gpu_mem_limit_pct                                       w 50                       
+gpu.aurora.gpu_memory.user_committed                                 2302299296               
+gpu.aurora.gpu_memory.user_resident                                  2302295344               
+gpu.aurora.gpu_memory.kernel_resident                                107347968                
+gpu.aurora.gpu_memory.limit                                          21376386662              
+gpu.aurora.gpu_memory.client_limit                                   15952527360              
+gpu.aurora.gpu_memory.refused                                        0                        
+gpu.aurora.gpu_memory.user_kept                                      0                        
+gpu.aurora.idle_off_delay_ms                                       w 2                        
+gpu.aurora.temp.GPU_Temperature_1                                    40.718 C                 GPU Temperature 1
+gpu.aurora.temp.GPU_Temperature_2                                    40.671 C                 GPU Temperature 2
+gpu.aurora.temp.GPU_Temperature_3                                    40.687 C                 GPU Temperature 3
+gpu.aurora.temp.GPU_Temperature_4                                    40.656 C                 GPU Temperature 4
+gpu.aurora.temp.GPU_Temperature_5                                    40.671 C                 GPU Temperature 5
+gpu.aurora.temp.GPU_Temperature_6                                    40.75 C                  GPU Temperature 6
+gpu.aurora.temp.GPU_Temperature_7                                    40.703 C                 GPU Temperature 7
+gpu.aurora.temp.GPU_Temperature_8                                    40.656 C                 GPU Temperature 8
+gpu.aurora.client.plasmashell-1355                                   866.5 MiB                1 clients engines {"vertex": 262863614, "fragment": 648386322, "compute": 0}
+gpu.aurora.client.WebKitWebProces-2510                               377.7 MiB                1 clients engines {"vertex": 607730189, "fragment": 983311803, "compute": 0}
+gpu.aurora.client.firefox-19003                                      265 MiB                  2 clients engines {"vertex": 75057490, "fragment": 113387418, "compute": 0}
+gpu.aurora.client.Xwayland-1450                                      134.6 MiB                2 clients engines {"vertex": 10416, "fragment": 4041, "compute": 0}
+gpu.aurora.client.clash-verge-2430                                   76.4 MiB                 1 clients engines {"vertex": 948220451, "fragment": 9109018451, "compute": 0}
+gpu.aurora.client.xdg-desktop-por-1904                               0.5 MiB                  1 clients engines {"vertex": 35510474, "fragment": 83415506, "compute": 0}
+ane.accel0.driver                                                    ane_t6021                driver
+ane.accel0.driver_bound                                              True                     driver_bound
+ane.accel0.generation                                                None                     generation
+ane.accel0.compatible                                                ['apple,t8142-ane']      compatible
+ane.accel0.dt_status                                                 okay                     dt_status
+ane.accel0.firmware_version                                          None                     firmware_version
+ane.accel0.client_count                                              None                     client_count
+ane.accel0.clients_complete                                          False                    clients_complete
+ane.accel0.performance_level                                         None                     performance_level
+ane.accel0.memory_vote                                               None                     memory_vote
+ane.accel0.performance_error                                         None                     performance_error
+ane.accel0.power_state                                               suspended                power_state
+ane.accel0.wedged                                                    0                        wedged
+ane.accel0.counters                                                  {'busy_ns': 0, 'jobs': 0} counters
+ane.accel0.error_counters                                            {}                       error_counters
+ane.accel0.last_benchmark                                            None                     last_benchmark
+clock.cpu-policy0.cur                                                2820 MHz                 cpus 0 7 8 9
+clock.cpu-policy0.hw_cur                                             None MHz                 cpus 0 7 8 9
+clock.cpu-policy0.min                                                300 MHz                  cpus 0 7 8 9
+clock.cpu-policy0.max                                                4608 MHz                 cpus 0 7 8 9
+clock.cpu-policy0.hw_min                                             300 MHz                  cpus 0 7 8 9
+clock.cpu-policy0.hw_max                                             4608 MHz                 cpus 0 7 8 9
+clock.cpu-policy0.governor                                           schedutil                
+clock.cpu-policy0.ladder                                             [300.0, 1308.0, 1608.0, 1932.0, 2220.0, 2508.0, 2820.0, 3... MHz 20 steps
+clock.cpu-policy1.cur                                                300 MHz                  cpus 1 2 3 4 5 6
+clock.cpu-policy1.hw_cur                                             None MHz                 cpus 1 2 3 4 5 6
+clock.cpu-policy1.min                                                300 MHz                  cpus 1 2 3 4 5 6
+clock.cpu-policy1.max                                                3048 MHz                 cpus 1 2 3 4 5 6
+clock.cpu-policy1.hw_min                                             300 MHz                  cpus 1 2 3 4 5 6
+clock.cpu-policy1.hw_max                                             3048 MHz                 cpus 1 2 3 4 5 6
+clock.cpu-policy1.governor                                           schedutil                
+clock.cpu-policy1.ladder                                             [300.0, 972.0, 1152.0, 1584.0, 1992.0, 2352.0, 2700.0, 29... MHz 9 steps
+clock.opp-table-0.ladder                                             [1152.0, 1584.0, 1992.0, 2352.0, 2700.0, 2964.0, 300.0, 3... MHz DT, used by cpus/cpu@0, cpus/cpu@1, cpus/cpu@2, cpus/cpu@3, cpus/cpu@4, cpus/cpu@5
+clock.opp-table-1.ladder                                             [1308.0, 1608.0, 1932.0, 2220.0, 2508.0, 2820.0, 300.0, 3... MHz DT, used by cpus/cpu@10100, cpus/cpu@10101, cpus/cpu@10102, cpus/cpu@10103
+clock.opp-table-gpu.ladder                                           [0.0, 338.0, 486.0, 636.0, 796.0, 888.0, 988.0, 1084.0, 1... MHz DT, used by soc/gpu@582600000
+clock.memory.size                                                    29.71 GiB                
+clock.memory.speed                                                   not exposed by the kernel (no memory-controller devfreq, ... 
+subsys.display-subsystem                                             ok                       Display subsystem (DRM): bound to apple-drm
+subsys.led-controller                                                ok                       LED controller: bound to leds_pwm
+subsys.pcie@1cb0000000                                               ok                       PCIe: bound to pci-host-generic
+subsys.bluetooth@0,1                                                 warn                     Bluetooth: bound to hci_bcm4377; kernel error: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+subsys.wifi@0,0                                                      warn                     Wi-Fi: bound to brcmfmac; kernel error: brcmfmac 0000:01:00.0: of_irq_parse_pci: failed with rc=-22
+subsys.ane@420000000                                                 ok                       ANE (Neural Engine): bound to ane_t6021
+subsys.aop@390c00000                                                 ok                       AOP (always-on processor): bound to apple_aop
+subsys.avd@501080000                                                 ok                       AVD (video decoder): bound to avd
+subsys.dcp@286e00000                                                 ok                       DCP (internal display): bound to apple-dcp
+subsys.dcp@3aae00000                                                 ok                       DCP (internal display): bound to apple-dcp
+subsys.dcp@506e00000                                                 ok                       DCP (internal display): bound to apple-dcp
+subsys.gpu@582600000                                                 ok                       GPU (AGX): bound to aurora
+subsys.i2c@3a5014000                                                 ok                       I2C (amps, PD controllers): bound to i2c-apple
+subsys.i2c@3a501c000                                                 ok                       I2C (amps, PD controllers): bound to i2c-apple
+subsys.isp@4a0000000                                                 ok                       ISP (camera): bound to apple-isp
+subsys.jpeg@301000000                                                ok                       JPEG: bound to apple-jpeg
+subsys.jpeg@301060000                                                ok                       JPEG: bound to apple-jpeg
+subsys.mtp@394600000                                                 ok                       MTP (keyboard, trackpad): bound to rtkit-helper
+subsys.nvme@4c5cc0000                                                ok                       ANS / NVMe: bound to nvme-apple
+subsys.phy@403000000                                                 ok                       Type-C PHY: bound to phy-apple-atc
+subsys.phy@40b000000                                                 ok                       Type-C PHY: bound to phy-apple-atc
+subsys.phy@413000000                                                 ok                       Type-C PHY: bound to phy-apple-atc
+subsys.phy@41b000000                                                 ok                       Type-C PHY: bound to phy-apple-atc
+subsys.pmp-report@3803c0000                                          ok                       PMP report: bound to apple-pmp-report
+subsys.pmp@380500000                                                 ok                       PMP (power manager): bound to apple_pmp
+subsys.prores@3a1000000                                              ok                       ProRes: bound to apple-prores
+subsys.pwm@3a5040000                                                 ok                       PWM: bound to apple-pwm
+subsys.scaler@305000000                                              ok                       Scaler: bound to apple-scaler
+subsys.smc@38c600000                                                 ok                       SMC: bound to macsmc
+subsys.spi@3a5108000                                                 ok                       SPI (keyboard, trackpad, NOR): bound to apple-spi
+subsys.spi@3a5118000                                                 ok                       SPI (keyboard, trackpad, NOR): bound to apple-qspi
+subsys.spmi@388714000                                                ok                       SPMI (PMU): bound to apple-spmi
+subsys.spmi@388908000                                                ok                       SPMI (PMU): bound to apple-spmi
+subsys.spmi@388a08000                                                ok                       SPMI (PMU): bound to apple-spmi
+subsys.spmi@390914000                                                off                      SPMI (PMU): disabled in the device tree (disabled)
+subsys.usb@402280000                                                 ok                       USB (dwc3): bound to dwc3-apple
+subsys.usb@40a280000                                                 ok                       USB (dwc3): bound to dwc3-apple
+subsys.usb@41a280000                                                 ok                       USB (dwc3): bound to dwc3-apple
+subsys.sound                                                         ok                       Audio (macaudio): bound to snd-soc-macaudio
+subsys.0000:01:00_0                                                  warn                     PCI Wi-Fi: bound to brcmfmac; kernel error: brcmfmac 0000:01:00.0: of_irq_parse_pci: failed with rc=-22
+subsys.0000:01:00_1                                                  warn                     PCI Bluetooth: bound to hci_bcm4377; kernel error: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+service.alsa-restore.service                                         ok                       active/exited, static
+service.alsa-state.service                                           inactive                 inactive/dead, static
+service.aurora-btsync.service                                        inactive                 inactive/dead, disabled
+service.aurora-alarm-keyring.service                                 inactive                 inactive/dead, enabled
+service.aurora-btsync-connect.service                                inactive                 inactive/dead, static
+service.aurora-btsync-resolve.service                                ok                       active/running, static
+service.aurora-btsync.service#2                                      inactive                 inactive/dead, disabled
+service.aurora-desktop-delivery.service                              inactive                 inactive/dead, generated
+service.aurora-disk-rekey.service                                    inactive                 inactive/dead, static
+service.aurora-fex-mesa.service                                      inactive                 inactive/dead, enabled
+service.aurora-fido.service                                          inactive                 inactive/dead, disabled
+service.aurora-firstboot.service                                     inactive                 inactive/dead, enabled
+service.aurora-initrd-keymap.service                                 inactive                 inactive/dead, static
+service.aurora-j704-uki-log.service                                  inactive                 inactive/dead, generated
+service.aurora-kbd-light.service                                     ok                       active/running, enabled
+service.aurora-limine-confirm.service                                inactive                 inactive/dead, disabled
+service.aurora-m5-sleep-policy.service                               inactive                 inactive/dead, static
+service.aurora-panel-nits.service                                    ok                       active/running, static
+service.aurora-peripherals.service                                   ok                       active/exited, enabled
+service.aurora-power-budget.service                                  ok                       active/running, enabled
+service.aurora-power-defaults.service                                ok                       active/exited, static
+service.aurora-power-modes.service                                   ok                       active/running, enabled
+service.aurora-sep-greeter-fingerprint.service                       inactive                 inactive/dead, disabled
+service.aurora-sep-host-state-repair.service                         inactive                 inactive/dead, enabled
+service.aurora-sep-ready.service                                     inactive                 inactive/dead, static
+service.aurora-sep.service                                           ok                       active/exited, static
+service.aurora-speaker-upgrade.service                               inactive                 inactive/dead, enabled
+service.aurora-stage2-commit.service                                 ok                       active/exited, enabled
+service.aurora-stage2-guard.service                                  inactive                 inactive/dead, static
+service.aurora-touchid-boot.service                                  ok                       active/exited, enabled
+service.aurora-touchid-setup.service                                 fail                     failed/failed, static
+service.aurora-wifi-firmware.service                                 inactive                 inactive/dead, enabled
+service.aurora-wifisync.service                                      inactive                 inactive/dead, static
+service.bluetooth.service                                            ok                       active/running, enabled
+service.fprintd.service                                              inactive                 inactive/dead, static
+service.iio-sensor-proxy.service                                     ok                       active/running, static
+service.NetworkManager.service                                       ok                       active/running, enabled
+service.power-profiles-daemon.service                                ok                       active/running, disabled
+service.speakerguardd.service                                        inactive                 inactive/dead, masked
+service.speakersafetyd.service                                       inactive                 inactive/dead, masked
+service.upower.service                                               ok                       active/running, disabled
+service.wpa_supplicant.service                                       ok                       active/running, disabled
+service.aurora-touchid-rearm.socket                                  ok                       active/listening, enabled
+service.aurora-sep.timer                                             ok                       active/running, enabled
+service.aurora-stage2-guard.timer                                    inactive                 inactive/dead, enabled
+service.user.wyr.pipewire.service                                    active                   user wyr
+service.user.wyr.pipewire-pulse.service                              active                   user wyr
+service.user.wyr.wireplumber.service                                 active                   user wyr
+service.touchid.enrolled                                             unreadable (needs root)  print files per user in /var/lib/fprint
+service.touchid.sep_state                                            1 files                  aurora SEP host state files
+service.touchid.pam                                                  polkit-1,sudo            PAM stacks using pam_fprintd
+vulkan.instance_version                                              1.4.363                  
+vulkan.gpu0.deviceName                                               Apple M5 (G17G C0)       
+vulkan.gpu0.deviceType                                               PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU 
+vulkan.gpu0.apiVersion                                               1.4.363                  
+vulkan.gpu0.driverVersion                                            26.2.99                  
+vulkan.gpu0.vendorID                                                 0x10005                  
+vulkan.gpu0.deviceID                                                 0x8142                   
+vulkan.gpu0.driverID                                                 UNKNOWN_VkDriverId_value35 
+vulkan.gpu0.driverName                                               Borealis                 
+vulkan.gpu0.driverInfo                                               Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived fro... 
+vulkan.gpu0.conformanceVersion                                       0.0.0.0                  
+vulkan.gpu0.deviceUUID                                               8083e554-396c-214a-a494-a04529390c14 
+vulkan.gpu0.driverUUID                                               96b3df5f-032b-d035-b31c-38c814e10093 
+vulkan.gpu0.memory_heaps                                             [{'index': 0, 'size': 15951986688, 'budget': 11647582208,... 
+vulkan.gpu0.memory_type_count                                        2                        
+vulkan.gpu0.extension_count                                          186                      
+vulkan.gpu0.extensions                                               ['VK_AMD_buffer_marker', 'VK_AMD_shader_core_properties',... 
+vulkan.gpu0.features_enabled                                         262                      
+vulkan.gpu0.features_total                                           324                      
+vulkan.gpu0.feature_structs                                          78                       
+vulkan.gpu0.core_features_disabled                                   ['depthBounds', 'shaderFloat64', 'shaderStorageImageMulti... 
+vulkan.gpu0.limits.maxImageDimension1D                               16384                    
+vulkan.gpu0.limits.maxImageDimension2D                               16384                    
+vulkan.gpu0.limits.maxImageDimension3D                               2048                     
+vulkan.gpu0.limits.maxImageDimensionCube                             16384                    
+vulkan.gpu0.limits.maxImageArrayLayers                               2048                     
+vulkan.gpu0.limits.maxTexelBufferElements                            268435441                
+vulkan.gpu0.limits.maxUniformBufferRange                             65536                    
+vulkan.gpu0.limits.maxStorageBufferRange                             2147483632               
+vulkan.gpu0.limits.maxPushConstantsSize                              256                      
+vulkan.gpu0.limits.maxMemoryAllocationCount                          4096                     
+vulkan.gpu0.limits.maxSamplerAllocationCount                         1048576                  
+vulkan.gpu0.limits.bufferImageGranularity                            1024                     
+vulkan.gpu0.limits.sparseAddressSpaceSize                            17179869184              
+vulkan.gpu0.limits.maxBoundDescriptorSets                            16                       
+vulkan.gpu0.limits.maxPerStageDescriptorSamplers                     1048576                  
+vulkan.gpu0.limits.maxPerStageDescriptorUniformBuffers               1048576                  
+vulkan.gpu0.limits.maxPerStageDescriptorStorageBuffers               1048576                  
+vulkan.gpu0.limits.maxPerStageDescriptorSampledImages                1048576                  
+vulkan.gpu0.limits.maxPerStageDescriptorStorageImages                1048576                  
+vulkan.gpu0.limits.maxPerStageDescriptorInputAttachments             1048576                  
+vulkan.gpu0.limits.maxPerStageResources                              4294967295               
+vulkan.gpu0.limits.maxDescriptorSetSamplers                          1048576                  
+vulkan.gpu0.limits.maxDescriptorSetUniformBuffers                    1048576                  
+vulkan.gpu0.limits.maxDescriptorSetUniformBuffersDynamic             32                       
+vulkan.gpu0.limits.maxDescriptorSetStorageBuffers                    1048576                  
+vulkan.gpu0.limits.maxDescriptorSetStorageBuffersDynamic             32                       
+vulkan.gpu0.limits.maxDescriptorSetSampledImages                     1048576                  
+vulkan.gpu0.limits.maxDescriptorSetStorageImages                     1048576                  
+vulkan.gpu0.limits.maxDescriptorSetInputAttachments                  1048576                  
+vulkan.gpu0.limits.maxVertexInputAttributes                          29                       
+vulkan.gpu0.limits.maxVertexInputBindings                            32                       
+vulkan.gpu0.limits.maxVertexInputAttributeOffset                     65535                    
+vulkan.gpu0.limits.maxVertexInputBindingStride                       2048                     
+vulkan.gpu0.limits.maxVertexOutputComponents                         116                      
+vulkan.gpu0.limits.maxTessellationGenerationLevel                    64                       
+vulkan.gpu0.limits.maxTessellationPatchSize                          32                       
+vulkan.gpu0.limits.maxTessellationControlPerVertexInputComponents    128                      
+vulkan.gpu0.limits.maxTessellationControlPerVertexOutputComponents   128                      
+vulkan.gpu0.limits.maxTessellationControlPerPatchOutputComponents    120                      
+vulkan.gpu0.limits.maxTessellationControlTotalOutputComponents       4216                     
+vulkan.gpu0.limits.maxTessellationEvaluationInputComponents          128                      
+vulkan.gpu0.limits.maxTessellationEvaluationOutputComponents         116                      
+vulkan.gpu0.limits.maxGeometryShaderInvocations                      32                       
+vulkan.gpu0.limits.maxGeometryInputComponents                        128                      
+vulkan.gpu0.limits.maxGeometryOutputComponents                       116                      
+vulkan.gpu0.limits.maxGeometryOutputVertices                         1024                     
+vulkan.gpu0.limits.maxGeometryTotalOutputComponents                  1024                     
+vulkan.gpu0.limits.maxFragmentInputComponents                        116                      
+vulkan.gpu0.limits.maxFragmentOutputAttachments                      8                        
+vulkan.gpu0.limits.maxFragmentDualSrcAttachments                     1                        
+vulkan.gpu0.limits.maxFragmentCombinedOutputResources                1048584                  
+vulkan.gpu0.limits.maxComputeSharedMemorySize                        32768                    
+vulkan.gpu0.limits.maxComputeWorkGroupCount                          [2147483647, 65535, 65535] 
+vulkan.gpu0.limits.maxComputeWorkGroupInvocations                    1024                     
+vulkan.gpu0.limits.maxComputeWorkGroupSize                           [1024, 1024, 1024]       
+vulkan.gpu0.limits.subPixelPrecisionBits                             8                        
+vulkan.gpu0.limits.subTexelPrecisionBits                             8                        
+vulkan.gpu0.limits.mipmapPrecisionBits                               8                        
+vulkan.gpu0.limits.maxDrawIndexedIndexValue                          4294967295               
+vulkan.gpu0.limits.maxDrawIndirectCount                              65535                    
+vulkan.gpu0.limits.maxSamplerLodBias                                 15                       
+vulkan.gpu0.limits.maxSamplerAnisotropy                              16                       
+vulkan.gpu0.limits.maxViewports                                      16                       
+vulkan.gpu0.limits.maxViewportDimensions                             [32768, 32768]           
+vulkan.gpu0.limits.viewportBoundsRange                               [-65536, 65536]          
+vulkan.gpu0.limits.viewportSubPixelBits                              8                        
+vulkan.gpu0.limits.minMemoryMapAlignment                             16384                    
+vulkan.gpu0.limits.minTexelBufferOffsetAlignment                     16                       
+vulkan.gpu0.limits.minUniformBufferOffsetAlignment                   64                       
+vulkan.gpu0.limits.minStorageBufferOffsetAlignment                   4                        
+vulkan.gpu0.limits.minTexelOffset                                    -8                       
+vulkan.gpu0.limits.maxTexelOffset                                    7                        
+vulkan.gpu0.limits.minTexelGatherOffset                              -8                       
+vulkan.gpu0.limits.maxTexelGatherOffset                              7                        
+vulkan.gpu0.limits.minInterpolationOffset                            -0.5                     
+vulkan.gpu0.limits.maxInterpolationOffset                            0.438                    
+vulkan.gpu0.limits.subPixelInterpolationOffsetBits                   4                        
+vulkan.gpu0.limits.maxFramebufferWidth                               16384                    
+vulkan.gpu0.limits.maxFramebufferHeight                              16384                    
+vulkan.gpu0.limits.maxFramebufferLayers                              2048                     
+vulkan.gpu0.limits.framebufferColorSampleCounts                      ['VK_SAMPLE_COUNT_1_BIT', 'VK_SAMPLE_COUNT_2_BIT', 'VK_SA... 
+vulkan.gpu0.limits.framebufferDepthSampleCounts                      ['VK_SAMPLE_COUNT_1_BIT', 'VK_SAMPLE_COUNT_2_BIT', 'VK_SA... 
+vulkan.gpu0.limits.framebufferStencilSampleCounts                    ['VK_SAMPLE_COUNT_1_BIT', 'VK_SAMPLE_COUNT_2_BIT', 'VK_SA... 
+vulkan.gpu0.limits.framebufferNoAttachmentsSampleCounts              ['VK_SAMPLE_COUNT_1_BIT', 'VK_SAMPLE_COUNT_2_BIT', 'VK_SA... 
+vulkan.gpu0.limits.maxColorAttachments                               8                        
+vulkan.gpu0.limits.sampledImageColorSampleCounts                     ['VK_SAMPLE_COUNT_1_BIT', 'VK_SAMPLE_COUNT_2_BIT', 'VK_SA... 
+vulkan.gpu0.limits.sampledImageIntegerSampleCounts                   ['VK_SAMPLE_COUNT_1_BIT', 'VK_SAMPLE_COUNT_2_BIT', 'VK_SA... 
+vulkan.gpu0.limits.sampledImageDepthSampleCounts                     ['VK_SAMPLE_COUNT_1_BIT', 'VK_SAMPLE_COUNT_2_BIT', 'VK_SA... 
+vulkan.gpu0.limits.sampledImageStencilSampleCounts                   ['VK_SAMPLE_COUNT_1_BIT', 'VK_SAMPLE_COUNT_2_BIT', 'VK_SA... 
+vulkan.gpu0.limits.storageImageSampleCounts                          ['VK_SAMPLE_COUNT_1_BIT', 'VK_SAMPLE_COUNT_2_BIT', 'VK_SA... 
+vulkan.gpu0.limits.maxSampleMaskWords                                1                        
+vulkan.gpu0.limits.timestampComputeAndGraphics                       True                     
+vulkan.gpu0.limits.timestampPeriod                                   1                        
+vulkan.gpu0.limits.maxClipDistances                                  8                        
+vulkan.gpu0.limits.maxCullDistances                                  8                        
+vulkan.gpu0.limits.maxCombinedClipAndCullDistances                   8                        
+vulkan.gpu0.limits.discreteQueuePriorities                           2                        
+vulkan.gpu0.limits.pointSizeRange                                    [1, 511.938]             
+vulkan.gpu0.limits.lineWidthRange                                    [1, 16]                  
+vulkan.gpu0.limits.pointSizeGranularity                              0.062                    
+vulkan.gpu0.limits.lineWidthGranularity                              0.062                    
+vulkan.gpu0.limits.strictLines                                       False                    
+vulkan.gpu0.limits.standardSampleLocations                           True                     
+vulkan.gpu0.limits.optimalBufferCopyOffsetAlignment                  1                        
+vulkan.gpu0.limits.optimalBufferCopyRowPitchAlignment                1                        
+vulkan.gpu0.limits.nonCoherentAtomSize                               64                       
+vulkan.gpu0.sparse                                                   {'residencyStandard2DBlockShape': True, 'residencyStandar... 
+vulkan.gpu0.queue_families                                           [{'minImageTransferGranularity': {'width': 1, 'height': 1... 
+vulkan.gpu0.format_count                                             223                      
+vulkan.gpu0.conformance                                              0.0.0.0                  
+vulkan.gpu0.drm                                                      {'hasPrimary': True, 'hasRender': True, 'primaryMajor': 2... 
+gl.egl.version                                                       1.5                      
+gl.egl.vendor                                                        Mesa Project             
+gl.egl.driver_version                                                1.5                      
+gl.egl.client_apis                                                   OpenGL OpenGL_ES         
+gl.egl.extension_count                                               33                       
+gl.egl.extensions                                                    ['EGL_ANDROID_blob_cache', 'EGL_ANDROID_native_fence_sync... 
+gl.egl.drm_device                                                    /dev/dri/card0           
+gl.gl_core.vendor                                                    Mesa                     
+gl.gl_core.renderer                                                  Apple M5 (G17G C0)       
+gl.gl_core.version                                                   4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) 
+gl.gl_core.glsl_version                                              4.60                     
+gl.gl_core.extensions                                                ['GL_AMD_conservative_depth', 'GL_AMD_draw_buffers_blend'... 
+gl.gl_core.extension_count                                           215                      
+gl.gl_core.profile                                                   core                     
+gl.gl_core.limits.MAX_TEXTURE_SIZE                                   16384                    
+gl.gl_core.limits.MAX_3D_TEXTURE_SIZE                                2048                     
+gl.gl_core.limits.MAX_CUBE_MAP_TEXTURE_SIZE                          16384                    
+gl.gl_core.limits.MAX_ARRAY_TEXTURE_LAYERS                           2048                     
+gl.gl_core.limits.MAX_RENDERBUFFER_SIZE                              16384                    
+gl.gl_core.limits.MAX_VIEWPORT_DIMS                                  [16384, 16384]           
+gl.gl_core.limits.MAX_SAMPLES                                        4                        
+gl.gl_core.limits.MAX_COLOR_ATTACHMENTS                              8                        
+gl.gl_core.limits.MAX_DRAW_BUFFERS                                   8                        
+gl.gl_core.limits.MAX_VERTEX_ATTRIBS                                 16                       
+gl.gl_core.limits.MAX_VARYING_COMPONENTS                             64                       
+gl.gl_core.limits.MAX_TEXTURE_IMAGE_UNITS                            16                       
+gl.gl_core.limits.MAX_COMBINED_TEXTURE_IMAGE_UNITS                   80                       
+gl.gl_core.limits.MAX_UNIFORM_BLOCK_SIZE                             65536                    
+gl.gl_core.limits.MAX_UNIFORM_BUFFER_BINDINGS                        114                      
+gl.gl_core.limits.MAX_SHADER_STORAGE_BUFFER_BINDINGS                 80                       
+gl.gl_core.limits.MAX_SHADER_STORAGE_BLOCK_SIZE                      134217728                
+gl.gl_core.limits.MAX_IMAGE_UNITS                                    256                      
+gl.gl_core.limits.MAX_COMPUTE_WORK_GROUP_INVOCATIONS                 1024                     
+gl.gl_core.limits.MAX_COMPUTE_SHARED_MEMORY_SIZE                     32768                    
+gl.gl_core.limits.MAX_GEOMETRY_OUTPUT_VERTICES                       256                      
+gl.gl_core.limits.MAX_TESS_GEN_LEVEL                                 64                       
+gl.gl_core.limits.MAX_TRANSFORM_FEEDBACK_BUFFERS                     4                        
+gl.gl_core.limits.MAX_TEXTURE_BUFFER_SIZE                            268435456                
+gl.gl_core.limits.MAX_TEXTURE_LOD_BIAS                               16                       
+gl.gl_core.limits.MAX_TEXTURE_MAX_ANISOTROPY                         16                       
+gl.gl_core.limits.ALIASED_LINE_WIDTH_RANGE                           [1.0, 16.0]              
+gl.gl_core.limits.ALIASED_POINT_SIZE_RANGE                           [1.0, 511.95]            
+gl.gl_core.path                                                      native                   
+gl.gl_compat.vendor                                                  Mesa                     
+gl.gl_compat.renderer                                                Apple M5 (G17G C0)       
+gl.gl_compat.version                                                 4.6 (Compatibility Profile) Mesa 26.3.0-devel (git-d1c183... 
+gl.gl_compat.glsl_version                                            4.60                     
+gl.gl_compat.extensions                                              ['GL_AMD_conservative_depth', 'GL_AMD_draw_buffers_blend'... 
+gl.gl_compat.extension_count                                         293                      
+gl.gl_compat.profile                                                 compatibility            
+gl.gl_compat.limits.MAX_TEXTURE_SIZE                                 16384                    
+gl.gl_compat.limits.MAX_3D_TEXTURE_SIZE                              2048                     
+gl.gl_compat.limits.MAX_CUBE_MAP_TEXTURE_SIZE                        16384                    
+gl.gl_compat.limits.MAX_ARRAY_TEXTURE_LAYERS                         2048                     
+gl.gl_compat.limits.MAX_RENDERBUFFER_SIZE                            16384                    
+gl.gl_compat.limits.MAX_VIEWPORT_DIMS                                [16384, 16384]           
+gl.gl_compat.limits.MAX_SAMPLES                                      4                        
+gl.gl_compat.limits.MAX_COLOR_ATTACHMENTS                            8                        
+gl.gl_compat.limits.MAX_DRAW_BUFFERS                                 8                        
+gl.gl_compat.limits.MAX_VERTEX_ATTRIBS                               16                       
+gl.gl_compat.limits.MAX_VARYING_COMPONENTS                           64                       
+gl.gl_compat.limits.MAX_TEXTURE_IMAGE_UNITS                          16                       
+gl.gl_compat.limits.MAX_COMBINED_TEXTURE_IMAGE_UNITS                 80                       
+gl.gl_compat.limits.MAX_UNIFORM_BLOCK_SIZE                           65536                    
+gl.gl_compat.limits.MAX_UNIFORM_BUFFER_BINDINGS                      114                      
+gl.gl_compat.limits.MAX_SHADER_STORAGE_BUFFER_BINDINGS               80                       
+gl.gl_compat.limits.MAX_SHADER_STORAGE_BLOCK_SIZE                    134217728                
+gl.gl_compat.limits.MAX_IMAGE_UNITS                                  256                      
+gl.gl_compat.limits.MAX_COMPUTE_WORK_GROUP_INVOCATIONS               1024                     
+gl.gl_compat.limits.MAX_COMPUTE_SHARED_MEMORY_SIZE                   32768                    
+gl.gl_compat.limits.MAX_GEOMETRY_OUTPUT_VERTICES                     256                      
+gl.gl_compat.limits.MAX_TESS_GEN_LEVEL                               64                       
+gl.gl_compat.limits.MAX_TRANSFORM_FEEDBACK_BUFFERS                   4                        
+gl.gl_compat.limits.MAX_TEXTURE_BUFFER_SIZE                          268435456                
+gl.gl_compat.limits.MAX_TEXTURE_LOD_BIAS                             16                       
+gl.gl_compat.limits.MAX_TEXTURE_MAX_ANISOTROPY                       16                       
+gl.gl_compat.limits.ALIASED_LINE_WIDTH_RANGE                         [1.0, 16.0]              
+gl.gl_compat.limits.ALIASED_POINT_SIZE_RANGE                         [1.0, 511.95]            
+gl.gl_compat.path                                                    native                   
+gl.gles.vendor                                                       Mesa                     
+gl.gles.renderer                                                     Apple M5 (G17G C0)       
+gl.gles.version                                                      OpenGL ES 3.2 Mesa 26.3.0-devel (git-d1c183b2c3) 
+gl.gles.glsl_version                                                 OpenGL ES GLSL ES 3.20   
+gl.gles.extensions                                                   ['GL_ANDROID_extension_pack_es31a', 'GL_ANGLE_pack_revers... 
+gl.gles.extension_count                                              155                      
+gl.gles.profile                                                      es                       
+gl.gles.limits.MAX_TEXTURE_SIZE                                      16384                    
+gl.gles.limits.MAX_3D_TEXTURE_SIZE                                   2048                     
+gl.gles.limits.MAX_CUBE_MAP_TEXTURE_SIZE                             16384                    
+gl.gles.limits.MAX_ARRAY_TEXTURE_LAYERS                              2048                     
+gl.gles.limits.MAX_RENDERBUFFER_SIZE                                 16384                    
+gl.gles.limits.MAX_VIEWPORT_DIMS                                     [16384, 16384]           
+gl.gles.limits.MAX_SAMPLES                                           4                        
+gl.gles.limits.MAX_COLOR_ATTACHMENTS                                 8                        
+gl.gles.limits.MAX_DRAW_BUFFERS                                      8                        
+gl.gles.limits.MAX_VERTEX_ATTRIBS                                    16                       
+gl.gles.limits.MAX_VARYING_COMPONENTS                                64                       
+gl.gles.limits.MAX_TEXTURE_IMAGE_UNITS                               16                       
+gl.gles.limits.MAX_COMBINED_TEXTURE_IMAGE_UNITS                      96                       
+gl.gles.limits.MAX_UNIFORM_BLOCK_SIZE                                65536                    
+gl.gles.limits.MAX_UNIFORM_BUFFER_BINDINGS                           114                      
+gl.gles.limits.MAX_SHADER_STORAGE_BUFFER_BINDINGS                    80                       
+gl.gles.limits.MAX_SHADER_STORAGE_BLOCK_SIZE                         134217728                
+gl.gles.limits.MAX_IMAGE_UNITS                                       256                      
+gl.gles.limits.MAX_COMPUTE_WORK_GROUP_INVOCATIONS                    1024                     
+gl.gles.limits.MAX_COMPUTE_SHARED_MEMORY_SIZE                        32768                    
+gl.gles.limits.MAX_GEOMETRY_OUTPUT_VERTICES                          256                      
+gl.gles.limits.MAX_TESS_GEN_LEVEL                                    64                       
+gl.gles.limits.MAX_TEXTURE_BUFFER_SIZE                               268435456                
+gl.gles.limits.MAX_TEXTURE_LOD_BIAS                                  16                       
+gl.gles.limits.MAX_TEXTURE_MAX_ANISOTROPY                            16                       
+gl.gles.limits.ALIASED_LINE_WIDTH_RANGE                              [1.0, 16.0]              
+gl.gles.limits.ALIASED_POINT_SIZE_RANGE                              [1.0, 511.95]            
+gl.gles.path                                                         native                   
+gl.zink_forced                                                       no                       
+speaker.speakerguardd-v2.service                                     inactive                 
+speaker.speakerguardd.service                                        inactive                 
+speaker.speakersafetyd.service                                       inactive                 
+alsa.AppleJ704HPAI.card                                              0                        
+alsa.AppleJ704.card                                                  1                        
+alsa.AppleJ704.Headphone_Jack                                      w off                      numid=1 CARD
+alsa.AppleJ704.Headset_Mic_Jack                                    w off                      numid=2 CARD
+alsa.AppleJ704.Headphone_Switch                                    w on                       numid=41 MIXER
+alsa.AppleJ704.Headphone_Playback_Mux                              w 0                        numid=50 MIXER
+alsa.AppleJ704.Headset_Mic_Switch                                  w off                      numid=42 MIXER
+alsa.AppleJ704.Jack_ADC_HPF_Switch                                 w off                      numid=8 MIXER
+alsa.AppleJ704.Jack_ADC_PGA_Capture_Volume                         w 0                        numid=5 MIXER
+alsa.AppleJ704.Jack_ADC_Preamp_Capture_Volume                        0                        numid=4 MIXER
+alsa.AppleJ704.Jack_ADC_WNF_Switch                                 w off                      numid=6 MIXER
+alsa.AppleJ704.Jack_DAC_Playback_Volume                            w 209,209                  numid=3 MIXER
+alsa.AppleJ704.Jack_DACA_Select                                    w 2                        numid=51 MIXER
+alsa.AppleJ704.Jack_DACB_Select                                    w 3                        numid=52 MIXER
+alsa.AppleJ704.Jack_HPF_Corner_Frequency                           w 0                        numid=9 MIXER
+alsa.AppleJ704.Jack_SDOUT1_Select                                  w 1                        numid=53 MIXER
+alsa.AppleJ704.Jack_WNF_Corner_Frequency                           w 0                        numid=7 MIXER
+alsa.AppleJ704.Left_Tweeter_Amp_Fault_Status                         0,0,0                    numid=34 MIXER
+alsa.AppleJ704.Left_Tweeter_Amp_Gain_Volume                          15                       numid=31 MIXER
+alsa.AppleJ704.Left_Tweeter_ISENSE_Switch                            off                      numid=67 MIXER
+alsa.AppleJ704.Left_Tweeter_Speaker_Volume                           1                        numid=30 MIXER
+alsa.AppleJ704.Left_Tweeter_VSENSE_Switch                            off                      numid=68 MIXER
+alsa.AppleJ704.Left_Woofer_1_Amp_Fault_Status                        0,0,0                    numid=14 MIXER
+alsa.AppleJ704.Left_Woofer_1_Amp_Gain_Volume                         15                       numid=11 MIXER
+alsa.AppleJ704.Left_Woofer_1_ISENSE_Switch                           off                      numid=55 MIXER
+alsa.AppleJ704.Left_Woofer_1_Speaker_Volume                          1                        numid=10 MIXER
+alsa.AppleJ704.Left_Woofer_1_VSENSE_Switch                           off                      numid=56 MIXER
+alsa.AppleJ704.Left_Woofer_2_Amp_Fault_Status                        0,0,0                    numid=24 MIXER
+alsa.AppleJ704.Left_Woofer_2_Amp_Gain_Volume                         15                       numid=21 MIXER
+alsa.AppleJ704.Left_Woofer_2_ISENSE_Switch                           off                      numid=61 MIXER
+alsa.AppleJ704.Left_Woofer_2_Speaker_Volume                          1                        numid=20 MIXER
+alsa.AppleJ704.Left_Woofer_2_VSENSE_Switch                           off                      numid=62 MIXER
+alsa.AppleJ704.Right_Tweeter_Amp_Fault_Status                        0,0,0                    numid=39 MIXER
+alsa.AppleJ704.Right_Tweeter_Amp_Gain_Volume                         15                       numid=36 MIXER
+alsa.AppleJ704.Right_Tweeter_ISENSE_Switch                           off                      numid=70 MIXER
+alsa.AppleJ704.Right_Tweeter_Speaker_Volume                          1                        numid=35 MIXER
+alsa.AppleJ704.Right_Tweeter_VSENSE_Switch                           off                      numid=71 MIXER
+alsa.AppleJ704.Right_Woofer_1_Amp_Fault_Status                       0,0,0                    numid=19 MIXER
+alsa.AppleJ704.Right_Woofer_1_Amp_Gain_Volume                        15                       numid=16 MIXER
+alsa.AppleJ704.Right_Woofer_1_ISENSE_Switch                          off                      numid=58 MIXER
+alsa.AppleJ704.Right_Woofer_1_Speaker_Volume                         1                        numid=15 MIXER
+alsa.AppleJ704.Right_Woofer_1_VSENSE_Switch                          off                      numid=59 MIXER
+alsa.AppleJ704.Right_Woofer_2_Amp_Fault_Status                       0,0,0                    numid=29 MIXER
+alsa.AppleJ704.Right_Woofer_2_Amp_Gain_Volume                        15                       numid=26 MIXER
+alsa.AppleJ704.Right_Woofer_2_ISENSE_Switch                          off                      numid=64 MIXER
+alsa.AppleJ704.Right_Woofer_2_Speaker_Volume                         1                        numid=25 MIXER
+alsa.AppleJ704.Right_Woofer_2_VSENSE_Switch                          off                      numid=65 MIXER
+alsa.AppleJ704.Speaker_Playback_Mux                                  1                        numid=49 MIXER
+alsa.AppleJ704.Speaker_Protection_Sleeps                             0                        numid=45 MIXER
+alsa.AppleJ704.Speaker_Sample_Rate                                   0                        numid=43 MIXER
+alsa.AppleJ704.Speaker_Switch                                        on                       numid=40 MIXER
+alsa.AppleJ704.Speaker_Volume_Unlock                                 0                        numid=46 MIXER
+alsa.HDMI.card                                                       8                        
+alsa.HDMI.HDMI/DP_Jack                                             w off                      numid=3 CARD
+alsa.HDMI.ELD                                                      w 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x... numid=2 PCM
+alsa.HDMI.Playback_Channel_Map                                     w 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 numid=1 PCM
+alsa.USBC.card                                                       9                        
+alsa.USBC.HDMI/DP_Jack                                             w off                      numid=3 CARD
+alsa.USBC.ELD                                                      w 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x... numid=2 PCM
+alsa.USBC.Playback_Channel_Map                                     w 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 numid=1 PCM

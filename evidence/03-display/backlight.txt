@@ -1,0 +1,6 @@
+$ bash -c for d in /sys/class/backlight/*; do echo "== $d"; for f in brightness max_brightness actual_brightness; do echo -n "$f: "; cat "$d/$f" 2>/dev/null; done; done
+
+== /sys/class/backlight/apple-panel-bl
+brightness: 450
+max_brightness: 600
+actual_brightness: 450

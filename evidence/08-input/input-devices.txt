@@ -1,0 +1,43 @@
+$ bash -c grep -A4 -i "Name=" /proc/bus/input/devices
+
+N: Name="Apple HDMI HDMI/DP"
+P: Phys=ALSA
+S: Sysfs=/devices/platform/audio-controller-2/sound/card8/input0
+U: Uniq=
+H: Handlers=event0 
+--
+N: Name="Apple USB-C DisplayPort HDMI/DP"
+P: Phys=ALSA
+S: Sysfs=/devices/platform/audio-controller-1/sound/card9/input1
+U: Uniq=
+H: Handlers=event1 
+--
+N: Name="Apple SMC power/lid events"
+P: Phys=macsmc-input (0)
+S: Sysfs=/devices/platform/soc/38c600000.smc/macsmc-input/input/input7
+U: Uniq=
+H: Handlers=kbd event3 
+--
+N: Name="Apple MTP keyboard"
+P: Phys=394b30000.input-2 (keyboard)
+S: Sysfs=/devices/platform/soc/394b14000.fifo/394b30000.input/0019:05AC:0359.0003/input/input8
+U: Uniq=FM7HSE0AE630000YCJ+ALRB
+H: Handlers=sysrq kbd leds event4 
+--
+N: Name="Apple MTP multi-touch Force Click"
+P: Phys=394b30000.input-1 (multi-touch)
+S: Sysfs=/devices/platform/soc/394b14000.fifo/394b30000.input/0019:05AC:0359.0002/input/input11
+U: Uniq=FM7HSE0AE630000YCJ+ALRB
+H: Handlers=event2 
+--
+N: Name="Apple MTP multi-touch"
+P: Phys=394b30000.input-1 (multi-touch)
+S: Sysfs=/devices/platform/soc/394b14000.fifo/394b30000.input/0019:05AC:0359.0002/input/input10
+U: Uniq=FM7HSE0AE630000YCJ+ALRB
+H: Handlers=mouse0 event5 
+--
+N: Name="MacBook Pro J704 Headphone Jack"
+P: Phys=ALSA
+S: Sysfs=/devices/platform/sound/sound/card1/input9
+U: Uniq=
+H: Handlers=kbd event6 

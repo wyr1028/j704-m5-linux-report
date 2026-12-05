@@ -1,0 +1,11 @@
+$ powerprofilesctl list
+
+  performance:
+    PlatformDriver:	platform_profile
+    Degraded:   no
+
+* balanced:
+    PlatformDriver:	platform_profile
+
+  power-saver:
+    PlatformDriver:	platform_profile

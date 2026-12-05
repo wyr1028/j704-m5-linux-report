@@ -1,0 +1,5 @@
+$ bash -c for d in /sys/class/leds/*kbd* /sys/class/leds/*::kbd_backlight; do [ -e "$d" ] || continue; echo "== $d"; for f in brightness max_brightness; do echo -n "$f: "; cat "$d/$f" 2>/dev/null; done; done
+
+== /sys/class/leds/kbd_backlight
+brightness: 0
+max_brightness: 255

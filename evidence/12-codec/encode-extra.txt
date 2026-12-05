@@ -1,0 +1,47 @@
+=== prores_v4l2m2m yuv422p10le ===
+[vost#0:0/prores_v4l2m2m @ 0xaaabaa5da050] Task finished with error: Invalid argument
+[vost#0:0/prores_v4l2m2m @ 0xaaabaa5da050] Terminating thread with error: Invalid argument
+[out#0/mov @ 0xaaabaa5d97f0] Nothing was written into output file, because at least one of its streams received no packets.
+-rw-r--r-- 1 wyr wyr 0 Dec  5 11:02 /tmp/enc-prores.mov
+
+=== jpeg 设备 video12 ===
+Driver Info:
+	Driver name      : apple-jpeg
+	Card type        : Apple JPEG encoder
+	Bus info         : platform:301000000.jpeg
+	Driver version   : 7.3.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities
+	Device Caps      : 0x04204000
+		Video Memory-to-Memory Multiplanar
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'NV16' (Y/UV 4:2:2)
+	[2]: 'NV24' (Y/UV 4:4:4)
+	[3]: 'GREY' (8-bit Greyscale)
+
+=== jpeg 设备 video14 ===
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Output Multiplanar
+
+	[0]: 'NV12' (Y/UV 4:2:0)
+	[1]: 'NV16' (Y/UV 4:2:2)
+	[2]: 'NV24' (Y/UV 4:4:4)
+	[3]: 'GREY' (8-bit Greyscale)
+
+=== scaler video16 ===
+Driver Info:
+	Driver name      : apple-scaler
+	Card type        : Apple scaler/CSC
+	Bus info         : platform:305000000.scaler
+	Driver version   : 7.3.0
+	Capabilities     : 0x84204000
+		Video Memory-to-Memory Multiplanar
+		Streaming
+		Extended Pix Format
+		Device Capabilities

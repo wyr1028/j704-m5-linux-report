@@ -1,0 +1,23 @@
+$ vkmark --winsys=wayland -b :duration=5
+    Vendor ID:      0x10005
+    Device ID:      0x8142
+    Device Name:    Apple M5 (G17G C0)
+    Driver Version: 109060195
+    Device UUID:    1dd38f61202ce8800dc03ea900e69b36
+=======================================================
+[vertex] device-local=true: FPS: 16027 FrameTime: 0.062 ms
+[vertex] device-local=false: FPS: 17206 FrameTime: 0.058 ms
+[texture] anisotropy=0: FPS: 16337 FrameTime: 0.061 ms
+[texture] anisotropy=16: FPS: 16764 FrameTime: 0.060 ms
+[shading] shading=gouraud: FPS: 17774 FrameTime: 0.056 ms
+[shading] shading=blinn-phong-inf: FPS: 16304 FrameTime: 0.061 ms
+[shading] shading=phong: FPS: 16249 FrameTime: 0.062 ms
+[shading] shading=cel: FPS: 16174 FrameTime: 0.062 ms
+[effect2d] kernel=edge: FPS: 17395 FrameTime: 0.057 ms
+[effect2d] kernel=blur: FPS: 15810 FrameTime: 0.063 ms
+[desktop] <default>: FPS: 16985 FrameTime: 0.059 ms
+[cube] <default>: FPS: 16661 FrameTime: 0.060 ms
+[clear] <default>: FPS: 16646 FrameTime: 0.060 ms
+=======================================================
+                                   vkmark Score: 16640
+=======================================================

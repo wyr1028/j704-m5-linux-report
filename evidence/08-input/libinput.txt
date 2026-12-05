@@ -1,0 +1,3 @@
+$ bash -c libinput list-devices 2>/dev/null || echo "libinput list-devices needs root"
+
+libinput list-devices needs root

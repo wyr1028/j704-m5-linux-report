@@ -1,0 +1,42 @@
+$ bash -c iw phy | awk "/Band 4/,/Band 5/" | head -40
+
+	Band 4:
+		HE Iftypes: managed
+			HE MAC Capabilities (0x0c074a180040):
+				+HTC HE Supported
+				TWT Requester
+				TWT Responder
+				Trigger Frame MAC Padding Duration: 3
+				BSR
+				Broadcast TWT
+				OM Control
+				Maximum A-MPDU Length Exponent: 1
+				Flexible TWT Scheduling
+				A-MSDU in A-MPDU
+			HE PHY Capabilities: (0x0c20c29e7dc1bf0c0d3c00):
+				HE40/HE80/5GHz
+				HE160/5GHz
+				LDPC Coding in Payload
+				NDP with 4x HE-LTF and 3.2us GI
+				Full Bandwidth UL MU-MIMO
+				Partial Bandwidth UL MU-MIMO
+				DCM Max Constellation: 2
+				DCM Max NSS Tx: 1
+				DCM Max Constellation Rx: 3
+				SU Beamformer
+				SU Beamformee
+				Beamformee STS <= 80MHz: 7
+				Beamformee STS > 80MHz: 3
+				Sounding Dimensions <= 80MHz: 1
+				Ng = 16 SU Feedback
+				Ng = 16 MU Feedback
+				Codebook Size SU Feedback
+				Codebook Size MU Feedback
+				Triggered SU Beamforming Feedback
+				Triggered MU Beamforming Feedback
+				Triggered CQI Feedback
+				Partial Bandwidth Extended Range
+				PPE Threshold Present
+				HE SU PPDU & HE PPDU 4x HE-LTF 0.8us GI
+				Max NC: 1
+				HE ER SU PPDU 4x HE-LTF 0.8us GI

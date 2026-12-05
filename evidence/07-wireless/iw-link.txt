@@ -1,0 +1,23 @@
+$ bash -c iw dev wld0 link; echo; iw dev wld0 info
+
+Connected to <mac-redacted> (on wld0)
+	SSID: <ssid-redacted>
+	freq: 5180.0
+	RX: 1160140660 bytes (815597 packets)
+	TX: 48861249 bytes (336973 packets)
+	signal: -63 dBm
+	rx bitrate: 1297.0 MBit/s
+	tx bitrate: 272.2 MBit/s 160MHz HE-MCS 3 HE-NSS 1 HE-GI 1 HE-DCM 0
+	bss flags: 
+	dtim period: 1
+	beacon int: 100
+
+Interface wld0
+	ifindex 2
+	wdev 0x1
+	addr <mac-redacted>
+	ssid <ssid-redacted>
+	type managed
+	wiphy 0
+	channel 36 (5180 MHz), width: 160 MHz, center1: 5250 MHz
+	txpower 31.00 dBm

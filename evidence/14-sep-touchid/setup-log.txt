@@ -1,0 +1,9 @@
+$ bash -c journalctl -u aurora-touchid-setup.service -b --no-pager
+
+Dec 05 10:10:31 1028 systemd[1]: Starting Set up the Touch ID calibration when it is missing or refused...
+Dec 05 10:10:31 1028 aurora-touchid-setup[862]: aurora-touchid-setup: calibration /usr/lib/firmware/apple/mesacal-j704.bin: CANNOT BUILD (the running Mac does not identify itself (CHIP, ECID and serial number))
+Dec 05 10:10:31 1028 aurora-touchid-setup[862]: aurora-touchid-setup: root key /usr/lib/firmware/apple/msrk-j704.bin: CANNOT BUILD (the running Mac does not identify itself (CHIP, ECID and serial number))
+Dec 05 10:10:31 1028 aurora-touchid-setup[862]: aurora-touchid-setup: next: Touch ID cannot be set up from this Mac's factory data; see the reasons above. Password login is unaffected.
+Dec 05 10:10:31 1028 systemd[1]: aurora-touchid-setup.service: Main process exited, code=exited, status=2/INVALIDARGUMENT
+Dec 05 10:10:31 1028 systemd[1]: aurora-touchid-setup.service: Failed with result 'exit-code'.
+Dec 05 10:10:31 1028 systemd[1]: Failed to start Set up the Touch ID calibration when it is missing or refused.

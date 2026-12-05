@@ -1,0 +1,107 @@
+$ bash -c for d in $(upower -e); do echo "== $d"; upower -i "$d"; done
+
+== /org/freedesktop/UPower/devices/line_power_tps6598x_source_psy_0_0a
+  native-path:          tps6598x-source-psy-0-0a
+  power supply:         yes
+  updated:              Sat 05 Dec 2026 10:57:02 AM UTC (209 seconds ago)
+  has history:          no
+  has statistics:       no
+  line-power
+    warning-level:       none
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+
+== /org/freedesktop/UPower/devices/line_power_tps6598x_source_psy_0_0c
+  native-path:          tps6598x-source-psy-0-0c
+  power supply:         yes
+  updated:              Sat 05 Dec 2026 10:57:02 AM UTC (209 seconds ago)
+  has history:          no
+  has statistics:       no
+  line-power
+    warning-level:       none
+    online:              no
+    icon-name:          'ac-adapter-symbolic'
+
+== /org/freedesktop/UPower/devices/line_power_tps6598x_source_psy_1_0c
+  native-path:          tps6598x-source-psy-1-0c
+  power supply:         yes
+  updated:              Sat 05 Dec 2026 10:57:02 AM UTC (209 seconds ago)
+  has history:          no
+  has statistics:       no
+  line-power
+    warning-level:       none
+    online:              yes
+    icon-name:          'ac-adapter-symbolic'
+
+== /org/freedesktop/UPower/devices/line_power_macsmc_ac
+  native-path:          macsmc-ac
+  power supply:         yes
+  updated:              Sat 05 Dec 2026 10:57:02 AM UTC (209 seconds ago)
+  has history:          no
+  has statistics:       no
+  line-power
+    warning-level:       none
+    online:              yes
+    icon-name:          'ac-adapter-symbolic'
+
+== /org/freedesktop/UPower/devices/battery_macsmc_battery
+  native-path:          macsmc-battery
+  model:                bq40z651
+  serial:               F5DHS3006FJ0000VD4
+  power supply:         yes
+  updated:              Sat 05 Dec 2026 11:00:02 AM UTC (29 seconds ago)
+  has history:          yes
+  has statistics:       yes
+  battery
+    present:             yes
+    rechargeable:        yes
+    state:               charging
+    warning-level:       none
+    energy:              39.3642 Wh
+    energy-empty:        0 Wh
+    energy-full:         68.628 Wh
+    energy-full-design:  71.2386 Wh
+    voltage-min-design:  9 V
+    voltage-max-design:  13.305 V
+    capacity-level:      Normal
+    energy-rate:         26.426 W
+    voltage:             11.985 V
+    charge-cycles:       61
+    time to full:        2.0 hours
+    percentage:          57.3588%
+    temperature:         30.4 degrees C
+    capacity:            96.3354%
+    charge-start-threshold:        75%
+    charge-end-threshold:          80%
+    charge-threshold-supported:    yes
+    icon-name:          'battery-good-charging-symbolic'
+  History (charge):
+    1796468402	57.359	charging
+    1796468372	57.010	charging
+    1796468342	56.661	charging
+  History (rate):
+    1796468402	26.426	charging
+    1796468372	31.246	charging
+    1796468342	31.361	charging
+  History (voltage):
+    1796468402	11.985	charging
+    1796468372	12.004	charging
+    1796468342	12.002	charging
+
+== /org/freedesktop/UPower/devices/DisplayDevice
+  power supply:         yes
+  updated:              Sat 05 Dec 2026 11:00:02 AM UTC (29 seconds ago)
+  has history:          no
+  has statistics:       no
+  battery
+    present:             yes
+    state:               charging
+    warning-level:       none
+    energy:              39.3642 Wh
+    energy-full:         68.628 Wh
+    energy-rate:         26.426 W
+    charge-cycles:       N/A
+    time to full:        1.1 hours
+    percentage:          57.3588%
+    icon-name:          'battery-good-charging-symbolic'
+

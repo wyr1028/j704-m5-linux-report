@@ -1,0 +1,12 @@
+$ bash -c for f in /sys/class/drm/*/modes; do echo "== $f"; cat "$f"; done
+
+== /sys/class/drm/card1-DP-1/modes
+== /sys/class/drm/card1-DP-2/modes
+== /sys/class/drm/card1-eDP-1/modes
+3024x1964
+3024x1964
+3024x1964
+3024x1964
+3024x1964
+3024x1964
+== /sys/class/drm/card1-HDMI-A-1/modes

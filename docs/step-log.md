@@ -1,0 +1,66 @@
+# 逐步记录（step log）
+
+所有操作按时间顺序。日期 2026-12-05，时区 UTC。命令按原样记录；输出摘要见 `evidence/` 对应文件。
+
+## 0. 动机
+
+一台 2025 款 MacBook Pro 14" M5（`apple,j704`）装 Arch Linux ARM + Aurora 内核。`aurora-silicon/hardware-validation` 里这块板子的 65 个功能行**全部是"未测"**，`tester` 字段为空。本机是社区里第一台提交完整数据点的 J704，所以把能测的都测一遍、按上游要求报上去。
+
+## 1. 环境准备
+
+| 步骤 | 命令 | 结果 |
+|---|---|---|
+| 修 pacman 镜像 | `pacman -Sy` 报 `core.db 404` | 镜像列表里清华 `archlinux/$repo/os/$arch` 对 aarch64 不存在；改为中科大/北外 `archlinuxarm/$arch/$repo`，`/etc/pacman.d/mirrorlist.bak` 备份 |
+| 装诊断工具 | `pacman -S aurora-diag cpu-x python-yaml vulkan-tools mesa-utils v4l2-utils libva-utils alsa-utils fio nvme-cli vkmark perf libinput` | 全部成功；`aurora-diag` 来自 `aurora` 仓库 0.5.0-3 |
+| 机器身份确认 | `aurora-diag machine` | `apple,j704` / `apple,t8142` / stub `27.2` (`26B123`) / m1n1 `1.0.0b19` |
+| 全局体检 | `aurora-diag check` | 126 pass / 10 warn / **1 fail** / 19 skip |
+| 子系统清单 | `aurora-diag status` | 34 works，6 absent |
+
+## 2. 证据收集
+
+`scripts/collect.sh` 一次性跑 15 组、98 个文件（后补到 112 个）。每组只读，不改系统状态。分组：机器/启动/显示/GPU/音频/摄像头/无线/输入/SMC 电源/CPU/存储/编解码/加密/SEP/基准。
+
+```bash
+./scripts/collect.sh ~/j704-evidence
+# done: 98 files, 708K
+```
+
+## 3. 主动实验（会改变状态，跑完已复原）
+
+| 实验 | 命令 | 结果 | 证据 |
+|---|---|---|---|
+| 亮度 | `kscreen-doctor output.eDP-1.brightness.{30,100,75}` | `apple-panel-bl` 181 / 600 / 450（max 600） | `03-display/hdr-vrr.txt` |
+| 刷新率切换 | `kscreen-doctor output.eDP-1.mode.3024x1964@{120,60}` | 120 ↔ 60 两次往返成功，DCP 重新使能背光，无报错 | `03-display/refresh-switch.txt` |
+| HDR | `output.eDP-1.hdr.enable` / `.disable` | 接受并切换成功；DCP 加载 LTM 的 IMem/DMem，`ltm_en 1`（局部调光通路） | `03-display/hdr-vrr.txt` |
+| VRR | `output.eDP-1.vrrPolicy.always` | KWin 6.8.2 不认识该参数；DCP mode_set 日志 `VRR=NO` | `03-display/hdr-vrr.txt` |
+| 键盘背光 | `echo N > /sys/class/leds/kbd_backlight/brightness` | 0 / 128 / 255 三档可写（max 255） | `08-input/kbd-backlight-test.txt` |
+| 摄像头 | `ffmpeg -f v4l2 -i /dev/video0 -frames:v 1` | 1280x720 MJPEG，61 KB，YAVG 40.8 / YMAX 255 / SATAVG 4.9（不是黑帧） | `06-camera/frame.jpg`, `frame-stats.txt` |
+| 麦克风 | `arecord -D plughw:0,0 -f S16_LE -r 48000 -c 2 -d 3` | 3 s 正常录完，mean -73.5 dB / max -45.5 dB（只有环境噪声，未对着说话） | `05-audio/mic-record.txt` |
+| 硬件解码 | `ffmpeg -hwaccel vaapi -hwaccel_device /dev/dri/renderD128` | `libva-v4l2request: decoding h264 via /dev/video15 [avd]`，0.12 s | `12-codec/decode-vaapi.txt` |
+| 硬件编码 | `-c:v h264_v4l2m2m` / `hevc_v4l2m2m`（必须先 `format=nv12`） | 两个 1.0 MB 文件，`ffprobe` 读回 60 帧正常 | `12-codec/encode.txt` |
+| ProRes 编码 | `-c:v prores_v4l2m2m` | `Invalid argument`，`yuv422p10le` 也一样 | `12-codec/encode.txt`, `encode-extra.txt` |
+| 存储吞吐 | `fio` 顺序写/读、随机写/读，512 MiB，direct | 15.6 / 10.4 GiB/s 顺序，3.4 GiB/s 随机写，2.3 GiB/s 随机读 | `11-storage/fio-summary.txt` |
+| TRIM | `fstrim -v /` | `the discard operation is not supported`；`dm-0 discard_max_bytes=0`，dm 表里没有 `allow_discards`（下层 nvme 支持） | `11-storage/discard.txt` |
+| CPU 加密 | `cryptsetup benchmark --cipher aes-xts --key-size 256` | 2950 / 2995 MiB/s；`/proc/crypto` 里没有 `apple-aes`，实际走 `xts-aes-ce` | `13-crypto/aes-bench.txt`, `aes-driver.txt` |
+| GPU 基准 | `vkmark --winsys=wayland -b :duration=5` | **Score 16640**（各场景 15.8k–17.8k FPS） | `15-bench/vkmark-wayland.txt` |
+| perf 计数器 | `perf stat -e cycles,instructions`，`taskset -c {0,8}` | 两个簇都能读（`apple_t8142_pmu`），cpu0 102k cycles / cpu8 92k cycles | `10-cpu/perf.txt` |
+
+## 4. 关键结论的产生方式
+
+| 结论 | 依据 |
+|---|---|
+| Touch ID / SEP 不可用 | `ls /dev/sep*` 无设备；`/proc/device-tree` 里没有 SEP 节点；`aurora-touchid-setup` 退出码 2，日志：`the running Mac does not identify itself (CHIP, ECID and serial number)`（证据只引用这一行，不含任何标识数据） |
+| 扬声器被锁 | `systemctl status speakerguardd` → `masked`，`/etc/systemd/system/speakerguardd.service -> /dev/null`；`aurora-diag status`：`speakers stay locked by the kernel` |
+| 专用 AES 未启用 | `/proc/crypto` 无 `apple-aes`；`xts-aes-ce` priority 300 在实际使用；`cryptsetup benchmark` 数字与 ARM CE 相符 |
+| 深度 idle 缺失 | `cpu*/cpuidle/state*` 只有 state0/state1，名字都是 `WFI`，latency 1 µs |
+| 6 GHz 存在但未关联 | `iw phy` 有 `Band 4`，列出 6105/6115 MHz；当前关联 5180 MHz（5 GHz） |
+| accel/gyro 缺失 | `aurora-diag status`：`no accel/gyro node under /soc/aop@390c00000 in the live device tree` |
+| 触摸板偶发跳点 | `journalctl -b -p err`：`Libinput: event5 - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.` |
+
+## 5. 归档与提交
+
+| 步骤 | 说明 |
+|---|---|
+| 证据脱敏 | `scripts/scrub.sh`：NVMe 序列号、MAC（Wi-Fi/蓝牙）、SSID、内网 IP、根分区 UUID 全部替换为占位符；复查 0 处残留 |
+| 建仓库 | `gh repo create j704-m5-linux-report --public`（本仓库） |
+| 报上游 | 只报有独立复现步骤、非重复的问题；每条都带本仓库的公开证据链接和完整版本号（见 `docs/status.md` 的 upstream 列） |

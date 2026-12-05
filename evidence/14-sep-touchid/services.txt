@@ -1,0 +1,49 @@
+$ bash -c for u in aurora-sep.service aurora-sep.timer aurora-touchid-boot.service aurora-touchid-setup.service aurora-touchid-rearm.service fprintd.service; do echo "== $u"; systemctl status $u --no-pager 2>&1 | head -8; done
+
+== aurora-sep.service
+● aurora-sep.service - Aurora SEP services
+     Loaded: loaded (/usr/lib/systemd/system/aurora-sep.service; static)
+     Active: active (exited) since Sat 2026-12-05 10:10:31 UTC; 50min ago
+ Invocation: 7cf50ea788544ceb924ee02485f8311b
+TriggeredBy: ● aurora-sep.timer
+   Main PID: 898 (code=exited, status=0/SUCCESS)
+   Mem peak: 9.6M
+        CPU: 16ms
+== aurora-sep.timer
+● aurora-sep.timer - Initialize Aurora SEP after the root filesystem is available
+     Loaded: loaded (/usr/lib/systemd/system/aurora-sep.timer; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-12-05 10:10:31 UTC; 50min ago
+ Invocation: dadf2eab29a44709908b923c86e07f38
+    Trigger: n/a
+   Triggers: ● aurora-sep.service
+
+Dec 05 10:10:31 1028 systemd[1]: Started Initialize Aurora SEP after the root filesystem is available.
+== aurora-touchid-boot.service
+● aurora-touchid-boot.service - Touch ID after a restart (require_password_after_boot)
+     Loaded: loaded (/usr/lib/systemd/system/aurora-touchid-boot.service; enabled; preset: enabled)
+     Active: active (exited) since Sat 2026-12-05 10:10:31 UTC; 50min ago
+ Invocation: ca40a30963cd4f52a81103c75eb30d4e
+       Docs: file:///usr/share/doc/aurora-touchid-rearm/README.md
+   Main PID: 974 (code=exited, status=0/SUCCESS)
+   Mem peak: 4M
+        CPU: 15ms
+== aurora-touchid-setup.service
+× aurora-touchid-setup.service - Set up the Touch ID calibration when it is missing or refused
+     Loaded: loaded (/usr/lib/systemd/system/aurora-touchid-setup.service; static)
+     Active: failed (Result: exit-code) since Sat 2026-12-05 10:10:31 UTC; 50min ago
+ Invocation: 3c88d32844514dba8be4ec8109e93aa5
+       Docs: file:///usr/share/doc/aurora-sep/README.md
+   Main PID: 862 (code=exited, status=2)
+   Mem peak: 37.4M
+        CPU: 68ms
+== aurora-touchid-rearm.service
+Unit aurora-touchid-rearm.service could not be found.
+== fprintd.service
+○ fprintd.service - Fingerprint Authentication Daemon
+     Loaded: loaded (/usr/lib/systemd/system/fprintd.service; static)
+    Drop-In: /usr/lib/systemd/system/fprintd.service.d
+             └─50-aurora-sep-no-timeout.conf, 50-libfprint-lid-switch.conf, aurora-sep.conf
+     Active: inactive (dead) (Result: exec-condition) since Sat 2026-12-05 10:59:58 UTC; 38s ago
+ Invocation: 476c8e1e9d93430cbfb391be28f0ab6f
+  Condition: start condition unmet at Sat 2026-12-05 10:59:58 UTC; 38s ago
+       Docs: man:fprintd(1)

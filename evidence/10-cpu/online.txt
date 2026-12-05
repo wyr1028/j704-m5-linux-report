@@ -1,0 +1,4 @@
+$ bash -c cat /sys/devices/system/cpu/online; cat /sys/devices/system/cpu/offline 2>/dev/null
+
+0-9
+

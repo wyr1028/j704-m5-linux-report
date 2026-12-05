@@ -1,0 +1,53 @@
+$ bash -c pw-cli info 0 2>/dev/null | head; echo; wpctl status 2>/dev/null | head -40
+
+	id: 0
+	permissions: r-xm-
+	type: PipeWire:Interface:Core/4
+	cookie: 2915172420
+	user-name: "wyr"
+	host-name: "1028"
+	version: "1.6.11"
+	name: "pipewire-0"
+*	properties:
+*		config.name = "pipewire.conf"
+
+PipeWire 'pipewire-0' [1.6.11, wyr@1028, cookie:2915172420]
+ └─ Clients:
+        33. kwin_wayland                        [1.6.11, wyr@1028, pid:1344]
+        34. WirePlumber                         [1.6.11, wyr@1028, pid:1414]
+        35. aurora-camera-denoise               [1.6.11, wyr@1028, pid:1415]
+        44. WirePlumber [client]                [1.6.11, wyr@1028, pid:1414]
+        53. pipewire                            [1.6.11, wyr@1028, pid:1614]
+        57. libcanberra                         [1.6.11, wyr@1028, pid:1349]
+        84. plasmashell                         [1.6.11, wyr@1028, pid:1355]
+        90.                                     [1.6.11, wyr@1028, pid:1349]
+        91. libcanberra                         [1.6.11, wyr@1028, pid:1355]
+        92.                                     [1.6.11, wyr@1028, pid:1355]
+        97. xdg-desktop-portal-kde              [1.6.11, wyr@1028, pid:1904]
+        98. xdg-desktop-portal                  [1.6.11, wyr@1028, pid:1819]
+       102. wpctl                               [1.6.11, wyr@MacbookPro, pid:20480]
+       107. KDE Power Management System         [1.6.11, wyr@MacbookPro, pid:1425]
+       110.                                     [1.6.11, wyr@1028, pid:1423]
+
+Audio
+ ├─ Devices:
+ │      48. DisplayPort                         [alsa]
+ │      49. HDMI                                [alsa]
+ │      51. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   87. Built-in Audio Speakers             [vol: 0.15]
+ │     122. Headphones                          [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   66. Built-in Audio Multichannel         [vol: 1.00]
+ │     115. External Microphone                 [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+ ├─ Devices:
+ │      52. Apple AVE video encoder             [v4l2]
+ │      59. Apple JPEG encoder                  [v4l2]

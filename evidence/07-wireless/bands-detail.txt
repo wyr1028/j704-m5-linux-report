@@ -1,0 +1,31 @@
+=== bands ===
+	Band 1:
+	Band 2:
+	Band 4:
+
+=== reg ===
+global
+country CN: DFS-FCC
+	(2400 - 2483 @ 40), (N/A, 20), (N/A)
+	(5150 - 5250 @ 80), (N/A, 23), (N/A), NO-OUTDOOR, AUTO-BW
+	(5250 - 5350 @ 80), (N/A, 20), (0 ms), NO-OUTDOOR, DFS, AUTO-BW
+	(5725 - 5850 @ 80), (N/A, 33), (N/A)
+	(57240 - 59400 @ 2160), (N/A, 28), (N/A)
+	(59400 - 63720 @ 2160), (N/A, 44), (N/A)
+	(63720 - 65880 @ 2160), (N/A, 28), (N/A)
+
+phy#0
+country 99: DFS-UNSET
+
+=== 6105MHz 是否可用 ===
+2
+
+=== 驱动/固件 ===
+[   21.819926] usbcore: registered new interface driver brcmfmac
+[   21.820693] brcmfmac 0000:01:00.0: of_irq_parse_pci: failed with rc=-22
+[   21.821331] brcmfmac 0000:01:00.0: enabling device (0000 -> 0002)
+[   21.835466] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac4388c2-pcie for chip BCM4388/6
+[   23.345011] brcmfmac 0000:01:00.0: using bidirectional receive DMA
+[   23.507467] brcmfmac: brcmf_c_process_txcap_blob: TxCap blob found, loading
+[   23.511979] brcmfmac: brcmf_c_process_cal_blob: Calibration blob provided by platform, loading
+[   23.530184] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4388/6 wl0: Aug 26 2026 05:28:29 version 23.10.1042.0.41.51.242 FWID 01-ba1b359c

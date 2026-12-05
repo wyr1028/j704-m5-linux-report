@@ -1,0 +1,385 @@
+$ journalctl -b -p warning --no-pager -o short-monotonic
+
+[    0.528052] archlinux kernel: OF: reserved mem: OVERLAP DETECTED!
+                                 gfx-data (0x0000010002458000--0x0000010002518000) overlaps with fw-data (0x0000010002458000--0x00000100025dc000)
+[    0.528056] archlinux kernel: OF: reserved mem: OVERLAP DETECTED!
+                                 fw-data (0x0000010002458000--0x00000100025dc000) overlaps with gfx1-data (0x0000010002520000--0x00000100025d4000)
+[    0.536965] archlinux kernel: pcieport 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
+[    0.770111] archlinux kernel: apple-drm display-subsystem: [drm] format XR24 little-endian (0x34325258) not supported
+[   11.744017] archlinux kernel: platform led-controller: deferred probe pending: leds_pwm: unable to request PWM for kbd_backlight
+[   21.620416] 1028 systemd-oomd[648]: No swap; memory pressure usage will be degraded
+[   21.822567] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.834895] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.839843] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.843890] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.844070] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.844162] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.844288] 1028 kernel: brcmfmac 0000:01:00.0: of_irq_parse_pci: failed with rc=-22
+[   21.844589] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.845121] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   21.894561] 1028 (udev-worker)[659]: cfg80211: Process '/usr/bin/set-wireless-regdom' failed with exit code 1.
+[   21.907259] 1028 kernel: spi-nor spi1.0: supply vcc not found, using dummy regulator
+[   21.915719] 1028 kernel: aurora 582600000.gpu: GPU operating points not used (Voltage(0)), the board's tables instead
+[   22.006074] 1028 kernel: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+[   22.390026] 1028 kernel: FAT-fs (nvme0n1p4): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[   22.689375] 1028 systemd[1]: aurora-touchid-setup.service: Failed with result 'exit-code'.
+[   22.689530] 1028 systemd[1]: Failed to start Set up the Touch ID calibration when it is missing or refused.
+[   23.093020] 1028 kernel: Bluetooth: hci0: HCI LE Coded PHY feature bit is set, but its usage is not supported.
+[   24.988345] 1028 (bluetoothd)[995]: bluetooth.service: ConfigurationDirectory 'bluetooth' already exists but the mode is different. (File system: 555 ConfigurationDirectoryMode: 755)
+[   25.010532] 1028 bluetoothd[995]: src/device.c:read_device_records() Unable to load key file from /var/lib/bluetooth/80:D1:CE:11:31:13/cache/A0:5A:5E:62:42:9E: (No such file or directory)
+[   25.243662] 1028 wpa_supplicant[1014]: wld0: nl80211: kernel reports: multicast RX registrations are not supported
+[   25.263920] 1028 wpa_supplicant[1014]: PKCS11 provider not present
+[   25.644590] 1028 dbus-broker-launch[1090]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+[   25.645056] 1028 dbus-broker-launch[1090]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+[   25.817163] 1028 kwin_wayland[1092]: KWIN environment variables: QList("KWIN_USE_OVERLAYS=0")
+[   26.378854] 1028 pipewire[1139]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.378860] 1028 pipewire[1139]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   26.378905] 1028 pipewire[1139]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.378908] 1028 pipewire[1139]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   26.378936] 1028 pipewire[1139]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.378939] 1028 pipewire[1139]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   26.381198] 1028 pipewire[1139]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.381202] 1028 pipewire[1139]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   26.381221] 1028 pipewire[1139]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.381222] 1028 pipewire[1139]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   26.381240] 1028 pipewire[1139]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.381243] 1028 pipewire[1139]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   26.381497] 1028 wireplumber[1140]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.381503] 1028 wireplumber[1140]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   26.381534] 1028 wireplumber[1140]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.381537] 1028 wireplumber[1140]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   26.381565] 1028 wireplumber[1140]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.381568] 1028 wireplumber[1140]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   26.381843] 1028 wireplumber[1140]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.381845] 1028 wireplumber[1140]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   26.381867] 1028 wireplumber[1140]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.381870] 1028 wireplumber[1140]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   26.381917] 1028 wireplumber[1140]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.381921] 1028 wireplumber[1140]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   26.383680] 1028 plasma-keyboard[1128]: qtvirtualkeyboard currently is not supported at client-side, use QT_IM_MODULES=qtvirtualkeyboard at compositor-side.
+[   26.411680] 1028 wireplumber[1140]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.411684] 1028 wireplumber[1140]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   26.411736] 1028 wireplumber[1140]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.411738] 1028 wireplumber[1140]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   26.411791] 1028 wireplumber[1140]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   26.411793] 1028 wireplumber[1140]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   26.758218] 1028 wireplumber[1140]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+[   26.887710] 1028 plasma-login-greeter[1120]: qrc:/qt/qml/org/kde/plasma/login/GreeterState.qml:98: TypeError: Cannot read property 'LoginState' of undefined
+[   26.996980] 1028 plasma-login-greeter[1120]: QDBusConnection: name 'org.freedesktop.UPower' had owner '' but we thought it was ':1.32'
+[   27.019346] 1028 kwin_wayland[1092]: Input method is trying to show itself but without a context. Aborting.
+[   27.019701] 1028 plasma-keyboard[1128]: Hunspell dictionary is missing for "en_US". Search paths QList("/usr/share/qt6/qtvirtualkeyboard/hunspell", "/usr/share/hunspell", "/usr/share/myspell/dicts")
+[   29.802087] 1028 wpa_supplicant[1014]: wld0: nl80211: kernel reports: multicast RX registrations are not supported
+[   31.140565] 1028 kwin_wayland[1092]: Atomic commit failed: EACCESS
+[   31.168954] 1028 wireplumber[1140]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+[   31.168977] 1028 wireplumber[1140]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+                                       stack traceback:
+                                               [string "asahi-jack-switch.lua"]:103: in function <[string "asahi-jack-switch.lua"]:102>
+[   31.169345] 1028 wireplumber[1140]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+[   31.169360] 1028 wireplumber[1140]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+                                       stack traceback:
+                                               [string "asahi-jack-switch.lua"]:103: in function <[string "asahi-jack-switch.lua"]:102>
+[   31.201244] 1028 dbus-broker-launch[1329]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+[   31.201293] 1028 dbus-broker-launch[1329]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+[   31.616414] 1028 pipewire[1413]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.616420] 1028 pipewire[1413]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   31.616468] 1028 pipewire[1413]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.616472] 1028 pipewire[1413]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   31.616508] 1028 pipewire[1413]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.616510] 1028 pipewire[1413]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   31.616616] 1028 wireplumber[1414]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.616619] 1028 wireplumber[1414]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   31.616651] 1028 wireplumber[1414]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.616654] 1028 wireplumber[1414]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   31.616685] 1028 wireplumber[1414]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.616686] 1028 wireplumber[1414]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   31.616990] 1028 wireplumber[1414]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.616993] 1028 wireplumber[1414]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   31.617033] 1028 wireplumber[1414]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.617035] 1028 wireplumber[1414]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   31.617067] 1028 wireplumber[1414]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.617071] 1028 wireplumber[1414]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   31.618022] 1028 pipewire[1413]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.618024] 1028 pipewire[1413]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   31.618073] 1028 pipewire[1413]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.618076] 1028 pipewire[1413]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   31.618107] 1028 pipewire[1413]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.618109] 1028 pipewire[1413]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   31.634157] 1028 wireplumber[1414]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.634162] 1028 wireplumber[1414]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   31.634191] 1028 wireplumber[1414]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.634195] 1028 wireplumber[1414]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   31.634222] 1028 wireplumber[1414]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.634225] 1028 wireplumber[1414]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   31.714853] 1028 org_kde_powerdevil[1425]: [  1425][  0.036522] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   31.714856] 1028 org_kde_powerdevil[1425]: [  1425][  0.036530] Traced function stack 0xaaaac1235de0 for current thread [  1425]
+[   31.714859] 1028 org_kde_powerdevil[1425]: [  1425][  0.036533]    i2c_all_relevant_i2c_buses_rw
+[   31.714863] 1028 org_kde_powerdevil[1425]: [  1425][  0.036536]    i2c_simple_rw_test
+[   31.714863] 1028 org_kde_powerdevil[1425]: [  1425][  0.036537]    i2c_open_bus_basic
+[   31.741387] 1028 plasmashell[1355]: Member visible of the object PlasmaQuick::Dialog overrides a member of the base object. Consider renaming it or adding final or override specifier
+[   31.817744] 1028 org_kde_powerdevil[1425]: [  1425][  0.139410] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   31.958049] 1028 pipewire-pulse[1614]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.958054] 1028 pipewire-pulse[1614]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   31.958122] 1028 pipewire-pulse[1614]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.958123] 1028 pipewire-pulse[1614]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   31.958177] 1028 pipewire-pulse[1614]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.958182] 1028 pipewire-pulse[1614]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   31.961765] 1028 pipewire-pulse[1614]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.961768] 1028 pipewire-pulse[1614]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[   31.961790] 1028 pipewire-pulse[1614]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.961791] 1028 pipewire-pulse[1614]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[   31.961809] 1028 pipewire-pulse[1614]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[   31.961812] 1028 pipewire-pulse[1614]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[   32.017837] 1028 org_kde_powerdevil[1425]: [  1425][  0.339503] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   32.090788] 1028 kded6[1349]: Failed to connect to Bolt manager DBus interface: 
+[   32.104658] 1028 kded6[1349]: Unable to register service to systemBus: "com.redhat.NewPrinterNotification"
+[   32.137096] 1028 dbus-broker-launch[817]: Activation request for 'org.freedesktop.ModemManager1' failed: The systemd unit 'dbus-org.freedesktop.ModemManager1.service' could not be found.
+[   32.137642] 1028 kded6[1349]: Failed enumerating MM objects: "org.freedesktop.DBus.Error.NameHasNoOwner" 
+                                  "Could not activate remote peer 'org.freedesktop.ModemManager1': activation request failed: unknown unit"
+[   32.187089] 1028 kded6[1349]: PendingCall Error: "The name is not activatable"
+[   32.417964] 1028 org_kde_powerdevil[1425]: [  1425][  0.739620] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   32.728528] 1028 plasmashell[1355]: No node found for item that was just removed: QUrl("desktop:/.aurora-delivery.OFak3B2I")
+[   33.218155] 1028 org_kde_powerdevil[1425]: [  1425][  1.539810] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.018305] 1028 org_kde_powerdevil[1425]: [  1425][  2.339963] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818475] 1028 org_kde_powerdevil[1425]: [  1425][  3.140130] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818486] 1028 org_kde_powerdevil[1425]: [  1425][  3.140156] (i2c_open_bus_basic            ) open() failed with 6 EACCES errors, total retry ms = 3100
+[   34.818812] 1028 org_kde_powerdevil[1425]: [DDCutilDetector]: Could not initialize ddcutil API. Not using DDC for monitor brightness.
+[   34.818508] 1028 org_kde_powerdevil[1425]: [  1425][  3.140179] (i2c_open_bus_basic            ) Open failed for /dev/i2c-1, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818521] 1028 org_kde_powerdevil[1425]: [  1425][  3.140191] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   34.818532] 1028 org_kde_powerdevil[1425]: [  1425][  3.140202] (i2c_open_bus_basic            ) Open failed for /dev/i2c-2, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818542] 1028 org_kde_powerdevil[1425]: [  1425][  3.140213] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   34.818554] 1028 org_kde_powerdevil[1425]: [  1425][  3.140225] (i2c_open_bus_basic            ) Open failed for /dev/i2c-3, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818564] 1028 org_kde_powerdevil[1425]: [  1425][  3.140235] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   34.818576] 1028 org_kde_powerdevil[1425]: [  1425][  3.140246] (i2c_open_bus_basic            ) Open failed for /dev/i2c-4, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818586] 1028 org_kde_powerdevil[1425]: [  1425][  3.140258] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   34.818609] 1028 org_kde_powerdevil[1425]: [  1425][  3.140279] (ddci_init                     ) Returning EACCES
+[   34.818632] 1028 org_kde_powerdevil[1425]:                            Exception in function i2c_all_relevant_i2c_buses_rw: status=EACCES(-13): Permission denied
+[   34.818637] 1028 org_kde_powerdevil[1425]:                               libddcutil requires RW access to all /dev/i2c devices that might be used for DDC.
+[   34.818642] 1028 org_kde_powerdevil[1425]:                            Caused by:
+[   34.818648] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818654] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-0, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818659] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818663] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-1, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818668] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818675] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-2, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818681] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818686] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-3, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.818692] 1028 org_kde_powerdevil[1425]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): Permission denied
+[   34.818697] 1028 org_kde_powerdevil[1425]:                                  Open failed for /dev/i2c-4, errno=EACCES(-13): Permission denied in file i2c_bus_open_close.c near line 293
+[   34.980062] 1028 org_kde_powerdevil[1425]: Handle button events action could not check for screen configuration
+[   35.009478] 1028 /usr/lib/xdg-desktop-portal[1819]: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+[   35.068984] 1028 DiscoverNotifier[1825]: couldn't load "/usr/lib/qt6/plugins/discover-notifier/DiscoverPackageKitNotifier.so" because "Cannot load library /usr/lib/qt6/plugins/discover-notifier/DiscoverPackageKitNotifier.so: libpackagekitqt6.so.2: cannot open shared object file: No such file or directory"
+[   35.148260] 1028 /usr/lib/xdg-desktop-portal[1819]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[   35.148326] 1028 /usr/lib/xdg-desktop-portal[1819]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[   35.148390] 1028 /usr/lib/xdg-desktop-portal[1819]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[   35.159375] 1028 kactivitymanagerd[1402]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+[   35.160130] 1028 xembedsniproxy[1426]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+[   35.160315] 1028 gmenudbusmenuproxy[1421]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+[   35.160392] 1028 polkit-kde-authentication-agent-1[1423]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/1423/root")
+[   35.161073] 1028 org_kde_powerdevil[1425]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+[   35.161739] 1028 ksecretd[1270]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   35.161807] 1028 xdg-desktop-portal-kde[1904]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   35.161933] 1028 kaccess[1422]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   35.161942] 1028 kactivitymanagerd[1402]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+[   35.162280] 1028 org_kde_powerdevil[1425]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   35.162284] 1028 xembedsniproxy[1426]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+[   35.162285] 1028 kded6[1349]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   35.162435] 1028 gmenudbusmenuproxy[1421]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+[   35.162531] 1028 plasmashell[1355]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   35.162597] 1028 DiscoverNotifier[1825]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   35.162601] 1028 polkit-kde-authentication-agent-1[1423]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/1423/root")
+[   37.580593] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
+                                        See https://wayland.freedesktop.org/libinput/doc/1.32.0/touchpad-jumping-cursors.html for details
+[   51.891181] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  101.497418] 1028 sudo[2041]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[  119.079917] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  120.063775] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  231.957044] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  235.189981] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  247.378765] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  249.998157] 1028 xdg-desktop-portal-kde[1904]: Invalid path data; path truncated.
+[  289.763535] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  312.324230] 1028 sudo[2179]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[  414.985444] 1028 plasmashell[1355]: cannot grab mouse: no event is currently being delivered
+[  415.713364] 1028 konsole[2118]: Url QUrl("file:///home/wyr/Desktop/clash-verge-rev-bin-2.5.10-1-aarch64.pkg.tar.zst") already represents a local file, cancelling job.
+[  437.643278] 1028 clash-verge[2430]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[  437.846517] 1028 plasmashell[1355]: QPainter::begin: Paint device returned engine == 0, type: 2
+[  479.612728] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
+                                        See https://wayland.freedesktop.org/libinput/doc/1.32.0/touchpad-jumping-cursors.html for details
+[  483.078940] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  484.827144] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  562.142871] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
+                                        See https://wayland.freedesktop.org/libinput/doc/1.32.0/touchpad-jumping-cursors.html for details
+[  562.142879] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: kernel bug: Touch jump detected and discarded.
+                                        See https://wayland.freedesktop.org/libinput/doc/1.32.0/touchpad-jumping-cursors.html for details
+[  587.610861] 1028 polkit-kde-authentication-agent-1[1423]: qrc:/qml/QuickAuthDialog.qml:57:5: QML Shortcut: Shortcut: Only binding to one of multiple key bindings associated with 70. Use 'sequences: [ <key> ]' to bind to all of them.
+[  587.622839] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[  587.679355] 1028 polkit-agent-helper-1[3589]: pam_fprintd(polkit-1:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 1401.292973] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1410.682822] 1028 plasmashell[1355]: PipeWire remote error:  -2 target not found
+[ 1410.683593] 1028 plasmashell[1355]: PipeWire remote error:  -2 unknown resource 6 op:7
+[ 1414.509209] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1418.025679] 1028 kwalletd6[5359]: "Item not found"
+[ 1438.754213] 1028 kwin_wayland[1344]: Failed to allocate a graphics buffer for a swapchain
+[ 1488.159728] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1490.763770] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1542.488837] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1544.622635] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1546.534725] 1028 sudo[6150]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 1552.557275] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1572.111236] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1581.872784] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1668.919759] 1028 plasmashell[1355]: Property 'onPressed' of object QQuickMouseArea_QML_682(0xaaab8675a100) is a signal handler. You should not call it directly. Make it a proper function and call that or emit the signal.
+[ 1669.165012] 1028 kernel: workqueue: work func _RNvXsd_NtCs5lxGbhOOw2k_6kernel9workqueueINtNtNtB7_4sync3arc3ArcNtCsca1YkfrSzMp_15t8152_aop_audio13T8152AopAudioEINtB5_15WorkItemPointerKy1_E3runB11_ [snd_soc_t8152_aop_audio] enqueued on deprecated workqueue. Use system_{percpu|dfl}_wq instead.
+[ 1669.165319] 1028 kded6[1349]: pa_context_get_card_info_by_index() failed
+[ 1669.182584] 1028 plasmashell[1355]: pa_context_get_card_info_by_index() failed
+[ 1682.666119] 1028 systemsettings[6261]: Failed to connect to Bolt manager DBus interface: 
+[ 1683.457604] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1683.457619] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:512:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1683.484349] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1683.484380] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:512:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1683.628438] 1028 systemsettings[6261]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[ 1686.854676] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1686.856172] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1686.862865] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1686.862936] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1686.863226] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1686.863373] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1686.863573] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1699.570836] 1028 kded6[1349]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1699.570932] 1028 plasmashell[1355]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1699.571279] 1028 kded6[1349]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1699.571336] 1028 kded6[1349]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1699.571376] 1028 kded6[1349]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.571382] 1028 plasmashell[1355]: qrc:/qt/qml/plasma/applet/org/kde/plasma/volume/main.qml:117: TypeError: Cannot read property 'description' of undefined
+[ 1699.571681] 1028 kded6[1349]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.572556] 1028 plasmashell[1355]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1699.572659] 1028 plasmashell[1355]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1699.572769] 1028 plasmashell[1355]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.572823] 1028 plasmashell[1355]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.573518] 1028 wireplumber[1414]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+[ 1699.573541] 1028 wireplumber[1414]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+                                       stack traceback:
+                                               [string "asahi-jack-switch.lua"]:103: in function <[string "asahi-jack-switch.lua"]:102>
+[ 1699.573913] 1028 wireplumber[1414]: wp-properties: wp_properties_get: assertion 'self != NULL' failed
+[ 1699.573929] 1028 wireplumber[1414]: wplua: [string "asahi-jack-switch.lua"]:103: table index is nil
+                                       stack traceback:
+                                               [string "asahi-jack-switch.lua"]:103: in function <[string "asahi-jack-switch.lua"]:102>
+[ 1699.579830] 1028 systemsettings[6261]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1699.580298] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/DeviceListItem.qml:49: TypeError: Cannot read property 'description' of null
+[ 1699.580345] 1028 systemsettings[6261]: 0 instead of 1 arguments to message "Mute %1" supplied before conversion
+[ 1699.580648] 1028 systemsettings[6261]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1699.580777] 1028 systemsettings[6261]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1699.583811] 1028 systemsettings[6261]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.583842] 1028 systemsettings[6261]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.586385] 1028 plasmashell[1355]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.586518] 1028 kded6[1349]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.586696] 1028 kded6[1349]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.588261] 1028 systemsettings[6261]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1699.596937] 1028 systemsettings[6261]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1700.890854] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1707.427283] 1028 kded6[1349]: No object for name "alsa_output.platform-sound.pro-output-0" returning nullptr
+[ 1707.427558] 1028 plasmashell[1355]: No object for name "alsa_output.platform-sound.pro-output-0" returning nullptr
+[ 1707.438131] 1028 kded6[1349]: No object for name "alsa_output.platform-sound.pro-output-1" returning nullptr
+[ 1707.438150] 1028 plasmashell[1355]: No object for name "alsa_output.platform-sound.pro-output-1" returning nullptr
+[ 1707.438227] 1028 kded6[1349]: No object for name "alsa_output.platform-sound.pro-output-1" returning nullptr
+[ 1707.438231] 1028 kded6[1349]: No object for name "alsa_input.platform-sound.pro-input-0" returning nullptr
+[ 1707.438283] 1028 kded6[1349]: No object for name "alsa_output.platform-sound.pro-output-1" returning nullptr
+[ 1707.438287] 1028 kded6[1349]: No object for name "alsa_input.platform-sound.pro-input-0" returning nullptr
+[ 1707.438293] 1028 plasmashell[1355]: No object for name "alsa_output.platform-sound.pro-output-1" returning nullptr
+[ 1707.438296] 1028 plasmashell[1355]: No object for name "alsa_input.platform-sound.pro-input-0" returning nullptr
+[ 1707.438325] 1028 kded6[1349]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1707.438431] 1028 plasmashell[1355]: No object for name "alsa_output.platform-sound.pro-output-1" returning nullptr
+[ 1707.438434] 1028 plasmashell[1355]: No object for name "alsa_input.platform-sound.pro-input-0" returning nullptr
+[ 1707.438494] 1028 plasmashell[1355]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1707.443274] 1028 kded6[1349]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1707.443364] 1028 kded6[1349]: No object for name "alsa_output.platform-sound.HiFi__Headphones__sink" returning nullptr
+[ 1707.443368] 1028 kded6[1349]: No object for name "alsa_input.platform-sound.HiFi__Headset__source" returning nullptr
+[ 1707.443413] 1028 plasmashell[1355]: No object for name "@DEFAULT_SINK@" returning nullptr
+[ 1707.443457] 1028 kded6[1349]: No object for name "alsa_input.platform-sound.HiFi__Headset__source" returning nullptr
+[ 1707.443649] 1028 plasmashell[1355]: No object for name "alsa_output.platform-sound.HiFi__Headphones__sink" returning nullptr
+[ 1707.443657] 1028 plasmashell[1355]: No object for name "alsa_input.platform-sound.HiFi__Headset__source" returning nullptr
+[ 1707.443823] 1028 plasmashell[1355]: No object for name "alsa_input.platform-sound.HiFi__Headset__source" returning nullptr
+[ 1707.445777] 1028 systemsettings[6261]: No object for name "alsa_output.platform-sound.pro-output-0" returning nullptr
+[ 1707.505198] 1028 systemsettings[6261]: No object for name "alsa_output.platform-sound.pro-output-0" returning nullptr
+[ 1707.550872] 1028 systemsettings[6261]: No object for name "alsa_output.platform-sound.pro-output-0" returning nullptr
+[ 1707.550880] 1028 systemsettings[6261]: No object for name "alsa_input.platform-sound.pro-input-0" returning nullptr
+[ 1707.585979] 1028 systemsettings[6261]: No object for name "alsa_output.platform-sound.pro-output-0" returning nullptr
+[ 1707.585985] 1028 systemsettings[6261]: No object for name "alsa_input.platform-sound.pro-input-0" returning nullptr
+[ 1707.597313] 1028 systemsettings[6261]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1707.613765] 1028 systemsettings[6261]: No object for name "alsa_output.platform-sound.HiFi__Speaker__sink" returning nullptr
+[ 1708.867335] 1028 systemsettings[6261]: qrc:/kcm/kcm_pulseaudio/main.qml:317:5: QML OverlaySheet: Binding loop detected for property "implicitHeight":
+                                          qrc:/qt/qml/org/kde/kirigami/templates/OverlaySheet.qml:144:5
+[ 1831.791584] 1028 systemd[1254]: drkonqi-coredump-pickup.service: Service reached runtime time limit. Stopping.
+[ 1831.799471] 1028 systemd[1254]: drkonqi-coredump-pickup.service: Failed with result 'timeout'.
+[ 1844.722689] 1028 sudo[6569]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 1860.713139] 1028 plasmashell[1355]: file:///usr/share/plasma/shells/org.kde.plasma.desktop/contents/configuration/ConfigurationContainmentAppearance.qml:18:1: QML ConfigurationContainmentAppearance: Created graphical object was not placed in the graphics scene.
+[ 1871.297231] 1028 kioworker[6640]: "TIFF directory is missing required \"ImageLength\" field"
+[ 1873.477135] 1028 kioworker[6644]: "TIFF directory is missing required \"ImageLength\" field"
+[ 1887.234740] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1895.152520] 1028 plasmashell[1355]: Final member StackingOrder is overridden in class QQmlDMAbstractItemModelData. The override won't be used.
+[ 1895.154869] 1028 plasmashell[1355]: Final member StackingOrder is overridden in class QQmlDMAbstractItemModelData. The override won't be used.
+[ 1900.408594] 1028 kwin_wayland[1344]: Libinput: event5  - Apple MTP multi-touch: libinput bug: invalid gesture event GESTURE_EVENT_TAP_TIMEOUT in state GESTURE_STATE_HOLD
+[ 1914.314547] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1916.234023] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1966.944213] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1968.740119] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 1983.051775] 1028 systemsettings[6944]: Failed to connect to Bolt manager DBus interface: 
+[ 1983.464206] 1028 systemsettings[6944]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[ 1988.336643] 1028 knighttimed[6977]: Unable to obtain the client: "org.freedesktop.DBus.Error.ServiceUnknown" "The name is not activatable"
+[ 2050.340131] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2056.299761] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2062.124072] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2067.381619] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2136.582644] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2175.162901] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2197.333908] 1028 systemsettings[7358]: Failed to connect to Bolt manager DBus interface: 
+[ 2197.607591] 1028 systemsettings[7358]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[ 2304.962355] 1028 systemsettings[7544]: Failed to connect to Bolt manager DBus interface: 
+[ 2305.297181] 1028 systemsettings[7544]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[ 2310.272479] 1028 sudo[7586]:      wyr : a password is required ; PWD=/home/wyr ; USER=root ; COMMAND=/usr/bin/true
+[ 2320.998171] 1028 kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2330.428501] 1028 systemsettings[7544]: Invalid path data; path truncated.
+[ 2330.464292] 1028 systemsettings[7544]: Invalid path data; path truncated.
+[ 2330.520117] 1028 systemsettings[7544]: Invalid path data; path truncated.
+[ 2387.978148] 1028 sudo[7875]:      wyr : a password is required ; PWD=/home/wyr ; USER=root ; COMMAND=/usr/bin/true
+[ 2395.984297] 1028 sudo[7878]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2397.552087] MacbookPro sudo[7909]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2414.206208] MacbookPro sudo[7957]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2416.771744] MacbookPro sudo[7984]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2425.549389] MacbookPro sudo[8036]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2435.492292] MacbookPro sudo[8104]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2439.745760] MacbookPro sudo[8311]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2442.441288] MacbookPro dbus-broker-launch[1329]: Service file '/usr/share//dbus-1/services/org.kde.dolphin.FileManager1.service' is not named after the D-Bus name 'org.freedesktop.FileManager1'.
+[ 2442.441332] MacbookPro dbus-broker-launch[1329]: Service file '/usr/share//dbus-1/services/org.kde.plasma.Notifications.service' is not named after the D-Bus name 'org.freedesktop.Notifications'.
+[ 2450.530631] MacbookPro xdg-desktop-portal-kde[1904]: Namespace  "org.gnome.desktop.interface"  is not supported
+[ 2450.530669] MacbookPro xdg-desktop-portal-kde[1904]: Namespace  "org.gnome.desktop.interface"  is not supported
+[ 2450.531294] MacbookPro xdg-desktop-portal-kde[1904]: Namespace  "org.gnome.desktop.interface"  is not supported
+[ 2450.531500] MacbookPro xdg-desktop-portal-kde[1904]: Namespace  "org.gnome.desktop.interface"  is not supported
+[ 2468.984082] MacbookPro kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2574.176240] MacbookPro sudo[8948]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2577.138212] MacbookPro sudo[9094]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2595.879919] MacbookPro kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2602.404527] MacbookPro dolphin[9323]: Unknown class  ""  in session saved data!
+[ 2609.323417] MacbookPro sudo[9381]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2609.355991] MacbookPro polkit-kde-authentication-agent-1[1423]: qrc:/qml/QuickAuthDialog.qml:57:5: QML Shortcut: Shortcut: Only binding to one of multiple key bindings associated with 70. Use 'sequences: [ <key> ]' to bind to all of them.
+[ 2609.374138] MacbookPro kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2609.460569] MacbookPro polkit-agent-helper-1[9405]: pam_fprintd(polkit-1:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2628.667836] MacbookPro sudo[10037]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2808.758623] MacbookPro sudo[12391]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+[ 2818.284007] MacbookPro kernel: FAT-fs (nvme0n1p4): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[ 2822.715547] MacbookPro plasmashell[1355]: Stream error:  target not found
+[ 2822.715559] MacbookPro plasmashell[1355]: PipeWire remote error:  -2 target not found
+[ 2977.122926] MacbookPro kwin_wayland[1344]: Input method is trying to show itself but without a context. Aborting.
+[ 2989.375978] MacbookPro sudo[18679]: pam_fprintd(sudo:auth): GetDevices failed: Could not activate remote peer 'net.reactivated.Fprint': unit failed

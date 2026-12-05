@@ -1,0 +1,22 @@
+$ bash -c dmesg | grep -iE "mtp|dockchannel|haptic" | head -20
+
+[    0.000000] Kernel command line: systemd.set_credential_binary=systemd.extra-unit.aurora-j704-uki-log.service:W1VuaXRdCkRlc2NyaXB0aW9uPVJlY29yZCB0aGUgSjcwNCBVS0kgYm9vdApSZXF1aXJlc01vdW50c0Zvcj0vYm9vdC9lZmkKQ29uZGl0aW9uUGF0aElzTW91bnRQb2ludD0vYm9vdC9lZmkKW1NlcnZpY2VdClR5cGU9c2ltcGxlCldvcmtpbmdEaXJlY3Rvcnk9L2Jvb3QvZWZpL2F1cm9yYQpFeGVjU3RhcnQ9L3Vzci9iaW4vYmFzaCAtYyAnZm9yIGRlbGF5IGluIDAgMTAgMzA7IGRvIHNsZWVwICIkJGRlbGF5IjsgeyBkYXRlIC1JczsgdW5hbWUgLXI7IGNhdCAvc3lzL2RldmljZXMvc3lzdGVtL2NwdS9vbmxpbmU7IGxzIC1sIC9kZXYvZHJpOyBscyAtbGQgL3N5cy9idXMvcGxhdGZvcm0vZGV2aWNlcy81ODI2MDAwMDAuZ3B1L2RyaXZlcjsgc3lzdGVtY3RsIHNob3cgLXAgQWN0aXZlU3RhdGUgLXAgUmVzdWx0IHBsYXNtYWxvZ2luLnNlcnZpY2U7IGpvdXJuYWxjdGwgLWIgX0NPTU09a3dpbl93YXlsYW5kIC1uIDQwIC0tbm8tcGFnZXI7IH0gPiBqNzA0dWtpLnRtcCAyPiYxOyBtdiAtZiBqNzA0dWtpLnRtcCBqNzA0dWtpLmxvZzsgam91cm5hbGN0bCAtayAtYiAtLW5vLXBhZ2VyIC1vIHNob3J0LW1vbm90b25pYyA+IGo3MDR1a2lrLnRtcDsgbXYgLWYgajcwNHVraWsudG1wIGo3MDR1a2lrLmxvZzsgc3luYyAtZiBqNzA0dWtpay5sb2c7IGRvbmUnCg== systemd.wants=aurora-desktop-delivery.service \
+[    0.111061] 38812c000.serial: ttyDC0 MMIO32:0x000000038812c000 (irq = 47, base_baud = 0) is a Apple DockChannel UART
+[    0.114137] platform 394600000.mtp: Adding to iommu group 4
+[    1.095264] rtkit-helper 394600000.mtp: RTKit: Initializing (protocol version 12)
+[    1.095921] rtkit-helper 394600000.mtp: RTKit: syslog message: main.c:199: MTP Says Hello
+[    1.095929] rtkit-helper 394600000.mtp: RTKit: syslog message: main.c:199: Version: AppleMTPFirmwareMac-6310.85.7~38
+[    1.095934] rtkit-helper 394600000.mtp: RTKit: syslog message: main.c:199: Personality: MTP_SYS
+[    1.095970] rtkit-helper 394600000.mtp: RTKit: syslog message: main.c:199: SDK: 26B109
+[    1.095975] rtkit-helper 394600000.mtp: RTKit: syslog message: main.c:199: Built on: 2026-10-07__22:06:56
+[    1.100775] rtkit-helper 394600000.mtp: RTKit: syslog message: kb_transport.c:270: IPD HIDSPI attached
+[    1.100848] rtkit-helper 394600000.mtp: RTKit: syslog message: touch_pwr_mgr.c:208: [TPM] Mac Power Manager State Machine Initialized ret(0) status(0)
+[    1.100853] rtkit-helper 394600000.mtp: RTKit: syslog message: act_mgr.c:563: Called act_mgr_init()
+[    1.100898] rtkit-helper 394600000.mtp: RTKit: syslog message: comm.c:200: Initializing comm interface <0- "comm">
+[    1.100903] rtkit-helper 394600000.mtp: RTKit: syslog message: comm.c:200: Initializing comm interface <1- "multi-touch">
+[    1.100936] rtkit-helper 394600000.mtp: RTKit: syslog message: comm.c:200: Initializing comm interface <2- "keyboard">
+[    1.100940] rtkit-helper 394600000.mtp: RTKit: syslog message: comm.c:200: Initializing comm interface <3- "stm">
+[    1.100977] rtkit-helper 394600000.mtp: RTKit: syslog message: comm.c:200: Initializing comm interface <4- "actuator">
+[    1.100991] rtkit-helper 394600000.mtp: RTKit: syslog message: comm.c:200: Initializing comm interface <5- "tp-accel">
+[    1.101031] rtkit-helper 394600000.mtp: RTKit: syslog message: comm.c:200: Initializing comm interface <6- "mtp">
+[    1.101127] rtkit-helper 394600000.mtp: RTKit: syslog message: stm.c:75: ST IF complete enumeration: SENT (0x0)

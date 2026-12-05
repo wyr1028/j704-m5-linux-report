@@ -1,0 +1,14 @@
+-rw-r--r-- 1 wyr wyr 576044 Dec  5 11:02 /tmp/mic.wav
+  Duration: 00:00:03.00, bitrate: 1536 kb/s
+[Parsed_volumedetect_0 @ 0xffff48002e10] mean_volume: -73.5 dB
+[Parsed_volumedetect_0 @ 0xffff48002e10] max_volume: -45.5 dB
+=== card1 device0 (Primary) 3s ===
+Recording WAVE '/tmp/mic2.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+[Parsed_volumedetect_0 @ 0xffff14002e10] mean_volume: -91.0 dB
+[Parsed_volumedetect_0 @ 0xffff14002e10] max_volume: -91.0 dB
+
+=== 采集控制 ===
+numid=2,iface=CARD,name='Headset Mic Jack'
+numid=42,iface=MIXER,name='Headset Mic Switch'
+numid=5,iface=MIXER,name='Jack ADC PGA Capture Volume'
+numid=4,iface=MIXER,name='Jack ADC Preamp Capture Volume'

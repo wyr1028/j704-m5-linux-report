@@ -1,0 +1,3 @@
+$ bash -c timeout 240 vkmark --duration=5 2>&1 | tail -30
+
+vkmark: unrecognized option '--duration=5'

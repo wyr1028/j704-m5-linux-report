@@ -1,0 +1,14 @@
+=== apple-aes 驱动 ===
+
+=== xts-aes 实现 ===
+name         : xts(aes)
+driver       : xts-aes-lib
+priority     : 110
+name         : xts(aes)
+driver       : xts-aes-neonbs
+priority     : 250
+name         : xts(aes)
+driver       : xts-aes-ce
+priority     : 300
+
+=== dmesg aes ===

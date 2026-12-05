@@ -1,0 +1,141 @@
+$ aurora-diag check
+
+PASS  subsys   Display subsystem (DRM) display-subsystem    bound to apple-drm
+PASS  subsys   LED controller led-controller                bound to leds_pwm
+PASS  subsys   PCIe pcie@1cb0000000                         bound to pci-host-generic
+WARN  subsys   Bluetooth bluetooth@0,1                      bound to hci_bcm4377; kernel error: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+WARN  subsys   Wi-Fi wifi@0,0                               bound to brcmfmac; kernel error: brcmfmac 0000:01:00.0: of_irq_parse_pci: failed with rc=-22
+PASS  subsys   ANE (Neural Engine) ane@420000000            bound to ane_t6021
+PASS  subsys   AOP (always-on processor) aop@390c00000      bound to apple_aop
+PASS  subsys   AVD (video decoder) avd@501080000            bound to avd
+PASS  subsys   DCP (internal display) dcp@286e00000         bound to apple-dcp
+PASS  subsys   DCP (internal display) dcp@3aae00000         bound to apple-dcp
+PASS  subsys   DCP (internal display) dcp@506e00000         bound to apple-dcp
+PASS  subsys   GPU (AGX) gpu@582600000                      bound to aurora
+PASS  subsys   I2C (amps, PD controllers) i2c@3a5014000     bound to i2c-apple
+PASS  subsys   I2C (amps, PD controllers) i2c@3a501c000     bound to i2c-apple
+PASS  subsys   ISP (camera) isp@4a0000000                   bound to apple-isp
+PASS  subsys   JPEG jpeg@301000000                          bound to apple-jpeg
+PASS  subsys   JPEG jpeg@301060000                          bound to apple-jpeg
+PASS  subsys   MTP (keyboard, trackpad) mtp@394600000       bound to rtkit-helper
+PASS  subsys   ANS / NVMe nvme@4c5cc0000                    bound to nvme-apple
+PASS  subsys   Type-C PHY phy@403000000                     bound to phy-apple-atc
+PASS  subsys   Type-C PHY phy@40b000000                     bound to phy-apple-atc
+PASS  subsys   Type-C PHY phy@413000000                     bound to phy-apple-atc
+PASS  subsys   Type-C PHY phy@41b000000                     bound to phy-apple-atc
+PASS  subsys   PMP report pmp-report@3803c0000              bound to apple-pmp-report
+PASS  subsys   PMP (power manager) pmp@380500000            bound to apple_pmp
+PASS  subsys   ProRes prores@3a1000000                      bound to apple-prores
+PASS  subsys   PWM pwm@3a5040000                            bound to apple-pwm
+PASS  subsys   Scaler scaler@305000000                      bound to apple-scaler
+PASS  subsys   SMC smc@38c600000                            bound to macsmc
+PASS  subsys   SPI (keyboard, trackpad, NOR) spi@3a5108000  bound to apple-spi
+PASS  subsys   SPI (keyboard, trackpad, NOR) spi@3a5118000  bound to apple-qspi
+PASS  subsys   SPMI (PMU) spmi@388714000                    bound to apple-spmi
+PASS  subsys   SPMI (PMU) spmi@388908000                    bound to apple-spmi
+PASS  subsys   SPMI (PMU) spmi@388a08000                    bound to apple-spmi
+PASS  subsys   USB (dwc3) usb@402280000                     bound to dwc3-apple
+PASS  subsys   USB (dwc3) usb@40a280000                     bound to dwc3-apple
+PASS  subsys   USB (dwc3) usb@41a280000                     bound to dwc3-apple
+PASS  subsys   Audio (macaudio) sound                       bound to snd-soc-macaudio
+WARN  subsys   PCI Wi-Fi 0000:01:00.0                       bound to brcmfmac; kernel error: brcmfmac 0000:01:00.0: of_irq_parse_pci: failed with rc=-22
+WARN  subsys   PCI Bluetooth 0000:01:00.1                   bound to hci_bcm4377; kernel error: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+PASS  service  alsa-restore.service                         active/exited
+PASS  service  aurora-alarm-keyring.service                 inactive/dead (enabled, last result success)
+PASS  service  aurora-btsync-resolve.service                active/running
+PASS  service  aurora-fex-mesa.service                      inactive/dead (enabled, last result success)
+PASS  service  aurora-firstboot.service                     inactive/dead (enabled, last result success)
+PASS  service  aurora-kbd-light.service                     active/running
+PASS  service  aurora-panel-nits.service                    active/running
+PASS  service  aurora-peripherals.service                   active/exited
+PASS  service  aurora-power-budget.service                  active/running
+PASS  service  aurora-power-defaults.service                active/exited
+PASS  service  aurora-power-modes.service                   active/running
+PASS  service  aurora-sep-host-state-repair.service         inactive/dead (enabled, last result success)
+PASS  service  aurora-sep.service                           active/exited
+PASS  service  aurora-speaker-upgrade.service               inactive/dead (enabled, last result success)
+PASS  service  aurora-stage2-commit.service                 active/exited
+PASS  service  aurora-touchid-boot.service                  active/exited
+FAIL  service  aurora-touchid-setup.service                 failed/failed
+PASS  service  aurora-wifi-firmware.service                 inactive/dead (enabled, last result success)
+PASS  service  bluetooth.service                            active/running
+PASS  service  iio-sensor-proxy.service                     active/running
+PASS  service  NetworkManager.service                       active/running
+PASS  service  power-profiles-daemon.service                active/running
+PASS  service  upower.service                               active/running
+PASS  service  wpa_supplicant.service                       active/running
+PASS  service  aurora-touchid-rearm.socket                  active/listening
+PASS  service  aurora-sep.timer                             active/running
+PASS  service  aurora-stage2-guard.timer                    inactive/dead (enabled, last result success)
+WARN  service  speaker protection                           speakerguardd inactive, armed None, hottest coil None C
+WARN  kernel   dmesg -p 3                                   15 error lines, last: hci_bcm4377 0000:01:00.1: of_irq_parse_pci: failed with rc=-22
+PASS  sensors  hwmon                                        14 devices
+PASS  sensors  iio                                          4 devices
+PASS  sensors  thermal                                      4 devices
+PASS  sensors  aop-sensors-las in_angl_raw                  reads 117
+PASS  sensors  aop-sensors-als in_colortemp_input           reads 4019.935302
+PASS  sensors  aop-sensors-als in_illuminance_input         reads 874.112915
+PASS  sensors  aop-sensors-als-temp in_temp_input           reads 30281
+WARN  sensors  aop-sensors-devmotion6 in_rot_quaternion_raw unreadable: No data available
+PASS  gpu      aurora                                       aurora, /dev/dri/card0 /dev/dri/renderD128
+PASS  gpu      vulkan                                       Apple M5 (G17G C0), Borealis 26.2.99, Vulkan 1.4.363, conformance 0.0.0.0
+PASS  gpu      gl_core                                      Apple M5 (G17G C0) | 4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3) | 215 extensions | native
+PASS  gpu      gles                                         Apple M5 (G17G C0) | OpenGL ES 3.2 Mesa 26.3.0-devel (git-d1c183b2c3) | 155 extensions | native
+PASS  ane      /dev/accel/accel0                            driver ane_t6021, generation unknown
+WARN  ane      /dev/accel/accel0 telemetry                  Unavailable telemetry (generation, firmware_version, client_count, complete client visibility); use a matching Aurora ANE kernel and grant the administrator acc
+PASS  ane      /dev/accel/accel0 health                     wedged 0; power suspended; error counters unavailable (cumulative)
+WARN  ane      /dev/accel/accel0 last benchmark             No saved benchmark exists for this device; save a result from the separately installed ANE smoke tool.
+PASS  inventory thermal/temperature sensors                  68 hwmon temperature channels
+PASS  inventory thermal/thermal zones                        2 zones, 0 trip points
+PASS  inventory thermal/cooling devices                      2 cooling devices
+PASS  inventory thermal/fans                                 Fan 0 rpm
+PASS  inventory cpu/cpufreq                                  2 policies (apple-cpufreq)
+PASS  inventory cpu/cpuidle                                  apple_idle: WFI, WFI
+PASS  inventory cpu/cores                                    10 CPUs, 10 online
+PASS  inventory gpu/drm aurora                               kernel driver aurora 1.0.0, nodes /dev/dri/card0 /dev/dri/renderD128
+PASS  inventory gpu/frequency                                0 MHz achieved, ? MHz requested, pstate 0
+PASS  inventory gpu/utilisation                              0.0% busy
+PASS  inventory gpu/temperature                              8 GPU sensors, hottest 40.0 C
+PASS  inventory memory/RAM                                   29.7 GiB total, 24.4 GiB available
+PASS  inventory display/eDP-1                                Apple Panel, 3024x1964@120Hz, VRR capable, HDR via dcp
+PASS  inventory display/dcp                                  soc/dcp@286e00000 bound to apple-dcp, firmware 27.2.0
+PASS  inventory display/dcpext0                              soc/dcp@3aae00000 bound to apple-dcp, firmware 27.2.0
+PASS  inventory display/dcpext1                              soc/dcp@506e00000 bound to apple-dcp, firmware 27.2.0
+PASS  inventory display/backlight                            apple-panel-bl 450 / 600 (75%)
+PASS  inventory display/notch                                notch 74 px (apple,notch-height), appledrm show_notch=None
+PASS  inventory radio/Wi-Fi wld0                             brcmfmac, firmware 23.10.1042.0.41.51.242, <ssid-redacted>, 5 GHz -65 dBm
+PASS  inventory radio/Bluetooth hci0                         hci_bcm4377, powered, 5 paired, 0 connected
+PASS  inventory storage/NVMe nvme0                           APPLE SSD AP1024Z fw 241.40.4, 36 C
+PASS  inventory power/battery                                58% Charging, 61 cycles, health 96.3%
+PASS  inventory power/external power                         online: macsmc-ac, tps6598x-source-psy-1-0c
+PASS  inventory power/power meters                           6 power channels
+PASS  inventory audio/amplifier temperatures                 6 amps
+PASS  inventory audio/ALSA cards                             AppleJ704HPAI, AppleJ704, HDMI, USBC
+PASS  inventory audio/default output                         Volume: 0.15
+PASS  inventory engines/ane                                  4/4 bound (ane_t6021, apple-dart)
+PASS  inventory engines/ave                                  1/1 bound (apple-ave)
+PASS  inventory engines/avd                                  1/1 bound (avd)
+PASS  inventory engines/isp                                  1/1 bound (apple-isp)
+PASS  inventory engines/aop                                  5/5 bound (apple-mailbox, apple_aop, iio_aop_als, iio_aop_las, snd_soc_t8152_aop_audio)
+PASS  inventory engines/pmp                                  4/4 bound (apple-pmp-report, apple-pmp-report-entry, apple_pmp)
+PASS  inventory engines/dcp                                  3/3 bound (apple-dcp)
+PASS  inventory engines/gpu                                  1/1 bound (aurora)
+PASS  inventory engines/smc                                  5/5 bound (macsmc, macsmc-gpio, macsmc-hwmon, macsmc-reboot, macsmc-rtc)
+PASS  inventory engines/mtp                                  4/4 bound (apple-dockchannel-uart, dockchannel, dockchannel-hid, rtkit-helper)
+PASS  inventory engines/ans                                  1/1 bound (nvme-apple)
+PASS  inventory engines/jpeg                                 2/2 bound (apple-jpeg)
+PASS  inventory engines/prores                               1/1 bound (apple-prores)
+PASS  inventory engines/scaler                               1/1 bound (apple-scaler)
+PASS  inventory sensors/ambient light                        873.992492 lux (aop-sensors-als)
+PASS  inventory sensors/colour temperature                   4021.560546 K (aop-sensors-als)
+PASS  inventory sensors/lid angle                            117.0 deg (aop-sensors-las)
+PASS  inventory sensors/lid switch                           Apple SMC power/lid events: state unreadable (Permission denied)
+PASS  inventory sensors/power button                         Apple SMC power/lid events, Apple MTP keyboard
+PASS  inventory sensors/headphone jack                       MacBook Pro J704 Headphone Jack: nothing plugged in
+PASS  inventory system/uptime                                0d 00:50
+WARN  inventory system/boot log                              15 error, 8 warning lines
+PASS  inventory system/suspend                               0 ok, 0 failed, mem_sleep [s2idle]
+PASS  inventory system/PCIe                                  3 functions
+PASS  inventory system/Type-C                                3 ports, 1 partners
+skip           19 checks                                    disabled in the DT or on-demand units (-v lists them)
+FAIL: 126 pass, 10 warn, 1 fail, 19 skip  (MacbookPro, 7.3.0-1-53-ARCH, 2.1s)

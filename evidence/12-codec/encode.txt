@@ -1,0 +1,18 @@
+=== h264_v4l2m2m with nv12 ===
+-rw-r--r-- 1 wyr wyr 1029378 Dec  5 11:02 /tmp/enc-h264.mp4
+
+=== hevc_v4l2m2m ===
+-rw-r--r-- 1 wyr wyr 1033214 Dec  5 11:02 /tmp/enc-hevc.mp4
+
+=== prores_v4l2m2m ===
+[vost#0:0/prores_v4l2m2m @ 0xaaabcdbd7070] [enc:prores_v4l2m2m @ 0xaaabcdbd7650] Could not open encoder before EOF
+[vost#0:0/prores_v4l2m2m @ 0xaaabcdbd7070] Task finished with error: Invalid argument
+[vost#0:0/prores_v4l2m2m @ 0xaaabcdbd7070] Terminating thread with error: Invalid argument
+[out#0/mov @ 0xaaabcdbd6810] Nothing was written into output file, because at least one of its streams received no packets.
+-rw-r--r-- 1 wyr wyr 0 Dec  5 11:02 /tmp/enc-prores.mov
+
+=== 解码回验证 ===
+codec_name=h264
+width=1280
+height=720
+nb_frames=60

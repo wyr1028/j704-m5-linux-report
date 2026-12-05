@@ -1,0 +1,6 @@
+=== kbd backlight 通过 root 设置 ===
+set 0 -> 0
+set 128 -> 128
+set 255 -> 255
+
+=== aurora-diag kbd ===

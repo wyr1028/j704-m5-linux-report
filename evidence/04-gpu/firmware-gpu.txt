@@ -1,0 +1,22 @@
+$ bash -c journalctl -b -o cat | grep -i "aurora .*gpu" | head -40
+
+aurora 582600000.gpu: Probing...
+aurora 582600000.gpu: GPU ID registers: 0xb022000 0xb0800 0x11010a 0x40404 0x1320311 0x10030302
+aurora 582600000.gpu: Core masks: [
+aurora 582600000.gpu: GPU firmware build: 26B123 for T8142 G17G, primary then secondary
+aurora 582600000.gpu: GPU firmware: 27.2 (26B123), G17G
+aurora 582600000.gpu: GPU idle power-off delay: 2 ms
+aurora 582600000.gpu: MMU: Initializing...
+aurora 582600000.gpu: MMU: Initializing kernel page table
+aurora 582600000.gpu: MMU: Creating kernel page tables
+aurora 582600000.gpu: MMU: Kernel page tables created
+aurora 582600000.gpu: MMU: Initializing TTBs
+aurora 582600000.gpu: MMU: initialized
+aurora 582600000.gpu: RTKit: Initializing (protocol version 12)
+aurora 582600000.gpu: RTKit: Initializing (protocol version 12)
+aurora 582600000.gpu: GPU operating points not used (Voltage(0)), the board's tables instead
+aurora 582600000.gpu: M5 firmware graph ready: private 0xfffffc2000020000+0x178000, shared 0xfffffc20c0788000+0x28000
+aurora 582600000.gpu: M5 secondary initdata acknowledged
+aurora 582600000.gpu: M5 primary initdata acknowledged
+aurora 582600000.gpu: M5 firmware opening records retired
+[drm] Initialized aurora 1.0.0 for 582600000.gpu on minor 0

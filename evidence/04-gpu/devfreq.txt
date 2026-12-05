@@ -1,0 +1,2 @@
+$ bash -c for f in /sys/class/devfreq/*/*; do case "$f" in *name*|*cur_freq*|*min_freq*|*max_freq*|*available_frequencies*) echo -n "$f: "; cat "$f" 2>/dev/null;; esac; done
+

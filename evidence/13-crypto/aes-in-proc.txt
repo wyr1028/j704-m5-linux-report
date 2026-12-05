@@ -1,0 +1,26 @@
+$ bash -c grep -iE "^(name|driver)" /proc/crypto | paste - - | grep -i aes | sort -u | head -30
+
+name         : aes	driver       : aes-lib
+name         : cbc(aes)	driver       : cbc-aes-ce
+name         : cbc(aes)	driver       : cbc-aes-lib
+name         : cbc(aes)	driver       : cbc-aes-neonbs
+name         : cbcmac(aes)	driver       : cbcmac-aes-lib
+name         : ccm(aes)	driver       : ccm-aes-ce
+name         : cmac(aes)	driver       : cmac-aes-lib
+name         : ctr(aes)	driver       : ctr-aes-ce
+name         : ctr(aes)	driver       : ctr-aes-lib
+name         : ctr(aes)	driver       : ctr-aes-neonbs
+name         : cts(cbc(aes))	driver       : cts-cbc-aes-ce
+name         : cts(cbc(aes))	driver       : cts-cbc-aes-neon
+name         : ecb(aes)	driver       : ecb-aes-ce
+name         : ecb(aes)	driver       : ecb-aes-lib
+name         : ecb(aes)	driver       : ecb-aes-neonbs
+name         : essiv(cbc(aes),sha256)	driver       : essiv-cbc-aes-sha256-ce
+name         : essiv(cbc(aes),sha256)	driver       : essiv-cbc-aes-sha256-neon
+name         : gcm(aes)	driver       : gcm-aes-ce
+name         : rfc4106(gcm(aes))	driver       : rfc4106-gcm-aes-ce
+name         : xcbc(aes)	driver       : xcbc-aes-lib
+name         : xctr(aes)	driver       : xctr-aes-ce
+name         : xts(aes)	driver       : xts-aes-ce
+name         : xts(aes)	driver       : xts-aes-lib
+name         : xts(aes)	driver       : xts-aes-neonbs

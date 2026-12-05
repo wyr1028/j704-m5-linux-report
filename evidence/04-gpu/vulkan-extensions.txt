@@ -1,0 +1,3 @@
+$ bash -c vulkaninfo 2>/dev/null | grep -E "^VK_|deviceExtension" | sort -u
+
+VK_LAYER_MESA_device_select (Linux device selection layer) Vulkan version 1.4.303, layer version 1:

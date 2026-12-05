@@ -1,0 +1,6 @@
+$ aurora-diag haptic
+
+{
+ "supported": false,
+ "reason": "no trackpad actuator HID device"
+}

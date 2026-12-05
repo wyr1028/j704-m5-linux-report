@@ -1,0 +1,14 @@
+$ bash -c for c in 0 6 7 8; do echo "== cpu$c"; for s in /sys/devices/system/cpu/cpu$c/cpuidle/state*; do [ -e "$s" ] || continue; echo -n "$(basename $s) $(cat $s/name): latency=$(cat $s/latency) usage=$(cat $s/usage) time=$(cat $s/time) "; echo; done; done
+
+== cpu0
+state0 WFI: latency=1 usage=2406 time=37350 
+state1 WFI: latency=1 usage=1921249 time=2752450832 
+== cpu6
+state0 WFI: latency=1 usage=2868 time=120646 
+state1 WFI: latency=1 usage=1378417 time=2879380852 
+== cpu7
+state0 WFI: latency=1 usage=2034 time=74246 
+state1 WFI: latency=1 usage=1301828 time=2909741733 
+== cpu8
+state0 WFI: latency=1 usage=1670 time=53057 
+state1 WFI: latency=1 usage=1250386 time=2894559549 

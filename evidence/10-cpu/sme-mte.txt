@@ -1,0 +1,28 @@
+$ bash -c echo "== features"; grep -m1 -E "^Features" /proc/cpuinfo | tr " " "\n" | grep -iE "sme|mte|bf16|i8mm|sve|fhm" ; echo; echo "== kernel config"; zcat /proc/config.gz 2>/dev/null | grep -E "ARM64_MTE|ARM64_SME|ARM64_SVE" || grep -E "ARM64_MTE|ARM64_SME|ARM64_SVE" /boot/config-* 2>/dev/null
+
+== features
+asimdfhm
+i8mm
+bf16
+mte
+sme
+smei16i64
+smef64f64
+smei8i32
+smef16f32
+smeb16f32
+smef32f32
+ebf16
+sme2
+sme2p1
+smei16i32
+smebi32i32
+smeb16b16
+smef16f16
+mtefar
+mtestoreonly
+
+== kernel config
+CONFIG_ARM64_MTE=y
+CONFIG_ARM64_SVE=y
+CONFIG_ARM64_SME=y

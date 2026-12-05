@@ -1,0 +1,10 @@
+== seqwrite
+  WRITE: bw=15.6GiB/s (16.8GB/s), 15.6GiB/s-15.6GiB/s (16.8GB/s-16.8GB/s), io=512MiB (537MB), run=32-32msec
+== seqread
+   READ: bw=10.4GiB/s (11.2GB/s), 10.4GiB/s-10.4GiB/s (11.2GB/s-11.2GB/s), io=512MiB (537MB), run=48-48msec
+== randwrite
+  WRITE: bw=3436MiB/s (3603MB/s), 3436MiB/s-3436MiB/s (3603MB/s-3603MB/s), io=512MiB (537MB), run=149-149msec
+
+== fstrim
+[sudo] password for wyr: fstrim: /: the discard operation is not supported
+exit=1
