@@ -22,6 +22,9 @@
 
 ## 1. 新 issue
 
+- [ALARM #551](https://github.com/aurora-silicon/alarm-aurora/issues/551) 记录了初次黑屏、单核问题和手工 UKI 恢复。12 月 5 日追加了 [initramfs 刷新覆盖 UKI 菜单的实机证据](https://github.com/aurora-silicon/alarm-aurora/issues/551#issuecomment-7437788264)。上游 [PR #539](https://github.com/aurora-silicon/alarm-aurora/pull/539) 追踪自动生成 UKI。
+- [speakerguardd #346](https://github.com/aurora-silicon/speakerguardd/issues/346) 记录了扬声器升级下载的 Range 探测问题。
+
 | 位置 | 标题 | 内容 |
 |---|---|---|
 | [linux#4496](https://github.com/aurora-silicon/linux/issues/4496) | `apple_sep: aurora-touchid-setup fails on T8142-J704 (M5) where the SEP node and device identity are absent` | 本机无 SEP 节点、无设备身份（`chosen` 里没有任何身份属性），`aurora-touchid-setup` 每次启动退出码 2，应该在无 SEP 的板子上跳过；附带 `pam_fprintd` 的副作用日志 |
@@ -35,14 +38,14 @@
 | [linux#4094](https://github.com/aurora-silicon/linux/issues/4094#issuecomment-7437007470) — 媒体引擎各行 | J704 上 AVD 解码正常、AVE 的 h264/hevc 编码正常；ProRes `EINVAL`；JPEG 节点在但 `mjpeg_vaapi` 返回 `ENOSYS`；scaler 未跑 |
 | [linux#4110](https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7437007898) — M5 家族 AOP accel/gyro DT 节点 | 环境光 869 lux、色温 4017 K、开合角 117° 正常；accel/gyro 节点确实缺失 |
 | [linux#1633](https://github.com/aurora-silicon/linux/issues/1633#issuecomment-7437008316) — 14.7 内屏只有一个模式 | 反向数据点：本机 mini-LED 内屏有 6 档模式（120/60/59.94/50/48/47.95），120↔60 往返切换无 DCP assert；`modetest` 显示该 connector 的 `vrr_capable=1`、`max bpc=12`，但 KWin 6.8.2 没有设置入口 |
-| [linux#4117](https://github.com/aurora-silicon/linux/issues/4117#issuecomment-7437069124) — HDMI-CEC connector-type | 本机没有 `/dev/cec*`；并提示 USB 侧同样卡在 devlink 循环里（#4499），可能要一起看 |
+| [linux#4117](https://github.com/aurora-silicon/linux/issues/4117#issuecomment-7437069124) — HDMI-CEC connector-type | 本机没有 `/dev/cec*`；这条审计范围不包含 J704，因此 J704 的 CEC 行保留未测 |
 | [linux#4111](https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7437069446) — 摄像头隐私指示灯 | `/sys/class/leds/` 里没有任何 camera indicator 设备；而 ISP 是绑定的、能抓帧，缺的只是指示灯那一段 |
 
 ## 3. 硬件验证板 PR
 
 | 位置 | 内容 |
 |---|---|
-| [hardware-validation#6](https://github.com/aurora-silicon/hardware-validation/pull/6) | `j704: first validation pass on linux-aurora 7.3.0-1-53 / aura 1.0.0b19`：填 **41 行（20 ✅ / 15 ⚠️ / 5 ❌ / 1 ⬜）**，并把 `boards.yml` 的 `tester` 设为 `wyr1028`。每行都带本仓库的公开证据链接、内核版本、aura 版本；`tools/hv check` 通过 |
+| [hardware-validation#6](https://github.com/aurora-silicon/hardware-validation/pull/6) | `j704: first validation pass on linux-aurora 7.3.0-1-53 / aura 1.0.0b19`：填 **41 行（21 可用 / 15 部分 / 4 故障 / 1 未测）**，并把 `boards.yml` 的 `tester` 设为 `wyr1028`。每行都带本仓库的公开证据链接、内核版本、aura 版本；`tools/hv check` 通过 |
 
 ## 4. 有意没有提交的
 
@@ -86,7 +89,7 @@
 
 评审原文要点（中译）：修改后的描述与 J704 的 YAML 完全一致（21 working / 15 partial / 4 broken / 1 untested）；USB-C 数据现在记录为"每个口配上数据设备即可用"，空闲观测留作背景；本地板子校验器通过，40 条证据链接全部可解析；源码 pin、仅能力探测的状态、issue 链接与之前的描述修正都保持有效。
 
-**还没合并**：`status/j704.yml` 在 main 上仍查不到，`Boards/j704.md` 还是 65 行全 ⬜，`Series/M5.md` 里 j704 那一列仍是唯一整列空白的 T8142 机型。合并需要维护者操作。
+**已合并**。2026-12-05 12:00 UTC，维护者合并为 `8c7b01eeadc16bd717c3ce88de7e2c47d872edfd`。[合并确认](https://github.com/aurora-silicon/hardware-validation/pull/6#issuecomment-7437609933) · [官方 J704 数据](https://github.com/aurora-silicon/hardware-validation/blob/main/status/j704.yml)
 
 已在 PR 下留话：<https://github.com/aurora-silicon/hardware-validation/pull/6#issuecomment-7437585237>。
 

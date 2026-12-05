@@ -18,10 +18,10 @@
 
 ## 2. 证据收集
 
-`scripts/collect.sh` 一次性跑 15 组、98 个文件（后补到 112 个）。每组只读，不改系统状态。分组：机器/启动/显示/GPU/音频/摄像头/无线/输入/SMC 电源/CPU/存储/编解码/加密/SEP/基准。
+初版采集器跑了 15 组（后续补录证据）。当时还包含磁盘写入基准和 TRIM，现版采集器已经移除这两项。分组：机器/启动/显示/GPU/音频/摄像头/无线/输入/SMC 电源/CPU/存储/编解码/加密/SEP/基准。
 
 ```bash
-./scripts/collect.sh ~/j704-evidence
+./scripts/j704-collect.sh ~/j704-evidence
 # done: 98 files, 708K
 ```
 
@@ -61,7 +61,7 @@
 
 | 步骤 | 说明 |
 |---|---|
-| 证据脱敏 | `scripts/scrub.sh`：NVMe 序列号、MAC（Wi-Fi/蓝牙）、SSID、内网 IP、根分区 UUID 全部替换为占位符；复查 0 处残留 |
+| 证据脱敏 | `scripts/j704-scrub.sh`：当前主分支文本已重新脱敏；公开摄像头证据保留帧统计 |
 | 建仓库 | `gh repo create j704-m5-linux-report --public`（本仓库） |
 | 报上游 | 先读 `agent-guidelines`（issue 结构、PR 结构、无工具/模型署名、不含序列号/ECID/校准数据），再搜重复：新开 1 个 issue（linux#4496）、在 4 个已有 issue 下补数据点、给 `hardware-validation` 提 1 个 PR（39 行 + `tester`）。清单见 `docs/upstream.md` |
 | 板子 PR 校验 | `python3 tools/hv check` → `ok`；提交信息带 `Signed-off-by`，正文按 What / Tested / Risk / Not yet + 折叠 Details/Evidence 写 |

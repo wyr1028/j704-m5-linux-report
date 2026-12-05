@@ -1,0 +1,22 @@
+J704 / Arch KDE image 47376300967 / 7.3.0-1-53-ARCH
+Times are China Standard Time (UTC+8), 2026-12-05.
+
+18:10 — manual UKI boot reached KDE; CPUs 0-9; /dev/dri/renderD128 present.
+18:57 — initramfs and Limine configuration regenerated. Next boot stayed at the Aurora logo.
+
+Regenerated menu excerpt from the live EFI snapshot; filesystem identifiers omitted:
+
+# Written by aurora-limine-update from /etc/default/grub, /etc/default/grub.d and /etc/fstab; edits are replaced.
+/Arch Linux ARM (linux-aurora)
+  protocol: linux
+  path: boot():/Aurora/limine/linux-aurora/Image
+  module_path: boot():/Aurora/limine/linux-aurora/initramfs.img
+
+The existing hand-built UKI file was still present.
+The kernel Image hash matched the UKI's kernel input.
+The regenerated initramfs hash differed from the previous UKI's initramfs input.
+Exact command that triggered regeneration: unrecorded.
+
+20:06 — new UKI built with the refreshed initramfs and installed as the default
+protocol: efi entry. Full EFI read-back matched the planned image.
+The first hardware boot of the refreshed UKI was pending at this point.

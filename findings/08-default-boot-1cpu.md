@@ -12,7 +12,13 @@
 
 本机能进桌面，是因为改成**手工构建的 UKI**（`systemd` ARM64 stub + `.linux`/`.initrd` + 保留交接的设备树，cmdline 里 `plymouth.enable=0`），由 Limine 以 `protocol: efi` 引导。这条路径下 10 个 CPU 全部上线、GPU 绑定、greeter 正常。
 
-**所以本仓库的所有数据都来自"手工 UKI"这次启动**，`/proc/cmdline` 也不是安装器默认 cmdline（多了 `plymouth.enable=0`、`user4k=on`、两个 `systemd.set_credential_binary=...` 诊断单元）。
+硬件可用性的测试来自手工 UKI 启动。它使用 `plymouth.enable=0`，并包含用于采集日志的 systemd 参数；原版安装的命令行单独记录。
+
+## initramfs 更新后复现
+
+12 月 5 日 18:10（北京时间），手工 UKI 仍能启动 KDE，10 核上线并出现 `renderD128`。18:57 的 initramfs 刷新同时生成了新的 Limine 菜单，唯一的 `protocol: linux` 入口会卡在 Aurora 标志，而旧 UKI 文件依然在 EFI 分区内。内核 Image 哈希保持一致，initramfs 哈希已变化。具体触发刷新的命令没有记录。
+
+随后在 macOS 侧用当前内核、刷新后的 initramfs 和当前参数重建 UKI，并恢复 `protocol: efi` 为默认入口。已读回核对 EFI；重建后第一次实机启动仍待验证。[回归报告](https://github.com/aurora-silicon/alarm-aurora/issues/551#issuecomment-7437788264)
 
 ## 复现
 
@@ -29,11 +35,12 @@ journalctl -k | grep -iE 'does not fit window|keeping the secondary CPUs offline
 ## 相关上游 issue
 
 - [alarm-aurora#551](https://github.com/aurora-silicon/alarm-aurora/issues/551) — 本机报告
-- [#539](https://github.com/aurora-silicon/linux/issues/539) — 同一个 CTXR 窗口约束的原始记录
+- [alarm-aurora PR #539](https://github.com/aurora-silicon/alarm-aurora/pull/539) — 让菜单生成器自动使用 UKI，覆盖 CTXR 启动路径
 
 ## 证据
 
 - `evidence/02-boot/cmdline.txt`
 - `evidence/02-boot/limine-conf.txt`
+- `evidence/02-boot/limine-regeneration.txt`
 - `evidence/02-boot/bootstrap.txt`
 - `evidence/01-machine/status.txt`

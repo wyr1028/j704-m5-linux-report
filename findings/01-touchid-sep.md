@@ -81,3 +81,8 @@ note: The SEP driver has no profile for this Mac (unknown chip), so it does not
 **结论：Touch ID 现在没有可测的对象** —— 既没有设备节点，也没有绑定的驱动，`fprintd` 也拿不到 reader。
 
 证据：`evidence/14-sep-touchid/touchid-cannot-test.txt`
+
+
+## 上游支持进度
+
+[Linux PR #3823](https://github.com/aurora-silicon/linux/pull/3823) 已合并 J704 指纹传感器的设备树描述。其录入和比对测试还使用了带 [PR #3791](https://github.com/aurora-silicon/linux/pull/3791) 的开发内核。#3791 提供 J704 的 SEP 启用代码，当前仍开放。现有安装的实机日志明确显示 `no platform profile for this SoC`，也没有 `/dev/sep-bio`。这解释了当前构建里注册指纹和启动 fprintd 失败的现象。服务启动失败由 [Linux #4496](https://github.com/aurora-silicon/linux/issues/4496) 跟踪。

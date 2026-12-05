@@ -1,10 +1,11 @@
 #!/bin/bash
 # j704 (MacBook Pro 14" M5) Linux validation evidence collector
-# Read-only by default. Every command's output goes to its own file.
+# Collect diagnostics without writing benchmark files or issuing TRIM.
 # Run:  ./j704-collect.sh [outdir]
 OUT=${1:-$HOME/j704-evidence}
 mkdir -p "$OUT"/{01-machine,02-boot,03-display,04-gpu,05-audio,06-camera,07-wireless,08-input,09-smc-power,10-cpu,11-storage,12-codec,13-crypto,14-sep-touchid,15-bench}
 cd "$OUT" || exit 1
+OUT=$PWD
 
 run() { # run <file> <cmd...>
   local f=$1; shift
@@ -111,10 +112,7 @@ run 10-cpu/perf-bigcore.txt         bash -c 'echo "== pinned to cpu8"; taskset -
 # ---------- 11 storage ----------
 run 11-storage/nvme.txt             bash -c 'lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT; echo; nvme list 2>/dev/null'
 run 11-storage/nvme-id.txt          bash -c 'sudo -n nvme id-ctrl /dev/nvme0 2>&1 | head -40; echo "---"; sudo -n smartctl -a /dev/nvme0 2>&1 | head -40'
-run 11-storage/fio.txt              fio --name=seqwrite --filename=/tmp/fio-test --size=512M --bs=1M --rw=write --direct=1 --ioengine=libaio --iodepth=16 --output-format=terse 2>&1 | tail -3
-run 11-storage/fio-read.txt         fio --name=seqread --filename=/tmp/fio-test --size=512M --bs=1M --rw=read --direct=1 --ioengine=libaio --iodepth=16 --output-format=terse 2>&1 | tail -3
-run 11-storage/fio-randread.txt     fio --name=randread --filename=/tmp/fio-test --size=512M --bs=4k --rw=randread --direct=1 --ioengine=libaio --iodepth=32 --output-format=terse 2>&1 | tail -3
-run 11-storage/trim.txt             bash -c 'sudo -n fstrim -v / 2>&1'
+run 11-storage/discard.txt          lsblk -D
 
 # ---------- 12 codec ----------
 run 12-codec/vainfo.txt             bash -c 'vainfo 2>&1 | head -60'
@@ -138,8 +136,7 @@ run 14-sep-touchid/xart.txt         bash -c 'aurora-xart --help 2>&1 | head -20;
 run 14-sep-touchid/fprintd.txt      bash -c 'fprintd-list $(whoami) 2>&1 | head -10'
 
 # ---------- 15 benchmarks ----------
-run 15-bench/vkmark.txt             bash -c 'timeout 240 vkmark --duration=5 2>&1 | tail -30'
-run 15-bench/vkmark-wayland.txt     bash -c 'timeout 240 vkmark --winsys=wayland --duration=5 2>&1 | tail -30'
+run 15-bench/vkmark.txt             timeout 240 vkmark -b :duration=5
+run 15-bench/vkmark-wayland.txt     timeout 240 vkmark --winsys=wayland -b :duration=5
 
-rm -f /tmp/fio-test
 echo "done: $(find "$OUT" -type f | wc -l) files, $(du -sh "$OUT" | cut -f1)"

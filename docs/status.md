@@ -21,7 +21,7 @@
 | 13 | GPU full clocks + GL/Vulkan | ✅ | `04-gpu/*`, `15-bench/*` | — | Vulkan 1.4.363 Borealis（Honeykrisp 派生）、GL 4.6 core/compat、GLES 3.2；vkmark 16640 |
 | 14 | GPU 光追 + mesh shading | ⚠️ | `04-gpu/vulkan-ray-mesh.txt` | — | 扩展已公开（`VK_KHR_ray_query` rev 1、`VK_KHR_acceleration_structure` rev 13、`VK_EXT_mesh_shader` rev 1），但**只验证扩展暴露，没跑实际 payload**（上游评审据此要求记为部分） |
 | 15 | GPU Neural Accelerators（每核矩阵单元） | ⬜ | — | — | 没有可用的用户态负载 |
-| 16 | Speakers (speakerguardd v2) | ✅ | `05-audio/speakers-working.txt`, `speakers-investigate.txt` | [speakerguardd#新](https://github.com/aurora-silicon/speakerguardd/issues)（CDN 探测） | 出厂时 `speakerguardd` 被 gate 拦住（`/var/lib/aurora-speaker-upgrade/interface` 不是 `v2`），内核互锁锁住扬声器。用 `aurora-speaker-upgrade`（配一个只放宽 `Accept-Ranges` 探测的 shim）切到 v2 后：`speakerguardd-v2` running、`amps 1`、默认 sink `sgv2.voicing.j704`，**实测有声音** |
+| 16 | Speakers (speakerguardd v2) | ✅ | `05-audio/speakers-working.txt`, `speakers-investigate.txt` | [speakerguardd#346](https://github.com/aurora-silicon/speakerguardd/issues/346)（CDN 探测） | 出厂时 `speakerguardd` 被 gate 拦住（`/var/lib/aurora-speaker-upgrade/interface` 不是 `v2`），内核互锁锁住扬声器。用 `aurora-speaker-upgrade`（配一个只放宽 `Accept-Ranges` 探测的 shim）切到 v2 后：`speakerguardd-v2` running、`amps 1`、默认 sink `sgv2.voicing.j704`，**实测有声音** |
 | 17 | Headphone jack | ⬜ | `05-audio/diag-audio.txt` | — | 声卡与 `Headphone Switch` 控制存在，没插耳机 |
 | 18 | High-impedance headphones（1.25/3 V RMS） | ⬜ | — | — | 无高阻耳机 |
 | 19 | Microphones（HQ 默认） | ✅ | `05-audio/mic-record.txt` | — | card0 `AppleJ704HPAI` 的 `Microphone Array` 3 s 录完，mean −73.5 dB / max −45.5 dB（环境噪声，未对着说话） |
@@ -50,7 +50,7 @@
 | 42 | Deep sleep（SoC 断电）+ 唤醒 | ⬜ | `09-smc-power/sleep-state.txt` | [#4397](https://github.com/aurora-silicon/linux/issues/4397) | 同上，未测 |
 | 43 | 重启 / 关机 / watchdog | ⬜ | — | — | 没做受控重启实验 |
 | 44 | Boot NVRAM 启动盘选择 | ⬜ | — | — | 未测试（涉及 NVRAM，谨慎） |
-| 45 | NVMe（吞吐 / TRIM / 睡眠后 flush） | ⚠️ | `11-storage/*` | — | 顺序写 15.6 GiB/s、读 10.4 GiB/s、随机写 3.4 GiB/s、随机读 2.3 GiB/s；**`fstrim` 失败**：加密层没开 `allow_discards`，`dm-0 discard_max_bytes=0`（下层 nvme 支持）。睡眠后 flush 未测 |
+| 45 | NVMe（吞吐 / TRIM / 睡眠后 flush） | ⚠️ | `11-storage/*` | — | 原 fio 输出保留，缺少缓存及数据可压缩性的对照，盘速待核实；**`fstrim` 失败**：加密层没开 `allow_discards`，`dm-0 discard_max_bytes=0`（下层 nvme 支持）。睡眠后 flush 未测 |
 | 46 | Neural Engine | ⚠️ | `12-codec/ane-usability.txt`, `ane.txt` | — | 内核侧就绪（`/dev/accel/accel0`、`ane_t6021` 绑定、`apple,t8142-ane` DT `okay`、ANE 固件内存与 3 个 DART 已建）；**用户态没有 t8142 驱动**：`omarchy-ane-smoke` → `no omarchy-ane driver for this chip`，`generation`/`firmware_version` 为 null，`jobs 0`。设备是 `root:accel 0660`，用户不在 `accel` 组 |
 | 47 | 视频解码（AVD：H264/HEVC/VP9） | ✅ | `12-codec/decode-vaapi.txt`, `decode-vp9-av1.txt` | — | H264、VP9 都走 `decoding ... via /dev/video15 [avd]` |
 | 48 | AV1 硬件解码 | ✅ | `12-codec/decode-vp9-av1.txt` | — | `decoding av1 via /dev/video15 [avd]`，用 libaom 生成的 640x360 码流解成功 |
@@ -58,9 +58,9 @@
 | 50 | JPEG 编解码（硬件） | ⚠️ | `12-codec/encode-extra.txt` | — | `apple-jpeg` 两个节点（video12/14），输出格式 NV12/NV16/NV24/GREY；`mjpeg_vaapi` 返回 ENOSYS，**没有成功跑通编码** |
 | 51 | ProRes 编解码（硬件） | ⚠️ | `12-codec/encode.txt` | [#4094](https://github.com/aurora-silicon/linux/issues/4094) | `apple-prores` / `apple-prores-decode` 节点存在；`prores_v4l2m2m` 用 `nv12` 与 `yuv422p10le` 都返回 `Invalid argument` |
 | 52 | 硬件 scaler / 色彩转换（M2M） | ✅ | `12-codec/decode-vp9-av1.txt` | — | AV1 解码时 libva 自己选中 `/dev/video16 [Apple scaler/CSC]` 做格式转换，说明 M2M 通路实际被用到 |
-| 53 | USB-C 数据 / USB4 / Thunderbolt | ✅ | `07-wireless/usb-with-phone.txt`, `usb-topology.txt` | — | 插上手机后 xHCI 注册：Bus 001 480M root hub + 手机 `05ac:12a8`（High Speed），Bus 002 10000M root hub。**没有 partner 时总线不出现是 host 按需注册**（原先误判为故障，已撤回 linux#4499）。USB4/TB 仍未测（无坞站）（信任后 `idevicepair validate` 成功、`ideviceinfo` 读到 iPhone 17 Pro / iOS 27.2、`ipheth` 建出 `enu1c4i2`）。**三个口逐个测过，都能注册 host 并枚举手机**（typec port0=`40a280000` 左后靠 MagSafe、port1=`402280000` 左前靠耳机孔、port2=`41a280000` 右侧，位置名取自 DT 的 `USB-C Left-rear/Left-front/Right` 标签），换口后配对仍然有效 |
+| 53 | USB-C 数据 | ✅ | `07-wireless/usb-with-phone.txt`, `usb-topology.txt` | — | 插上手机后 xHCI 注册：Bus 001 480M root hub + 手机 `05ac:12a8`（High Speed），Bus 002 10000M root hub。**没有 partner 时总线不出现是 host 按需注册**（原先误判为故障，已撤回 linux#4499）。USB4/TB 仍未测（无坞站）（信任后 `idevicepair validate` 成功、`ideviceinfo` 读到 iPhone 17 Pro / iOS 27.2、`ipheth` 建出 `enu1c4i2`）。**三个口逐个测过，都能注册 host 并枚举手机**（typec port0=`40a280000` 左后靠 MagSafe、port1=`402280000` 左前靠耳机孔、port2=`41a280000` 右侧，位置名取自 DT 的 `USB-C Left-rear/Left-front/Right` 标签），换口后配对仍然有效 |
 | 54 | Thunderbolt PCIe 隧道（坞站/NVMe 盒） | ⬜ | — | — | 无硬件 |
-| 55 | Thunderbolt 隧道显示 | ⬜ | `07-wireless/usb-topology.txt` | — | 没有 `/sys/bus/thunderbolt`，没有 thunderbolt 模块；受 #4499 阻断 |
+| 55 | Thunderbolt 隧道显示 | ⬜ | `07-wireless/usb-topology.txt` | — | 未用外接显示器或 USB4/雷电设备验证；USB-C 数据测试见上 |
 | 56 | HDMI-CEC (`/dev/cec0`) | ⬜ | `07-wireless/usb-cec-typec.txt` | [#4117](https://github.com/aurora-silicon/linux/issues/4117) | 实测没有 `/dev/cec*`，但 #4117 的审计范围不含 J704，暂无覆盖本机的 tracker，所以上游板子上按“未测”记录，观测留在证据里。另：DT 写明 HDMI 由 ATC2 经 DP→HDMI 转换器驱动（ATC2 无连接器） |
 | 57 | SDXC 读卡器 | ⬜ | — | — | 无 SD 卡 |
 | 58 | AOP 传感器（环境光/色温/开合角/加速度/陀螺仪） | ⚠️ | `09-smc-power/diag-sensors.txt`, `01-machine/status.txt` | [#4110](https://github.com/aurora-silicon/linux/issues/4110) | 环境光 869 lux、色温 4017 K、开合角 117° 正常；**加速度计/陀螺仪设备树里没有节点**（内核有驱动） |
