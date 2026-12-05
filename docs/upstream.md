@@ -124,3 +124,11 @@
 - 两行的 note 都写明"需要设备树里的 SEP 节点，release DTB 没有，由 PR #3791 承载"
 
 另外：linux#4496 已关闭，并在其下补了第三条评论说明"这台机器能用是因为带了 SEP 节点的启动文件，原装系统仍需 #3791"。
+
+## 10. `boot` 那行的解药已经在上游推进：[alarm-aurora#539](https://github.com/aurora-silicon/alarm-aurora/pull/539)
+
+`aurora-boot: boot Limine's kernels as UKIs under a CTXR exec window`（作者 term-guy，2026-12-03 开，2026-12-05 13:31 仍在更新）：
+
+- 另一位测试者 andersonleite 在 12:33 贴了 **J604（M4）** 的 before/after：修复前同样是 `keeping the secondary CPUs offline` + `Brought up 1 node, 1 CPU`，修复后 `Brought up 1 node, 10 CPUs`、GPU admitted。
+- 我贴了 **J704（M5）** 的对应数据：`protocol: linux` 失败的两行原文，以及同一内核改用 `protocol: efi` 的 UKI 后 `execmem-confine ... PASS`、`nproc`=10。
+- 已发布仓库里的 `aurora-boot` 还是 `20261018-26`，main 在 `-28`，这个 PR 会推到 `-29`。**等 `-29` 发布后，默认引导项就会自动变成 UKI**，板子上 `boot` 那行 ❌ 也就可以复测改判。
