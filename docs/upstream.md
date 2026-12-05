@@ -132,3 +132,18 @@
 - 另一位测试者 andersonleite 在 12:33 贴了 **J604（M4）** 的 before/after：修复前同样是 `keeping the secondary CPUs offline` + `Brought up 1 node, 1 CPU`，修复后 `Brought up 1 node, 10 CPUs`、GPU admitted。
 - 我贴了 **J704（M5）** 的对应数据：`protocol: linux` 失败的两行原文，以及同一内核改用 `protocol: efi` 的 UKI 后 `execmem-confine ... PASS`、`nproc`=10。
 - 已发布仓库里的 `aurora-boot` 还是 `20261018-26`，main 在 `-28`，这个 PR 会推到 `-29`。**等 `-29` 发布后，默认引导项就会自动变成 UKI**，板子上 `boot` 那行 ❌ 也就可以复测改判。
+
+## 11. 睡眠 / SEP 的实测数据点（12-05 23:00–24:00，UTC 15:00–16:00）
+
+| 位置 | 内容 |
+|---|---|
+| [linux#3791 评论 1](https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7440754790) | 首次数据点：-53 内核 + PR 的 DT（SEP+sleep）→ `apple-sleep` 绑定成功，但 MTP 协处理器 0.9 s 崩溃、48 s 后强制关机 |
+| [linux#3791 评论 2](https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7440867298) | 三种组合对照：-53 / 自建 pin+#3736 / 再去掉 `apple,sleep-late-notice`，**全部崩 MTP**；所以不是 SMC 晚通知那条属性的问题 |
+| [linux#3791 评论 3](https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7440991876) | **仅 SEP 节点可用**（profile T8142/J813, J815、`/dev/sep-bio`、指纹匹配通过）；但 s2idle 挂起时 `apple_pmp` 崩溃，触控板失去震动手感 |
+| [linux#4531 评论](https://github.com/aurora-silicon/linux/issues/4531#issuecomment-7440991866) | 四条组合的汇总表，便于下一个人不必重复 |
+
+同时确认的两件工具链事实（写进 `findings/13`）：
+
+- 配置的 stage2 是 `m1n1/boot-ctxr.bin`（`aurora-stage2-commit` 日志暴露），`m1n1/boot.bin` 只是同目录的另一份镜像
+- 一次性试引导标记格式是 `armed\n<ESP 相对路径>\n`（`aura/rust/src/trial.rs`）；提交为正式镜像需要 `.next.json` 收据，正规生成方式是 `DTBS=<改装后的 dtb 目录> update-m1n1`
+

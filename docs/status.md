@@ -46,8 +46,8 @@
 | 38 | CPU 性能计数器 | ✅ | `10-cpu/perf.txt`, `perf-all-cores.txt` | — | `apple_t8142_pmu`：**10 个核逐个都能读** cycles/instructions（cpu0 1.81M / cpu8 1.76M cycles @0.1s） |
 | 39 | Arm SME 矩阵单元 | ⚠️ | `10-cpu/sme-mte.txt` | — | `/proc/cpuinfo`：`sme sme2 sme2p1 smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16`；**只有 CPU flags，没有跑 SME 负载**（按评审记为部分） |
 | 40 | 内存标记（EMTE / MTE，M5+） | ⚠️ | `10-cpu/mte-support.txt` | — | 内核日志 `detected: Memory Tagging Extension` + `Store Only MTE Tag Check`，保留 1 GB `mte-tag-storage`，`mte_allocate_tag_storage` 符号存在；**只有检测与预留，没有跑 MTE 程序**（按评审记为部分） |
-| 41 | 睡眠 s2idle + 唤醒 | ⬜ | `09-smc-power/sleep-state.txt` | — | `mem_sleep` 只有 `s2idle`；本机只挂起过 0 次，没做受控测试 |
-| 42 | Deep sleep（SoC 断电）+ 唤醒 | ⬜ | `09-smc-power/sleep-state.txt` | [#4397](https://github.com/aurora-silicon/linux/issues/4397) | 同上，未测 |
+| 41 | 睡眠 s2idle + 唤醒 | ⚠️ | `09-smc-power/sleep-state.txt`, `findings/13` | [linux#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7440991876) | `mem_sleep` 只有 `s2idle`。原版 DT 下完成过一次 s2idle 周期；但在带 SEP 节点的 DT 上，s2idle 挂起会让 `apple_pmp` 协处理器崩溃（`apple_pmp 380500000.pmp: RTKit: co-processor has crashed`），之后触控板失去震动咔哒手感直到重启 |
+| 42 | Deep sleep（SoC 断电）+ 唤醒 | ❌ | `findings/13-sleep-and-sep-experiments.md` | [linux#4531](https://github.com/aurora-silicon/linux/issues/4531), [#3791](https://github.com/aurora-silicon/linux/pull/3791) | 当前不可用：只要 DT 带 `sleep-controller`，`apple-sleep` 能 probe 成功，但 MTP 协处理器 0.9 s 崩溃、登录界面无输入、SMC 强制关机。-53 与自建 pin+#3736 内核都一样，去掉 `apple,sleep-late-notice` 也一样；仅 SEP 节点的 DT 可正常启动 |
 | 43 | 重启 / 关机 / watchdog | ⬜ | — | — | 没做受控重启实验 |
 | 44 | Boot NVRAM 启动盘选择 | ⬜ | — | — | 未测试（涉及 NVRAM，谨慎） |
 | 45 | NVMe（吞吐 / TRIM / 睡眠后 flush） | ⚠️ | `11-storage/*` | — | 原 fio 输出保留，缺少缓存及数据可压缩性的对照，盘速待核实；**`fstrim` 失败**：加密层没开 `allow_discards`，`dm-0 discard_max_bytes=0`（下层 nvme 支持）。睡眠后 flush 未测 |
