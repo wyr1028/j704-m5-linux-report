@@ -11,6 +11,6 @@
 | [07-cpuidle-wfi-only.md](07-cpuidle-wfi-only.md) | CPU idle 只有 WFI 两档，没有深度 idle | ⚠️ | — |
 | [08-default-boot-1cpu.md](08-default-boot-1cpu.md) | 安装器默认引导只起 1 个 CPU，需手工 UKI | ❌ | alarm-aurora#551, linux#539 |
 | [09-vrr-not-exposed.md](09-vrr-not-exposed.md) | 内屏 6 档刷新率可切；VRR 桌面侧没有开关 | ⚠️ | linux#1633, #4405, #3107 |
-| [10-usb-not-enumerated.md](10-usb-not-enumerated.md) | 完全没有 USB 总线：dwc3 绑定但 role switch 无 role | ❌ | linux#4499 |
+| [10-usb-not-enumerated.md](10-usb-not-enumerated.md) | USB：插上手机 xHCI 才注册（原报告错误，已撤回）；附 usbmuxd 权限规则 | ✅ | linux#4499（已关闭） |
 | [11-speaker-upgrade-accept-ranges.md](11-speaker-upgrade-accept-ranges.md) | `aurora-speaker-upgrade` 因 CDN 不再发 `Accept-Ranges` 而拒绝；已绕过并成功 | ❌→✅ | speakerguardd |
 | [12-ane-not-usable.md](12-ane-not-usable.md) | ANE：内核侧就绪，用户态没有 t8142 驱动 → 现在用不了 | ⚠️ | omarchy-ane#304 |
