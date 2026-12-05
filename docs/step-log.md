@@ -209,3 +209,21 @@ ATC2 无连接器，经 DP→HDMI 转换器驱动 HDMI 口。用户描述的插�
 ### 10.4 摄像头目视确认
 
 用户要求看实时画面，用 `ffplay -f v4l2 -video_size 1280x720 -framerate 30 -i /dev/video0` 起预览窗口（`setsid` 后台启动，避免工具中断带走窗口）。用户确认"画面完全没问题"，因此板子上 camera 一行加注：抓帧 + 目视都通过。
+
+## 11. 键盘背光改成自动（类似 macOS）
+
+`aurora-kbd-light.service` 本来就是"跟随环境光 + 30 秒无按键变暗"的守护进程（`enabled`、active），默认阈值在明亮房间里会判定为 0%，所以看起来"没亮"。
+
+加了 `/etc/default/aurora-kbd-light`（服务和 preset 都支持这个 EnvironmentFile）：
+
+```
+AURORA_KBD_LIGHT_ON_LUX=800      # 低于 800 lux 点亮
+AURORA_KBD_LIGHT_OFF_LUX=1500    # 高于 1500 lux 熄灭
+AURORA_KBD_LIGHT_FULL_LUX=50     # 低于 50 lux 全亮
+AURORA_KBD_LIGHT_MIN_PERCENT=5
+AURORA_KBD_LIGHT_MAX_PERCENT=100
+AURORA_KBD_LIGHT_IDLE_PERCENT=0  # 30 秒无按键降到的亮度
+AURORA_KBD_LIGHT_IDLE_SECONDS=30
+```
+
+重启服务后实测：`lux=205.9` → `brightness=132/255`（自动算出来的）。配置文件副本存在 `configs/aurora-kbd-light`。
