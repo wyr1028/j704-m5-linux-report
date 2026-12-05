@@ -25,6 +25,9 @@
 | `docs/upstream.md` | 已经提交到上游的 issue / 评论 / PR 清单 |
 | `evidence/NN-*/` | 原始输出，按子系统分目录 |
 | `scripts/collect.sh` | 一次性收集全部证据（只读） |
+| `scripts/portwatch.sh` | 三个 USB-C 口的插拔观测器 + `--summarise` 摘要 |
+| `scripts/40-usbmuxd-access.rules` | 让 usbmuxd 能打开 iPhone 设备的 udev 规则 |
+| `scripts/spk-accept-ranges-shim.py` | 绕过 Apple CDN 缺失 `Accept-Ranges` 的扬声器升级 shim |
 | `scripts/scrub.sh` | 发布前抹掉序列号/MAC/SSID/IP/UUID |
 
 ## 结论速览
