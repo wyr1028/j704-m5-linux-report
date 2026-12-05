@@ -63,4 +63,5 @@
 |---|---|
 | 证据脱敏 | `scripts/scrub.sh`：NVMe 序列号、MAC（Wi-Fi/蓝牙）、SSID、内网 IP、根分区 UUID 全部替换为占位符；复查 0 处残留 |
 | 建仓库 | `gh repo create j704-m5-linux-report --public`（本仓库） |
-| 报上游 | 只报有独立复现步骤、非重复的问题；每条都带本仓库的公开证据链接和完整版本号（见 `docs/status.md` 的 upstream 列） |
+| 报上游 | 先读 `agent-guidelines`（issue 结构、PR 结构、无工具/模型署名、不含序列号/ECID/校准数据），再搜重复：新开 1 个 issue（linux#4496）、在 4 个已有 issue 下补数据点、给 `hardware-validation` 提 1 个 PR（39 行 + `tester`）。清单见 `docs/upstream.md` |
+| 板子 PR 校验 | `python3 tools/hv check` → `ok`；提交信息带 `Signed-off-by`，正文按 What / Tested / Risk / Not yet + 折叠 Details/Evidence 写 |

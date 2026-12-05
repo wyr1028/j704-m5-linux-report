@@ -22,6 +22,7 @@
 | `docs/step-log.md` | 每一步做了什么、命令、结果（时间顺序） |
 | `docs/status.md` | 对照 `hardware-validation` 的 65 个功能行：结论 + 证据文件 + 上游 issue |
 | `findings/` | 每个有意义的发现单独一篇（含复现步骤和上游对应 issue） |
+| `docs/upstream.md` | 已经提交到上游的 issue / 评论 / PR 清单 |
 | `evidence/NN-*/` | 原始输出，按子系统分目录 |
 | `scripts/collect.sh` | 一次性收集全部证据（只读） |
 | `scripts/scrub.sh` | 发布前抹掉序列号/MAC/SSID/IP/UUID |
@@ -33,6 +34,12 @@
 **不行 / 未通**：Touch ID 与 SEP（M5 设备树里没有 SEP 节点，`aurora-touchid-setup` 直接 failed）、专用 AES 引擎（没有 `apple-aes` 驱动，走 ARM CE）、内置扬声器（`speakerguardd` 被 mask，内核锁着）、ProRes 编码（`prores_v4l2m2m` EINVAL）、TRIM（加密根分区没有 `allow_discards`）、6 GHz 频段未实测关联（phy 有 Band 4）、深度 idle（只有 WFI）、VRR 无法从 KWin 打开。
 
 **没条件测**：外接屏 / HDMI / MagSafe LED / SD 卡 / 高阻耳机 / 雷电扩展坞 / 睡眠唤醒 / 12MP Center Stage 全分辨率。
+
+## 上游提交
+
+- 新 issue：[linux#4496](https://github.com/aurora-silicon/linux/issues/4496)（Touch ID/SEP setup 不跳过）
+- 数据点评论：[#4107](https://github.com/aurora-silicon/linux/issues/4107#issuecomment-7437007115)（AES）、[#4094](https://github.com/aurora-silicon/linux/issues/4094#issuecomment-7437007470)（媒体引擎）、[#4110](https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7437007898)（AOP 传感器）、[#1633](https://github.com/aurora-silicon/linux/issues/1633#issuecomment-7437008316)（内屏模式）
+- 验证板 PR：[hardware-validation#6](https://github.com/aurora-silicon/hardware-validation/pull/6)（39 行 + 认领 board）
 
 ## 复现
 
