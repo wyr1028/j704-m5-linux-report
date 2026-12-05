@@ -1,0 +1,19 @@
+=== 三个 Type-C 口逐个插拔（监视器每秒采样）===
+口 ↔ 控制器: port0=40a280000.usb  port1=402280000.usb  port2=41a280000.usb
+p0/p1/p2 = 该控制器下注册的 xHCI 总线数（0 = 没有 host）
+
+19:42:53 → 19:43:19   p0=2 p1=0 p2=0   iphone_on=40a280000.usb   batt=Discharging
+19:43:20 → 19:43:21   p0=2 p1=0 p2=0   iphone_on=none   batt=Discharging
+19:43:22 → 19:43:27   p0=0 p1=0 p2=0   iphone_on=none   batt=Discharging
+19:43:28 → 19:43:53   p0=0 p1=2 p2=0   iphone_on=402280000.usb   batt=Discharging
+19:43:54 → 19:43:55   p0=0 p1=2 p2=0   iphone_on=none   batt=Discharging
+19:43:56 → 19:43:57   p0=0 p1=0 p2=0   iphone_on=none   batt=Discharging
+19:43:58 → 19:43:58   p0=0 p1=0 p2=2   iphone_on=none   batt=Discharging
+19:43:59 → 19:44:05   p0=0 p1=0 p2=2   iphone_on=41a280000.usb   batt=Discharging
+
+=== 结论 ===
+port0: ✅ host 注册 + 手机枚举（19:42:53 → 19:43:19）
+port1: ✅ host 注册 + 手机枚举（19:43:28 → 19:43:53）
+port2: ✅ host 注册 + 手机枚举（19:43:59 → 19:44:05）
+
+三次都显示 batt=Discharging（当时充电器没插，笔记本在给手机供电）。

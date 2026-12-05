@@ -39,7 +39,7 @@
 | 31 | SMC：传感器/风扇/电源键/合盖/RTC 唤醒 | ✅ | `09-smc-power/*` | — | 68 路温度、风扇 1 个（空闲 0 rpm）、power/lid 事件、macsmc-rtc 都绑定；**RTC 唤醒未单独验证** |
 | 32 | SMC 电池 + 充电 | ✅ | `09-smc-power/upower.txt` | — | 56% charging，61 循环，健康 96.3%；`charge_control_end_threshold` 存在（当前 100），`charge_behaviour` 支持 auto/inhibit-charge/force-discharge/auto-discharge |
 | 33 | MagSafe 3 + 指示灯 | ⬜ | `09-smc-power/power-meters.txt` | — | `macsmc-ac` online；灯的颜色要人眼确认 |
-| 34 | USB-C PD（各口充电/快充/供电） | ⚠️ | `07-wireless/usb-cec-typec.txt` | — | 3 个 Type-C 口都是 dual-role（host[/device]、source[/sink]），`tps6598x` 供电在线；**三个口都 `waiting_for_supplier`、没有 partner**，逐口快充未测 |
+| 34 | USB-C PD（各口充电/快充/供电） | ⚠️ | `07-wireless/usb-cec-typec.txt` | — | 3 个 Type-C 口都是 dual-role（host[/device]、source[/sink]），`tps6598x` 供电在线；**三个口都 `waiting_for_supplier`、没有 partner**，逐口快充未测。三个口都插过手机，都供电正常（笔记本给手机 −2.3…−2.8 A）；"每个口给笔记本充电"仍未测 |
 | 35 | 电源配置档 | ✅ | `09-smc-power/powerprofiles.txt` | — | performance / balanced / power-saver 三档，`platform_profile` 驱动 |
 | 36 | CPU 频率伸缩 | ✅ | `10-cpu/cpufreq.txt`, `cpufreq-load.txt` | — | policy0 = cpu 0,7,8,9（300–4608 MHz），policy1 = cpu 1–6（300–3048 MHz）；**满载实测两簇都爬到 4608000 / 3048000，空闲回落到 300000 / 1992000** |
 | 37 | CPU idle（深度 idle / 驻留） | ⚠️ | `10-cpu/cpuidle.txt` | — | 只有 state0/state1，**名字都是 `WFI`**，latency 1 µs —— 没有更深的簇级 idle 状态 |
@@ -58,7 +58,7 @@
 | 50 | JPEG 编解码（硬件） | ⚠️ | `12-codec/encode-extra.txt` | — | `apple-jpeg` 两个节点（video12/14），输出格式 NV12/NV16/NV24/GREY；`mjpeg_vaapi` 返回 ENOSYS，**没有成功跑通编码** |
 | 51 | ProRes 编解码（硬件） | ⚠️ | `12-codec/encode.txt` | [#4094](https://github.com/aurora-silicon/linux/issues/4094) | `apple-prores` / `apple-prores-decode` 节点存在；`prores_v4l2m2m` 用 `nv12` 与 `yuv422p10le` 都返回 `Invalid argument` |
 | 52 | 硬件 scaler / 色彩转换（M2M） | ✅ | `12-codec/decode-vp9-av1.txt` | — | AV1 解码时 libva 自己选中 `/dev/video16 [Apple scaler/CSC]` 做格式转换，说明 M2M 通路实际被用到 |
-| 53 | USB-C 数据 / USB4 / Thunderbolt | ✅ | `07-wireless/usb-with-phone.txt`, `usb-topology.txt` | — | 插上手机后 xHCI 注册：Bus 001 480M root hub + 手机 `05ac:12a8`（High Speed），Bus 002 10000M root hub。**没有 partner 时总线不出现是 host 按需注册**（原先误判为故障，已撤回 linux#4499）。USB4/TB 仍未测（无坞站）（信任后 `idevicepair validate` 成功、`ideviceinfo` 读到 iPhone 17 Pro / iOS 27.2、`ipheth` 建出 `enu1c4i2`） |
+| 53 | USB-C 数据 / USB4 / Thunderbolt | ✅ | `07-wireless/usb-with-phone.txt`, `usb-topology.txt` | — | 插上手机后 xHCI 注册：Bus 001 480M root hub + 手机 `05ac:12a8`（High Speed），Bus 002 10000M root hub。**没有 partner 时总线不出现是 host 按需注册**（原先误判为故障，已撤回 linux#4499）。USB4/TB 仍未测（无坞站）（信任后 `idevicepair validate` 成功、`ideviceinfo` 读到 iPhone 17 Pro / iOS 27.2、`ipheth` 建出 `enu1c4i2`）。**三个口逐个测过，都能注册 host 并枚举手机**（port0/1/2 → `40a280000`/`402280000`/`41a280000`.usb），换口后配对仍然有效 |
 | 54 | Thunderbolt PCIe 隧道（坞站/NVMe 盒） | ⬜ | — | — | 无硬件 |
 | 55 | Thunderbolt 隧道显示 | ⬜ | `07-wireless/usb-topology.txt` | — | 没有 `/sys/bus/thunderbolt`，没有 thunderbolt 模块；受 #4499 阻断 |
 | 56 | HDMI-CEC (`/dev/cec0`) | ⬜ | `07-wireless/usb-cec-typec.txt` | [#4117](https://github.com/aurora-silicon/linux/issues/4117) | 实测没有 `/dev/cec*`，但 #4117 的审计范围不含 J704，暂无覆盖本机的 tracker，所以上游板子上按“未测”记录，观测留在证据里 |

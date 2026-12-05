@@ -121,3 +121,24 @@ enu1c4i2  DOWN
 ### 证据
 
 - `evidence/07-wireless/phone-data-path.txt`（UDID 已替换为 `<UDID>`）
+
+## 三个 Type-C 口逐个测过：都能用
+
+每个口对应一个独立的 dwc3 控制器（从 `/sys/class/typec/port*/supplier:*usb*` 读出来的）：
+
+| 口 | 控制器 | 结果 |
+|---|---|---|
+| port0 | `40a280000.usb` | ✅ host 注册 + 手机枚举（19:42:53 → 19:43:19） |
+| port1 | `402280000.usb` | ✅ host 注册 + 手机枚举（19:43:28 → 19:43:53） |
+| port2 | `41a280000.usb` | ✅ host 注册 + 手机枚举（19:43:59 → 19:44:05，之后一直保持） |
+
+换口后配对不需要重做：在 port2 上 `idevicepair validate` 仍然 `SUCCESS`，`ideviceinfo` 照常读到机型与 iOS 版本。
+
+两次插拔之间的空档（19:43:22–19:43:27、19:43:56–19:43:57）三个控制器都是 `0` 条总线，说明 host 是真的随 partner 注册/注销，而不是缓存的。
+
+**注意**：这轮测试期间充电器没插，`macsmc-battery` 一直是 `Discharging`，也就是笔记本在给手机供电（−2.3 … −2.8 A）。"每个口能不能给笔记本充电"没有测。
+
+### 证据
+
+- `evidence/07-wireless/typec-three-ports.txt`（逐秒状态表与结论）
+- `evidence/07-wireless/phone-data-path.txt`（配对与 `ideviceinfo`）

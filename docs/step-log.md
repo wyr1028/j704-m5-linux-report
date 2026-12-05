@@ -177,3 +177,19 @@ sudo modprobe ipheth   -> 建出 enu1c4i2（DOWN，手机热点未开）
 ```
 
 没做：`ifuse` 文件浏览（缺 libfuse2）、`idevicescreenshot`（需 Developer Disk Image）、雷电坞站。
+
+### 10.2 三个 Type-C 口逐个验证
+
+口与控制器（`/sys/class/typec/port*/supplier:*usb*`）：port0→`40a280000.usb`、port1→`402280000.usb`、port2→`41a280000.usb`。
+
+用 `setsid` 起一个每秒采样的后台监视器（`/tmp/portwatch2.sh`，避免被工具中断杀掉）：
+
+```
+19:42:53→19:43:19  p0=2 p1=0 p2=0  iphone_on=40a280000.usb
+19:43:28→19:43:53  p0=0 p1=2 p2=0  iphone_on=402280000.usb
+19:43:59→19:44:05  p0=0 p1=0 p2=2  iphone_on=41a280000.usb
+```
+
+三个口全部通过；换口后 `idevicepair validate` 仍 SUCCESS。测试期间充电器没插，笔记本一直在给手机供电。
+
+注意点：这一轮 `port*/partner` 在 sysfs 里始终是空的（之前 19:38 出现过一次），所以判断"插在哪个口"可靠的办法是**看哪个控制器的 xHCI 注册了、手机挂在哪个控制器**，而不是看 partner 目录。
