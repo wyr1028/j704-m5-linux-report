@@ -1,0 +1,36 @@
+=== Touch ID / SEP 能否测试（2026-12-05T19:59:54+08:00）===
+$ ls -l /dev/sep*
+ls: cannot access '/dev/sep*': No such file or directory
+
+$ ls -d /sys/bus/platform/drivers/apple_sep /sys/bus/platform/devices/*sep*
+/sys/bus/platform/drivers/apple_sep
+(无 sep 平台设备)
+
+$ journalctl -k -b -o cat | grep -i "apple_sep"
+apple_sep: no platform profile for this SoC; the SEP stays disabled
+
+$ find /proc/device-tree -iname "*sep*"
+(空)
+
+$ fprintd-list wyr
+Impossible to get devices: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Could not activate remote peer 'net.reactivated.Fprint': unit failed
+
+$ lsmod | grep -i sep
+apple_sep             835584  0
+ecdh_generic           49152  3 bluetooth,apple_sep
+
+$ aurora-xart status
+Platform     Apple MacBook Pro (14-inch, M5, 2025) (apple,j704 apple,t8142)
+SEP profile  none: the driver does not bind on this Mac
+Driver       not running (module loaded, not bound)
+xART guard   level 0 (none), from the configuration (the driver is not reporting)
+Parameters   xart_guard=-1        default: the platform's level
+Keybag slot  none stored
+Guard list   none (the guard creates it when it first runs)
+
+note: The SEP driver has no profile for this Mac (unknown chip), so it does not
+  bind and Touch ID is unavailable.
+warning: apple_sep is loaded but not bound to the Secure Enclave (no diag
+  attributes).
+  -> Check `journalctl -b -k | grep apple_sep`.
+note: No identity keybag is stored yet: Touch ID is not set up.

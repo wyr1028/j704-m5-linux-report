@@ -32,7 +32,7 @@
 | 24 | Wi-Fi 6 GHz 频段 | ⚠️ | `07-wireless/bands-detail.txt` | [#4371](https://github.com/aurora-silicon/linux/issues/4371)（N1，不同芯片） | `iw phy` 有 **Band 4**（6105/6115 MHz 等）；手里没有 6 GHz AP，没做关联 |
 | 25 | Bluetooth | ⚠️ | `07-wireless/bt.txt` | — | `hci_bcm4377` powered，5 个已配对设备；**测试期间没有实际连接** |
 | 26 | Keyboard, trackpad, Force Touch | ⚠️ | `08-input/*` | — | MTP 4/4 绑定，键位/触摸板可用；但 `journalctl -p err` 有 `Libinput: Apple MTP multi-touch: kernel bug: Touch jump detected and discarded`（偶发跳点，见 `findings/06-touchpad-touch-jump.md`） |
-| 27 | Touch ID（内置） | ❌ | `14-sep-touchid/*` | [#4496](https://github.com/aurora-silicon/linux/issues/4496) | 无 `/dev/sep*`，设备树无 SEP 节点，`aurora-touchid-setup` 退出码 2（原来指向 J514s 的 #3698，评审要求换成覆盖本机的 tracker） |
+| 27 | Touch ID（内置） | ❌ | `14-sep-touchid/*` | [#4496](https://github.com/aurora-silicon/linux/issues/4496) | 无 `/dev/sep*`，设备树无 SEP 节点，内核 `apple_sep` 报 `no platform profile for this SoC; the SEP stays disabled`（模块加载但不绑定），`fprintd` 起不来，`aurora-touchid-setup` 退出码 2（原来指向 J514s 的 #3698，评审要求换成覆盖本机的 tracker） |
 | 28 | Touch ID（外接妙控键盘） | ⬜ | — | — | 无外接键盘 |
 | 29 | Touch ID 合盖禁用 | ⬜ | — | — | 依赖 27，未做 |
 | 30 | Secure Enclave（mailbox / secure storage / TRNG） | ❌ | `14-sep-touchid/sep-nodes.txt` | [#4496](https://github.com/aurora-silicon/linux/issues/4496) | M5 设备树里没有 SEP 节点，`aurora-diag` 标记 `SEP ... no SEP node in the device tree` |

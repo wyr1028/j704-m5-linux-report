@@ -227,3 +227,18 @@ AURORA_KBD_LIGHT_IDLE_SECONDS=30
 ```
 
 重启服务后实测：`lux=205.9` → `brightness=132/255`（自动算出来的）。配置文件副本存在 `configs/aurora-kbd-light`。
+
+### 10.5 Touch ID 可测性确认
+
+用户问能不能测 Touch ID。结论：**没有可测对象**。
+
+```
+ls /dev/sep*                                 → 不存在
+ls -d /sys/bus/platform/devices/*sep*        → 无
+journalctl -k | grep apple_sep               → "no platform profile for this SoC; the SEP stays disabled"
+lsmod | grep sep                             → apple_sep 已加载，但未绑定
+fprintd-list wyr                             → net.reactivated.Fprint unit failed
+aurora-xart status                           → "SEP profile none: the driver does not bind on this Mac"
+```
+
+即两个缺口：DT 无 SEP 节点 + 驱动无 T8142 的 platform profile。已在 linux#4496 补了这条评论。

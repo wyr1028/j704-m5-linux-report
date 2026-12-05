@@ -54,3 +54,30 @@ aurora-diag status | grep -i sep
 - `evidence/14-sep-touchid/dt-search.txt`
 
 （本仓库不包含 ECID、芯片 UID、序列号、校准字节或任何原始设备树内容。）
+
+## 更精确的原因（2026-12-05 19:59 补测）
+
+不只是"设备树里没有 SEP 节点"，**内核驱动本身也拒绝这颗 SoC**：
+
+```
+$ journalctl -k -b -o cat | grep -i apple_sep
+apple_sep: no platform profile for this SoC; the SEP stays disabled
+
+$ ls /sys/bus/platform/drivers/apple_sep     → 存在
+$ ls -d /sys/bus/platform/devices/*sep*      → 无
+$ lsmod | grep sep                           → apple_sep 835584 0
+
+$ aurora-xart status
+SEP profile  none: the driver does not bind on this Mac
+Driver       not running (module loaded, not bound)
+note: The SEP driver has no profile for this Mac (unknown chip), so it does not
+      bind and Touch ID is unavailable.
+```
+
+所以 T8142 上有**两个缺口**：设备树没有 SEP 节点，驱动也没有这颗芯片的 platform profile。`aurora-touchid-setup` 每次启动退出码 2 只是这两个缺口的表现。
+
+连带影响：`fprintd` 根本起不来（`Could not activate remote peer 'net.reactivated.Fprint': unit failed`），而它被 `pam_fprintd` 挂在 sudo/polkit 上，所以每次提权都在日志里留一行失败。
+
+**结论：Touch ID 现在没有可测的对象** —— 既没有设备节点，也没有绑定的驱动，`fprintd` 也拿不到 reader。
+
+证据：`evidence/14-sep-touchid/touchid-cannot-test.txt`
