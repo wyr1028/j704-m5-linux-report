@@ -118,3 +118,24 @@ PR_TITLE=... PR_BODY=... PR_CREATED=... PR_DRAFT=false bash /tmp/pr-text.sh
 因为别人在他的 issue / PR 下留言时 GitHub 会给他发邮件通知，等于"发邮件叫他"，而地址不外露。
 
 **决定：不公开邮箱。** 仓库正文、证据文件、issue、评论、PR 正文里都不出现任何邮箱地址（已用 `grep -rInE` 复查：仓库里只有 systemd unit 名比如 `dmodprobe@drm.service` 这类误匹配，没有真实地址；上游正文里 0 个）。
+
+## 9. 按评审机器人要求修 PR（同日）
+
+```
+# 1) 41 行的 kernel 字段换成 ALARM release 53 的 Linux pin（逐行 tools/hv set ... --kernel 1675a623...）
+python3 (遍历 status/j704.yml 重放 hv set)  -> rows 41 failed 0
+python3 tools/hv check                      -> ok
+git commit + git push -f fork j704-m5-validation
+
+# 2) 三行改判 partial，两行换 tracker，一行改 untested
+rows: gpu-rt-mesh/sme/mte -> partial；sep/touchid-internal -> linux#4496；hdmi-cec -> untested
+
+# 3) PR 正文去掉"英文由助手润色"那句致谢
+gh pr edit 6 --body-file pr-new.md
+PR_TITLE=... PR_BODY=... PR_CREATED=... bash /tmp/pr-text.sh
+# -> PR text follows https://github.com/aurora-silicon/agent-guidelines/blob/main/policy/pr-structure.md
+```
+
+结果：板上记录变成 `20 ✅ / 15 ⚠️ / 5 ❌ / 1 ⬜`，`tools/hv check` 与 `pr-text` 都通过，并在 PR 下回了一条说明。
+
+**冲突说明**：上游 `pre-pr-checklist` 把 no AI attribution 列为硬规则，所以 PR 正文里关于"英文由助手润色"的那句被要求删除；issue 和评论里的身份说明（不含工具名）保留。

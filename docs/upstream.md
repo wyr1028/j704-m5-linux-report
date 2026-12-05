@@ -42,7 +42,7 @@
 
 | 位置 | 内容 |
 |---|---|
-| [hardware-validation#6](https://github.com/aurora-silicon/hardware-validation/pull/6) | `j704: first validation pass on linux-aurora 7.3.0-1-53 / aura 1.0.0b19`：填 **41 行（22 ✅ / 13 ⚠️ / 6 ❌）**，并把 `boards.yml` 的 `tester` 设为 `wyr1028`。每行都带本仓库的公开证据链接、内核版本、aura 版本；`tools/hv check` 通过 |
+| [hardware-validation#6](https://github.com/aurora-silicon/hardware-validation/pull/6) | `j704: first validation pass on linux-aurora 7.3.0-1-53 / aura 1.0.0b19`：填 **41 行（20 ✅ / 15 ⚠️ / 5 ❌ / 1 ⬜）**，并把 `boards.yml` 的 `tester` 设为 `wyr1028`。每行都带本仓库的公开证据链接、内核版本、aura 版本；`tools/hv check` 通过 |
 
 ## 4. 有意没有提交的
 
@@ -52,3 +52,16 @@
 | `fstrim` 不支持 | dm-crypt 没开 `allow_discards` 是安装时的安全默认值，属于配置选择；已在 `findings/05` 记录 |
 | 仅"扩展暴露"的光追/mesh、仅"设备绑定"的 ANE | 已在板子 PR 里标 `partial` 并写明"未跑实际负载"，不单独开 issue |
 | Geekbench 6 分数 | Preview 版会强制上传公开成绩，本机没有代为决定；需要人自己跑 |
+
+## 5. 第一轮评审（`aurora-silicon-review`，REQUEST_CHANGES）与处理
+
+| 评审提出的阻塞项 | 处理 |
+|---|---|
+| 41 行的 `kernel` 字段是发行串 `7.3.0-1-53-ARCH`，不是能解析的 Linux commit | 全部改成 ALARM release 53 PKGBUILD 里的 pin `1675a62307d2a1033e06be35d8b2a97b06600701`；`Tested:` 行同时写明这个 pin 和本机 `linux-aurora 7.3.0.aurora1-53` 的构建时间戳 |
+| `gpu-rt-mesh`、`sme`、`mte` 只证明了扩展暴露 / CPU flags / 内核检测，不该记 working | 三行都改成 `partial`，观测值留在 note |
+| `sep`、`touchid-internal` 指向 J514s 的 #3698；`hdmi-cec` 指向不覆盖 J704 的审计 | 前两行改为指向 #4496（本机报告）；`hdmi-cec` 改为 `untested`，`/dev/cec*` 观测留在 note 与证据里 |
+| PR 正文有一句"编辑性致谢"（把英文归功于助手） | 删除该句。`pre-pr-checklist` 的硬规则是 no AI attribution：工具/模型/致谢不能出现在 PR 正文、issue 或评论里 |
+
+改完：`20 ✅ / 15 ⚠️ / 5 ❌ / 1 ⬜`，`tools/hv check` 通过，`pr-text.sh` 通过（输出 `PR text follows … policy/pr-structure.md`），并在 PR 下回了一条说明改动的评论：<https://github.com/aurora-silicon/hardware-validation/pull/6#issuecomment-7437296541>。
+
+**关于"声明英文由助手润色"这件事**：这与上游硬规则直接冲突。issue 和评论里的身份说明（大学生、自用、不懂内部实现）保留——那不含工具名，没有触发规则；但 PR 正文里"英文措辞用了助手"那句被评审明确要求删掉，已经删了。**所以现在的状态是：PR 正文不再提助手，issue/评论仍保留那句话。**

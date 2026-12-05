@@ -2,7 +2,7 @@
 
 图例：✅ 正常 · ⚠️ 部分/有缺口 · ❌ 不工作 · ⬜ 未测 · ➖ 本机无此硬件
 
-版本固定为：内核 `7.3.0-1-53-ARCH`（`linux-aurora 7.3.0.aurora1-53`）、aura `1.0.0b19`、U-Boot `2026.07-g0eb95ea82e8a`、stub `27.2`（`26B123`）、Mesa `26.3.0-devel git-d1c183b2c3`、`aurora-diag 0.5.0`。表中所有"证据"路径都相对于本仓库 `evidence/`。
+版本固定为：内核 `7.3.0-1-53-ARCH`（`linux-aurora 7.3.0.aurora1-53`，Linux pin `1675a62307d2a1033e06be35d8b2a97b06600701`，取自 ALARM release 53 的 PKGBUILD）、aura `1.0.0b19`、U-Boot `2026.07-g0eb95ea82e8a`、stub `27.2`（`26B123`）、Mesa `26.3.0-devel git-d1c183b2c3`、`aurora-diag 0.5.0`。表中所有"证据"路径都相对于本仓库 `evidence/`。
 
 | # | 功能行 | 状态 | 证据 | 上游 | 备注 |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@
 | 11 | HDMI 8K60 / 4K240 / VRR | ⬜ | — | — | 无条件 |
 | 12 | Audio over HDMI / DP（含多声道） | ⬜ | `05-audio/cards.txt` | — | `HDMI`、`USBC` 两个 DCP 音频卡已出现（card 8/9），无接收端 |
 | 13 | GPU full clocks + GL/Vulkan | ✅ | `04-gpu/*`, `15-bench/*` | — | Vulkan 1.4.363 Borealis（Honeykrisp 派生）、GL 4.6 core/compat、GLES 3.2；vkmark 16640 |
-| 14 | GPU 光追 + mesh shading | ✅ | `04-gpu/vulkan-ray-mesh.txt` | — | `VK_KHR_ray_query` rev 1、`VK_KHR_acceleration_structure` rev 13、`VK_EXT_mesh_shader` rev 1 都已公开；**只验证扩展暴露，没跑实际 payload** |
+| 14 | GPU 光追 + mesh shading | ⚠️ | `04-gpu/vulkan-ray-mesh.txt` | — | 扩展已公开（`VK_KHR_ray_query` rev 1、`VK_KHR_acceleration_structure` rev 13、`VK_EXT_mesh_shader` rev 1），但**只验证扩展暴露，没跑实际 payload**（上游评审据此要求记为部分） |
 | 15 | GPU Neural Accelerators（每核矩阵单元） | ⬜ | — | — | 没有可用的用户态负载 |
 | 16 | Speakers (speakerguardd v2) | ✅ | `05-audio/speakers-working.txt`, `speakers-investigate.txt` | [speakerguardd#新](https://github.com/aurora-silicon/speakerguardd/issues)（CDN 探测） | 出厂时 `speakerguardd` 被 gate 拦住（`/var/lib/aurora-speaker-upgrade/interface` 不是 `v2`），内核互锁锁住扬声器。用 `aurora-speaker-upgrade`（配一个只放宽 `Accept-Ranges` 探测的 shim）切到 v2 后：`speakerguardd-v2` running、`amps 1`、默认 sink `sgv2.voicing.j704`，**实测有声音** |
 | 17 | Headphone jack | ⬜ | `05-audio/diag-audio.txt` | — | 声卡与 `Headphone Switch` 控制存在，没插耳机 |
@@ -32,10 +32,10 @@
 | 24 | Wi-Fi 6 GHz 频段 | ⚠️ | `07-wireless/bands-detail.txt` | [#4371](https://github.com/aurora-silicon/linux/issues/4371)（N1，不同芯片） | `iw phy` 有 **Band 4**（6105/6115 MHz 等）；手里没有 6 GHz AP，没做关联 |
 | 25 | Bluetooth | ⚠️ | `07-wireless/bt.txt` | — | `hci_bcm4377` powered，5 个已配对设备；**测试期间没有实际连接** |
 | 26 | Keyboard, trackpad, Force Touch | ⚠️ | `08-input/*` | — | MTP 4/4 绑定，键位/触摸板可用；但 `journalctl -p err` 有 `Libinput: Apple MTP multi-touch: kernel bug: Touch jump detected and discarded`（偶发跳点，见 `findings/06-touchpad-touch-jump.md`） |
-| 27 | Touch ID（内置） | ❌ | `14-sep-touchid/*` | [#3698](https://github.com/aurora-silicon/linux/issues/3698)（同型问题，J514s） | 无 `/dev/sep*`，设备树无 SEP 节点，`aurora-touchid-setup` 退出码 2 |
+| 27 | Touch ID（内置） | ❌ | `14-sep-touchid/*` | [#4496](https://github.com/aurora-silicon/linux/issues/4496) | 无 `/dev/sep*`，设备树无 SEP 节点，`aurora-touchid-setup` 退出码 2（原来指向 J514s 的 #3698，评审要求换成覆盖本机的 tracker） |
 | 28 | Touch ID（外接妙控键盘） | ⬜ | — | — | 无外接键盘 |
 | 29 | Touch ID 合盖禁用 | ⬜ | — | — | 依赖 27，未做 |
-| 30 | Secure Enclave（mailbox / secure storage / TRNG） | ❌ | `14-sep-touchid/sep-nodes.txt` | [#3698](https://github.com/aurora-silicon/linux/issues/3698) | 同上：M5 设备树里没有 SEP 节点，`aurora-diag` 标记 `SEP ... no SEP node in the device tree` |
+| 30 | Secure Enclave（mailbox / secure storage / TRNG） | ❌ | `14-sep-touchid/sep-nodes.txt` | [#4496](https://github.com/aurora-silicon/linux/issues/4496) | M5 设备树里没有 SEP 节点，`aurora-diag` 标记 `SEP ... no SEP node in the device tree` |
 | 31 | SMC：传感器/风扇/电源键/合盖/RTC 唤醒 | ✅ | `09-smc-power/*` | — | 68 路温度、风扇 1 个（空闲 0 rpm）、power/lid 事件、macsmc-rtc 都绑定；**RTC 唤醒未单独验证** |
 | 32 | SMC 电池 + 充电 | ✅ | `09-smc-power/upower.txt` | — | 56% charging，61 循环，健康 96.3%；`charge_control_end_threshold` 存在（当前 100），`charge_behaviour` 支持 auto/inhibit-charge/force-discharge/auto-discharge |
 | 33 | MagSafe 3 + 指示灯 | ⬜ | `09-smc-power/power-meters.txt` | — | `macsmc-ac` online；灯的颜色要人眼确认 |
@@ -44,8 +44,8 @@
 | 36 | CPU 频率伸缩 | ✅ | `10-cpu/cpufreq.txt`, `cpufreq-load.txt` | — | policy0 = cpu 0,7,8,9（300–4608 MHz），policy1 = cpu 1–6（300–3048 MHz）；**满载实测两簇都爬到 4608000 / 3048000，空闲回落到 300000 / 1992000** |
 | 37 | CPU idle（深度 idle / 驻留） | ⚠️ | `10-cpu/cpuidle.txt` | — | 只有 state0/state1，**名字都是 `WFI`**，latency 1 µs —— 没有更深的簇级 idle 状态 |
 | 38 | CPU 性能计数器 | ✅ | `10-cpu/perf.txt`, `perf-all-cores.txt` | — | `apple_t8142_pmu`：**10 个核逐个都能读** cycles/instructions（cpu0 1.81M / cpu8 1.76M cycles @0.1s） |
-| 39 | Arm SME 矩阵单元 | ✅ | `10-cpu/sme-mte.txt` | — | `/proc/cpuinfo`：`sme sme2 sme2p1 smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16`；**没有实际跑 SME 代码** |
-| 40 | 内存标记（EMTE / MTE，M5+） | ✅ | `10-cpu/mte-support.txt` | — | 内核日志：`CPU features: detected: Memory Tagging Extension` + `Store Only MTE Tag Check` + `FAR on MTE Tag Check Fault`；保留 `mte-tag-storage`（1 GB nomap），`mte_allocate_tag_storage` 符号存在。**没有跑用户态 MTE 程序** |
+| 39 | Arm SME 矩阵单元 | ⚠️ | `10-cpu/sme-mte.txt` | — | `/proc/cpuinfo`：`sme sme2 sme2p1 smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16`；**只有 CPU flags，没有跑 SME 负载**（按评审记为部分） |
+| 40 | 内存标记（EMTE / MTE，M5+） | ⚠️ | `10-cpu/mte-support.txt` | — | 内核日志 `detected: Memory Tagging Extension` + `Store Only MTE Tag Check`，保留 1 GB `mte-tag-storage`，`mte_allocate_tag_storage` 符号存在；**只有检测与预留，没有跑 MTE 程序**（按评审记为部分） |
 | 41 | 睡眠 s2idle + 唤醒 | ⬜ | `09-smc-power/sleep-state.txt` | — | `mem_sleep` 只有 `s2idle`；本机只挂起过 0 次，没做受控测试 |
 | 42 | Deep sleep（SoC 断电）+ 唤醒 | ⬜ | `09-smc-power/sleep-state.txt` | [#4397](https://github.com/aurora-silicon/linux/issues/4397) | 同上，未测 |
 | 43 | 重启 / 关机 / watchdog | ⬜ | — | — | 没做受控重启实验 |
@@ -61,7 +61,7 @@
 | 53 | USB-C 数据 / USB4 / Thunderbolt | ❌ | `07-wireless/usb-topology.txt`, `usb-role-supplier.txt` | [#4499](https://github.com/aurora-silicon/linux/issues/4499) | **完全没有 USB 总线**：`lsusb` 空、`/sys/bus/usb/devices` 空、无 `/sys/class/usb_host`、无 `/sys/class/udc`；`dwc3_apple` 绑定 3 个控制器但 `usb-role-switch` 没有 role |
 | 54 | Thunderbolt PCIe 隧道（坞站/NVMe 盒） | ⬜ | — | — | 无硬件 |
 | 55 | Thunderbolt 隧道显示 | ⬜ | `07-wireless/usb-topology.txt` | — | 没有 `/sys/bus/thunderbolt`，没有 thunderbolt 模块；受 #4499 阻断 |
-| 56 | HDMI-CEC (`/dev/cec0`) | ❌ | `07-wireless/usb-cec-typec.txt` | [#4117](https://github.com/aurora-silicon/linux/issues/4117) | 没有 `/dev/cec*` |
+| 56 | HDMI-CEC (`/dev/cec0`) | ⬜ | `07-wireless/usb-cec-typec.txt` | [#4117](https://github.com/aurora-silicon/linux/issues/4117) | 实测没有 `/dev/cec*`，但 #4117 的审计范围不含 J704，暂无覆盖本机的 tracker，所以上游板子上按“未测”记录，观测留在证据里 |
 | 57 | SDXC 读卡器 | ⬜ | — | — | 无 SD 卡 |
 | 58 | AOP 传感器（环境光/色温/开合角/加速度/陀螺仪） | ⚠️ | `09-smc-power/diag-sensors.txt`, `01-machine/status.txt` | [#4110](https://github.com/aurora-silicon/linux/issues/4110) | 环境光 869 lux、色温 4017 K、开合角 117° 正常；**加速度计/陀螺仪设备树里没有节点**（内核有驱动） |
 | 59 | 键盘背光 | ✅ | `08-input/kbd-backlight-test.txt` | — | `/sys/class/leds/kbd_backlight`，max 255；0/128/255 写入生效 |
@@ -72,4 +72,4 @@
 | 64 | Geekbench 6 CPU | ⬜ | — | — | Preview 版会强制上传结果，本机没做（需要人决定是否公开分数） |
 | 65 | Geekbench 6 GPU（Vulkan/OpenCL） | ⬜ | — | — | 同上；OpenCL 需要 rusticl |
 
-统计：✅ 22 · ⚠️ 14 · ❌ 6 · ⬜ 23 · ➖ 0 （65 行）
+统计：✅ 20 · ⚠️ 15 · ❌ 5 · ⬜ 1（这是已进上游板子的 41 行；本文件列出全部 65 行待测清单）
