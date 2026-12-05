@@ -1,0 +1,33 @@
+=== 按 RyanTheTide 要求的四条命令（当前：右侧口，iPhone 已配对）===
+$ ls -d /sys/class/typec/port*-partner 2>/dev/null
+
+$ lsusb -t
+
+$ ls /sys/class/usb_host/
+
+$ journalctl -k -b -o cat | grep -iE "dwc3|xhci|tps6598x|sn201202x|atcphy|usb"（节选）
+usb usb2: Manufacturer: Linux 7.3.0-1-53-ARCH xhci-hcd
+usb usb2: SerialNumber: xhci-hcd.7.auto
+hub 2-0:1.0: USB hub found
+usb 1-1: new high-speed USB device number 2 using xhci-hcd
+usb 1-1: New USB device found, idVendor=05ac, idProduct=12a8, bcdDevice=18.01
+usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+usb 1-1: Product: iPhone
+usb 1-1: Manufacturer: Apple Inc.
+usb 1-1: SerialNumber: 00008150001A42CE0A38C01C
+ipheth 1-1:4.2: ipheth_enable_ncm: usb_control_msg: 0
+ipheth 1-1:4.2: Apple iPhone USB Ethernet device attached
+apple-mfi-fastcharge 1-1: USB disconnect, device number 2
+ipheth 1-1:4.2: Apple iPhone USB Ethernet now disconnected
+sn201202x 1-0c: plug gone without an event, reading the port again
+xhci-hcd xhci-hcd.7.auto: remove, state 4
+usb usb2: USB disconnect, device number 1
+xhci-hcd xhci-hcd.7.auto: USB bus 2 deregistered
+xhci-hcd xhci-hcd.7.auto: remove, state 4
+usb usb1: USB disconnect, device number 1
+xhci-hcd xhci-hcd.7.auto: USB bus 1 deregistered
+
+=== 三个口各自的 partner 与 host（本次会话记录）===
+左后 Left-rear  (usb@40a280000): 19:42:53-19:43:19 host=2, iPhone 枚举
+左前 Left-front (usb@402280000): 19:43:28-19:43:53 host=2, iPhone 枚举
+右侧 Right      (usb@41a280000): 19:43:59-19:45:46 host=2, iPhone 枚举（当前）

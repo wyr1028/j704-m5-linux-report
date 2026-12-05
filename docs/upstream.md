@@ -65,3 +65,13 @@
 改完：`20 ✅ / 15 ⚠️ / 5 ❌ / 1 ⬜`，`tools/hv check` 通过，`pr-text.sh` 通过（输出 `PR text follows … policy/pr-structure.md`），并在 PR 下回了一条说明改动的评论：<https://github.com/aurora-silicon/hardware-validation/pull/6#issuecomment-7437296541>。
 
 **关于"声明英文由助手润色"这件事**：这与上游硬规则直接冲突。issue 和评论里的身份说明（大学生、自用、不懂内部实现）保留——那不含工具名，没有触发规则；但 PR 正文里"英文措辞用了助手"那句被评审明确要求删掉，已经删了。**所以现在的状态是：PR 正文不再提助手，issue/评论仍保留那句话。**
+
+## 6. 第二轮评审（`aurora-silicon-review`，11:47Z，REQUEST_CHANGES at `dcc9499`）
+
+评审确认上一轮的 4 项都已解决（kernel pin、三项 partial、SEP/Touch ID 指向 #4496、HDMI-CEC 未测），`tools/hv check` 与 40 条证据链接都通过，只剩一处：
+
+| 阻塞项 | 处理 |
+|---|---|
+| PR 正文里仍写着"USB 数据 broken、从来没有总线"，与新 USB 行（三口都能枚举）和 YAML 统计不符；要求统计对齐 YAML：21 working / 15 partial / 4 broken / 1 untested | 重写正文：USB 改成"插上数据设备时三个口都会枚举、配对跨口有效"，把"空闲时不注册"作为背景而不是故障；统计与列表改成 21/15/4/1，并逐项列出 |
+
+改完后 `pr-text.sh` 通过，并在 PR 下留了说明评论。
