@@ -48,7 +48,13 @@ So: RTC alarm wake from deep suspend is verified on this tree; an MTP dock-chann
 ## Reproduce
 
 ```bash
-sudo /home/wyr/j704-work/rtc-wake-test.sh 15   # picks rtc0, logs before/after stats
+# pick the alarm-capable RTC (rtc0 here) and wake 15 s after suspending
+rtcwake -d rtc0 -m mem -s 15
+
+# before/after state that matters
+cat /sys/power/mem_sleep
+cat /sys/power/suspend_stats/success /sys/power/suspend_stats/fail
+dmesg | grep -E 'suspend entry|wake source|boot object|suspend exit'
 ```
 
-The log records the chosen RTC, `/sys/power/mem_sleep`, the sleep DT node, `suspend_stats` before and after, the battery, and the `apple-sleep` wake lines.
+Both runs in the table used exactly that command; the full logs are in this repository's `evidence/` tree.

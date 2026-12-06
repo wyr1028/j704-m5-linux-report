@@ -2,7 +2,7 @@
 
 ## 2026-12-06 更新：ff41 启动与触控板轻档
 
-以 `main ff4104ce635` 加 #3791 构建的 `7.3.0-j704-s2rtest`，配套同树 J704 DTB，经 Aura 一次性 stage2 启动成功。`/sys/power/mem_sleep` 显示 `s2idle [deep]`；MTP 键盘和触控板初始化完成，SEP 恢复已登记身份，未复现旧内核加 sleep DT 时的开机早期 MTP 崩溃。随后完成一次手动电源键唤醒的 deep sleep，成功计数 1、失败 0；RTC 闹钟唤醒尚未验证，详见 [14-ff41-deep-sleep-manual-wake.md](14-ff41-deep-sleep-manual-wake.md)。因此下文“带 sleep 节点就崩”仅适用于列出的较旧内核组合。
+以 `main ff4104ce635` 加 #3791 构建的 `7.3.0-j704-s2rtest`，配套同树 J704 DTB，经 Aura 一次性 stage2 启动成功。`/sys/power/mem_sleep` 显示 `s2idle [deep]`；MTP 键盘和触控板初始化完成，SEP 恢复已登记身份，未复现旧内核加 sleep DT 时的开机早期 MTP 崩溃。随后完成一次手动电源键唤醒的 deep sleep，成功计数 1、失败 0；详见 [14-ff41-deep-sleep-manual-wake.md](14-ff41-deep-sleep-manual-wake.md)。同一棵树再加上已合并的 #4365 PMU RTC 节点后，两次 `rtcwake -d rtc0 -m mem`（8 s / 15 s）**都在闹钟同一秒返回**（wake source `NUB.SPMI0.SW3`，`suspend_stats` 到 7/0），详见 [15-ff41-rtc-alarm-wake.md](15-ff41-rtc-alarm-wake.md)。因此下文“带 sleep 节点就崩”仅适用于列出的较旧内核组合。
 
 同一内核加上已合并的 #4549 两个 J704 DT 子节点（`actuator`、`tp-accel`）后，日志出现 `host-driven click feedback active`，`haptic_press=Y`。用户在默认 `haptic_click_level=medium` 时仍感到点击脆硬；运行时改为 `light` 后反馈“明显更柔和”。随后用官方 `7.3.0-1-53-ARCH` 内核、原版 DTB 只加这两个子节点（DTB +40 字节）、initramfs 中的 `options hid_magicmouse haptic_click_level=light` 做一次性启动：回读为 `light`、`haptic_press=Y`，驱动进入 host-driven 模式，无失败服务，用户确认喜欢这个手感。验证后该 DTB 已安装为默认 stage2，并保留原镜像备份。下一次普通重启的持久性尚待再次读回。
 
@@ -90,7 +90,7 @@ crw------- 1 root root 10, 261 Dec  5 23:59 /dev/sep-bio
 - 试引导镜像：`/boot/efi/m1n1/*.bin`（原版备份 `boot.bin.pre-sep-*`、`boot-ctxr.bin.pre-sep-*`）
 - 菜单：`/boot/efi/limine.conf`（备份 `limine.conf.pre-j704deep*`）
 - 自建内核：`/boot/vmlinuz-j704deep`、`/boot/initramfs-j704deep.img`、`/usr/lib/modules/7.3.0-1-53-j704deep/`
-- 本地内核源码树：`~/j704-work/pin`（pin `1675a62` + #3736 + #3791）
+- 本地内核源码树：pin `1675a62` 加 #3736 与 #3791 的本地构建（不随仓库分发）
 
 想再复测 SEP：把 SEP-only 的 stage2 复制成 `m1n1/boot-ctxr.bin.next`，并把 `aura-try` 写成 `armed\nm1n1/boot-ctxr.bin.next\n`；启动成功后 `aurora-stage2-commit` 会把它转正（需要 `.next.json` 收据，正规生成方式是 `DTBS=<含改后 dtb 的目录> update-m1n1`）。
 
