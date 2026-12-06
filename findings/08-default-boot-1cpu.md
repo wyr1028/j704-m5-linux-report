@@ -1,6 +1,6 @@
 # 默认引导路径起不来：安装器默认入口只起 1 个 CPU、greeter 黑屏
 
-**状态**：❌ 默认路径不可用（本机靠手工 UKI 绕开）
+**后续结果（2026-12-06）**：`aurora-boot 20261018-29` 已自动生成 `protocol: efi` 的 UKI 默认入口，本机已通过该官方 UKI 启动，10 个 CPU 在线。菜单更新问题已解决；[验证回执](https://github.com/aurora-silicon/alarm-aurora/issues/551#issuecomment-7451137236)。下面保留修复前的复现过程，不能再据此判定当前默认 UKI 路径不可用。旧 `protocol: linux` 条目作为回退保留，其旧失败证据不等于默认 UKI 仍失败。
 
 ## 现象
 
@@ -30,7 +30,7 @@ journalctl -k | grep -iE 'does not fit window|keeping the secondary CPUs offline
 
 ## 说明
 
-这一行在板子上应该记为 **broken**（默认安装路径不可用），而不是"能用"。当前"能用"依赖用户自己做的引导变通。
+修复前应记录为 broken，因为当时依赖手工 UKI 变通。`aurora-boot -29` 的生成器修复及后续官方 UKI 启动回执取代这个旧状态；实时支持状态以硬件验证板为准。
 
 ## 相关上游 issue
 

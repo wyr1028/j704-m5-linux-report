@@ -2,6 +2,8 @@
 
 图例：✅ 正常 · ⚠️ 部分/有缺口 · ❌ 不工作 · ⬜ 未测 · ➖ 本机无此硬件
 
+这是按日期和内核组合保留的验证记录，不是实时支持承诺。最新硬件行见 [上游验证板](https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md)；后续启动修复、匹配树的 RTC 唤醒和外屏 trace 见仓库首页的证据更新。
+
 版本固定为：内核 `7.3.0-1-53-ARCH`（`linux-aurora 7.3.0.aurora1-53`，Linux pin `1675a62307d2a1033e06be35d8b2a97b06600701`，取自 ALARM release 53 的 PKGBUILD）、aura `1.0.0b19`、U-Boot `2026.07-g0eb95ea82e8a`、stub `27.2`（`26B123`）、Mesa `26.3.0-devel git-d1c183b2c3`、`aurora-diag 0.5.0`。表中所有"证据"路径都相对于本仓库 `evidence/`。
 
 | # | 功能行 | 状态 | 证据 | 上游 | 备注 |
@@ -47,10 +49,10 @@
 | 39 | Arm SME 矩阵单元 | ⚠️ | `10-cpu/sme-mte.txt` | — | `/proc/cpuinfo`：`sme sme2 sme2p1 smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16`；**只有 CPU flags，没有跑 SME 负载**（按评审记为部分） |
 | 40 | 内存标记（EMTE / MTE，M5+） | ⚠️ | `10-cpu/mte-support.txt` | — | 内核日志 `detected: Memory Tagging Extension` + `Store Only MTE Tag Check`，保留 1 GB `mte-tag-storage`，`mte_allocate_tag_storage` 符号存在；**只有检测与预留，没有跑 MTE 程序**（按评审记为部分） |
 | 41 | 睡眠 s2idle + 唤醒 | ⚠️ | `09-smc-power/sleep-state.txt`, `findings/13` | [linux#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7440991876) | `mem_sleep` 只有 `s2idle`。原版 DT 下完成过一次 s2idle 周期；但在带 SEP 节点的 DT 上，s2idle 挂起会让 `apple_pmp` 协处理器崩溃（`apple_pmp 380500000.pmp: RTKit: co-processor has crashed`），之后触控板失去震动咔哒手感直到重启 |
-| 42 | Deep sleep（SoC 断电）+ 唤醒 | ⚠️ | `findings/15-ff41-rtc-alarm-wake.md` | [linux#4531](https://github.com/aurora-silicon/linux/issues/4531), [#3791](https://github.com/aurora-silicon/linux/pull/3791), [#4365](https://github.com/aurora-silicon/linux/pull/4365) | **发布包仍不可用**：release DTB 没有 sleep 节点，`mem_sleep` 只有 `s2idle`。用 `main ff4104ce635` + #3791（并加上已合并的 #4365 PMU RTC 节点）构建的本地内核已完成 7 次 deep 挂起/恢复：1 次电源键唤醒、2 次 RTC 闹钟唤醒（8 s / 15 s，均在闹钟同一秒返回，`NUB.SPMI0.SW3`，`suspend_stats` 7/0）；无 PMP/MTP 崩溃。触控板在使用时出现过 `MTP.DOCK.CHANNELS.AP0.IRQ` 提前唤醒 |
+| 42 | Deep sleep（SoC 断电）+ 唤醒 | ⚠️ | `findings/15-ff41-rtc-alarm-wake.md` | [linux#4531](https://github.com/aurora-silicon/linux/issues/4531), [#3791](https://github.com/aurora-silicon/linux/pull/3791), [#4365](https://github.com/aurora-silicon/linux/pull/4365) | **发布包仍不可用**：release DTB 没有 sleep 节点，`mem_sleep` 只有 `s2idle`。用 `main ff4104ce635` + #3791（并加上已合并的 #4365 PMU RTC 节点）构建的本地内核记录了深睡恢复；明确验证的回合包含 1 次电源键唤醒和 2 次 RTC 闹钟唤醒（8 s / 15 s，均在闹钟同一秒返回，`NUB.SPMI0.SW3`，两次闹钟回合将 `suspend_stats` 从 5/0 推进至 6/0、7/0，起始累计数包含同一启动内较早回合）；无 PMP/MTP 崩溃。触控板在使用时出现过 `MTP.DOCK.CHANNELS.AP0.IRQ` 提前唤醒 |
 | 43 | 重启 / 关机 / watchdog | ⬜ | — | — | 没做受控重启实验 |
 | 44 | Boot NVRAM 启动盘选择 | ⬜ | — | — | 未测试（涉及 NVRAM，谨慎） |
-| 45 | NVMe（吞吐 / TRIM / 睡眠后 flush） | ⚠️ | `11-storage/*` | — | 原 fio 输出保留，缺少缓存及数据可压缩性的对照，盘速待核实；**`fstrim` 失败**：加密层没开 `allow_discards`，`dm-0 discard_max_bytes=0`（下层 nvme 支持）。睡眠后 flush 未测 |
+| 45 | NVMe（吞吐 / TRIM / 睡眠后 flush） | ⚠️ | `11-storage/*` | — | 原 fio 目标为 `/tmp/fio-test`，本机 `/tmp` 是 tmpfs，不能证明 NVMe 盘速；原始输出保留，实际磁盘吞吐未测；**`fstrim` 失败**：加密层没开 `allow_discards`，`dm-0 discard_max_bytes=0`（下层 nvme 支持）。睡眠后 flush 未测 |
 | 46 | Neural Engine | ⚠️ | `12-codec/ane-usability.txt`, `ane.txt` | — | 内核侧就绪（`/dev/accel/accel0`、`ane_t6021` 绑定、`apple,t8142-ane` DT `okay`、ANE 固件内存与 3 个 DART 已建）；**用户态没有 t8142 驱动**：`omarchy-ane-smoke` → `no omarchy-ane driver for this chip`，`generation`/`firmware_version` 为 null，`jobs 0`。设备是 `root:accel 0660`，用户不在 `accel` 组 |
 | 47 | 视频解码（AVD：H264/HEVC/VP9） | ✅ | `12-codec/decode-vaapi.txt`, `decode-vp9-av1.txt` | — | H264、VP9 都走 `decoding ... via /dev/video15 [avd]` |
 | 48 | AV1 硬件解码 | ✅ | `12-codec/decode-vp9-av1.txt` | — | `decoding av1 via /dev/video15 [avd]`，用 libaom 生成的 640x360 码流解成功 |

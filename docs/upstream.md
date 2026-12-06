@@ -186,3 +186,12 @@ rjianwei 在 [#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomm
 
 `asahi-scripts` 仓库里到 `20261023-13`，而 #563 的修复在 **`-14`**（Ryan 的原话），所以那条还得等。
 
+
+## 15. 2026-12-06 后续回执
+
+- 硬件验证 [PR #10](https://github.com/aurora-silicon/hardware-validation/pull/10) 已合并 RTC 闹钟唤醒证据；网站 [PR #71](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/71) 已合并且主分支部署成功。
+- 新建 [linux#4774](https://github.com/aurora-silicon/linux/issues/4774)：Type-C→DisplayPort 在 120/144Hz 模式下拖动卡顿，附 [945c80b 的 DCP/GPU trace](https://github.com/wyr1028/j704-m5-linux-report/tree/945c80b/evidence/display-20261206)。根因尚未证明，HDMI 未测。
+- 网站 [PR #74](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/74) 在 `4345a6b` 修正 ProRes/JPEG/ANE 的 partial 状态，并补外屏与匹配树深睡证据。
+- 硬件验证 [PR #11](https://github.com/aurora-silicon/hardware-validation/pull/11) 在 `c6f0e0b` 增加外屏 partial 行、RTC 证据链接及累计计数说明。
+- [linux#4223 的新基线评论](https://github.com/aurora-silicon/linux/pull/4223#issuecomment-7455682987)：本机官方内核 10 个逻辑 CPU 全报 capacity 1024、cluster_id -1；这是未打补丁的基线，不是 PR head 通过结果。
+- 在线签名仓库已发布 `asahi-scripts 20261023-15`；包内引导代码对应 198 个隔离回归测试通过，最新源码对应 199 个通过。本机仍为 `-12`，本轮未安装、更新 ESP 或重启。[证据](../evidence/followup-20261206/README.txt)。此前“仓库还只有 -13”只描述当时快照。

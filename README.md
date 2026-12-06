@@ -30,15 +30,15 @@
 | `scripts/spk-accept-ranges-shim.py` | 绕过 Apple CDN 缺失 `Accept-Ranges` 的扬声器升级 shim |
 | `scripts/j704-scrub.sh` | 脱敏文本证据，图片和二进制文件需单独检查 |
 
-## 结论速览
+## 证据更新
 
-**已实测可用**。手工 UKI 启动 KDE 和全部 10 个 CPU 核心，内屏可切换刷新率。OpenGL 4.6 和 Vulkan 1.4 均识别 Apple M5，Wayland vkmark 得分 16640。内置扬声器在 speakerguardd-v2 升级及自检后有声，三个 USB-C 口插入数据设备时都能枚举。
+本仓库保留不同时期、不同内核/设备树组合的试验记录。旧失败记录不是当前系统的完整状态；实时支持数据见 [Aurora 硬件验证板](https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j704.md)和网站支持数据。
 
-**已知故障**。默认 Limine 直接引导只启用一个 CPU，菜单在刷新 initramfs 时还能覆盖手工 UKI 入口。当前内核无法使用 Touch ID 或 SEP，专用 AES 引擎也未绑定。
-
-**部分验证**。HDR、VRR、SME、MTE 和光追/网格着色有对应的能力或检测记录。硬件 ProRes 编码仍报错，当前加密根分区不开放 TRIM。键盘和触控板能操作，触控板偶有输入跳变。
-
-**仍待验证**。外接屏、HDMI-CEC、MagSafe LED、SD、USB4/雷电链路和休眠唤醒。完整清单见 [硬件状态](docs/status.md)。
+- `aurora-boot -29` 自动生成官方 UKI 默认入口后的回执，见 [启动问题历史](findings/08-default-boot-1cpu.md)。
+- 匹配 ff41 内核/DTB 的电源键与 RTC 闹钟深睡唤醒证据，见 [手动唤醒](findings/14-ff41-deep-sleep-manual-wake.md)和 [RTC 闹钟](findings/15-ff41-rtc-alarm-wake.md)；不能据此声称原发布 DTB 已支持 deep。
+- USB-C→DisplayPort 窗口拖动卡顿的 DCP/GPU 跟踪，见 [trace 说明](evidence/display-20261206/README.txt)和 [linux#4774](https://github.com/aurora-silicon/linux/issues/4774)。
+- CPU 拓扑基线、已发布引导脚本包与最新源码的隔离回归测试，见 [后续证据](evidence/followup-20261206/README.txt)。
+- 原 fio 使用 `/tmp/fio-test`，不能证明 NVMe 速度；见 [更正说明](findings/05-nvme-trim.md)。
 
 ## 上游提交
 
