@@ -1,0 +1,72 @@
+[
+  {
+    "cpu": "cpu0",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "0",
+    "max_khz": "4608000"
+  },
+  {
+    "cpu": "cpu1",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "1",
+    "max_khz": "3048000"
+  },
+  {
+    "cpu": "cpu2",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "2",
+    "max_khz": "3048000"
+  },
+  {
+    "cpu": "cpu3",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "3",
+    "max_khz": "3048000"
+  },
+  {
+    "cpu": "cpu4",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "4",
+    "max_khz": "3048000"
+  },
+  {
+    "cpu": "cpu5",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "5",
+    "max_khz": "3048000"
+  },
+  {
+    "cpu": "cpu6",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "6",
+    "max_khz": "3048000"
+  },
+  {
+    "cpu": "cpu7",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "7",
+    "max_khz": "4608000"
+  },
+  {
+    "cpu": "cpu8",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "8",
+    "max_khz": "4608000"
+  },
+  {
+    "cpu": "cpu9",
+    "capacity": "1024",
+    "cluster_id": "-1",
+    "core_id": "9",
+    "max_khz": "4608000"
+  }
+]
