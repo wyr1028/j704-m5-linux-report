@@ -1,0 +1,64 @@
+# J704 GPU: Vulkan, EGL and the 120 Hz mode (2026-12-06)
+
+host: MacBook Pro 14-inch M5 (J704, T8142); kernel 7.3.0-j704-s2rtest (main ff4104ce635 + #3791); Mesa aurora 26.3.0-devel (git-d1c183b2c3)
+
+## vulkaninfo --summary
+```
+Devices:
+========
+GPU0:
+	apiVersion         = 1.4.363
+	driverVersion      = 26.2.99
+	vendorID           = 0x10005
+	deviceID           = 0x8142
+	deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+	deviceName         = Apple M5 (G17G C0)
+	driverID           = UNKNOWN_VkDriverId_value35
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-d1c183b2c3), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+	deviceUUID         = 8083e554-396c-214a-a494-a04529390c14
+	driverUUID         = 96b3df5f-032b-d035-b31c-38c814e10093
+```
+
+## eglinfo -B (GBM platform)
+```
+GBM platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: Apple M5 (G17G C0)
+OpenGL core profile version: 4.6 (Core Profile) Mesa 26.3.0-devel (git-d1c183b2c3)
+OpenGL core profile shading language version: 4.60
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: Apple M5 (G17G C0)
+OpenGL compatibility profile version: 4.6 (Compatibility Profile) Mesa 26.3.0-devel (git-d1c183b2c3)
+OpenGL compatibility profile shading language version: 4.60
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: Apple M5 (G17G C0)
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 26.3.0-devel (git-d1c183b2c3)
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+```
+
+## kscreen-doctor -o (active mode)
+```
+Output: 1 eDP-1 b23bf033-0928-4d66-b2e6-c0cf7ae5b83c
+	enabled
+	connected
+	priority 1
+	Panel
+	replication source:0
+	Modes:  1:3024x1964@120.00*!  2:3024x1964@60.00  3:3024x1964@59.94  4:3024x1964@50.00  5:3024x1964@48.00  6:3024x1964@47.95 
+	Custom modes: None
+	Geometry: 0,0 1512x982
+	Scale: 2
+	Rotation: 1
+	Overscan: 0
+	Vrr: Never
+	RgbRange: unknown
+	HDR: disabled
+	Wide Color Gamut: disabled
+```
