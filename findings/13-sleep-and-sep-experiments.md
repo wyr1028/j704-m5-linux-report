@@ -87,3 +87,36 @@ crw------- 1 root root 10, 261 Dec  5 23:59 /dev/sep-bio
 - 本地内核源码树：`~/j704-work/pin`（pin `1675a62` + #3736 + #3791）
 
 想再复测 SEP：把 SEP-only 的 stage2 复制成 `m1n1/boot-ctxr.bin.next`，并把 `aura-try` 写成 `armed\nm1n1/boot-ctxr.bin.next\n`；启动成功后 `aurora-stage2-commit` 会把它转正（需要 `.next.json` 收据，正规生成方式是 `DTBS=<含改后 dtb 的目录> update-m1n1`）。
+
+## 补记（12-06 上午）：actuator 节点、压力数据与固件状态
+
+**#4549 的 actuator 节点会切换驱动模式。** 用 release DTB（pin `1675a62`）+ **只加** #4549 的 `actuator { };` 与 `tp-accel { };`（`mtp_hid` 下，总共只多 40 字节，reserved-memory 不变）：
+
+```
+magicmouse 0019:05AC:0359.0002: initialised MTP haptics
+magicmouse 0019:05AC:0359.0002: host-driven click feedback active
+```
+
+并且 `haptic_press` 由驱动自动置为 `Y`（没有该节点时它一直是 `N`，手写也会被复位，所有主机侧参数被忽略）。这就是"调参数没反应"的原因。
+
+**按压压力实测**（`evtest`，必须在文本 VT 上跑：桌面下 KWin 独占 evdev）：
+
+| 项目 | 值 |
+|---|---|
+| 触发 `BTN_LEFT` 时的 `ABS_MT_PRESSURE` | 138 / 127 / 125 |
+| `ABS_MT_PRESSURE` 总体 | n=271，中位数 261，最大 476（刻意重按；deep 阈值 500） |
+| 触发点击时的 `ABS_MT_TOUCH_MAJOR` | 484 / 518 / 510（×2 = 968/1036/1020，均低于 palm 过滤的 1600） |
+| `ABS_MT_TOUCH_MAJOR` 总体 | n=449，最大 630（×2 = 1260） |
+
+结论：点击在**低压力**就触发、接触面积也远低于 palm 过滤阈值，所以那几天的"硬/响"不是阈值或过滤造成。
+
+**"硬 + 响"是固件状态，不是 DT。** 该状态扛过多次重启；只有在**整夜关机**（期间机器一直在 macOS）之后才消失，之后 Linux 下与 macOS 手感一致。
+
+**Aura 侧的一条重要事实**：`aura/src/kboot.c` 的 `dt_set_t8142_sleep_apcie()` 只有在 **DTB 里已有 `sleep-controller` 且带 `apple,apcie`** 时才发布 APCIe / 收音机端口的表；否则打印 `deep sleep stays refused`。所以 boot 链不是我们 deep 试验的阻碍，问题在"内核 + DT"组合。
+
+**这一轮新增的上游动作：**
+
+- [hardware-validation#9](https://github.com/aurora-silicon/hardware-validation/pull/9)：把 `s2idle` 记为 ⚠️ partial、`deep-sleep` 记为 ❌ broken（附证据与 tracker）
+- [aurora-silicon.github.io#71](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/71)：J704 站点数据 PR，`build`/`pr-text` 已过，等 review（已留言问是否还需要调整）
+- [linux#4560 评论](https://github.com/aurora-silicon/linux/issues/4560#issuecomment-7449098416)：把 #4549 的效果、`host-driven click feedback active` 与参数回读报了上去
+
