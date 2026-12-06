@@ -2,7 +2,7 @@
 
 ## 2026-12-06 更新：ff41 启动与触控板轻档
 
-以 `main ff4104ce635` 加 #3791 构建的 `7.3.0-j704-s2rtest`，配套同树 J704 DTB，经 Aura 一次性 stage2 启动成功。`/sys/power/mem_sleep` 显示 `s2idle [deep]`；MTP 键盘和触控板初始化完成，SEP 恢复已登记身份，未复现旧内核加 sleep DT 时的开机早期 MTP 崩溃。这只验证了启动，**尚未验证 deep sleep 挂起与唤醒**。因此下文“带 sleep 节点就崩”仅适用于列出的较旧内核组合。
+以 `main ff4104ce635` 加 #3791 构建的 `7.3.0-j704-s2rtest`，配套同树 J704 DTB，经 Aura 一次性 stage2 启动成功。`/sys/power/mem_sleep` 显示 `s2idle [deep]`；MTP 键盘和触控板初始化完成，SEP 恢复已登记身份，未复现旧内核加 sleep DT 时的开机早期 MTP 崩溃。随后完成一次手动电源键唤醒的 deep sleep，成功计数 1、失败 0；RTC 闹钟唤醒尚未验证，详见 [14-ff41-deep-sleep-manual-wake.md](14-ff41-deep-sleep-manual-wake.md)。因此下文“带 sleep 节点就崩”仅适用于列出的较旧内核组合。
 
 同一内核加上已合并的 #4549 两个 J704 DT 子节点（`actuator`、`tp-accel`）后，日志出现 `host-driven click feedback active`，`haptic_press=Y`。用户在默认 `haptic_click_level=medium` 时仍感到点击脆硬；运行时改为 `light` 后反馈“明显更柔和”。随后用官方 `7.3.0-1-53-ARCH` 内核、原版 DTB 只加这两个子节点（DTB +40 字节）、initramfs 中的 `options hid_magicmouse haptic_click_level=light` 做一次性启动：回读为 `light`、`haptic_press=Y`，驱动进入 host-driven 模式，无失败服务，用户确认喜欢这个手感。验证后该 DTB 已安装为默认 stage2，并保留原镜像备份。下一次普通重启的持久性尚待再次读回。
 
