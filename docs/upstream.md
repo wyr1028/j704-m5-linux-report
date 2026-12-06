@@ -175,3 +175,14 @@ rjianwei 在 [#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomm
 - #4549（MTP actuator / tp-accel）已合并 → 下一个内核包会自带 `host-driven click feedback active`
 - hv#9（我们的 s2idle / deep-sleep 两行）open 等 review；站点数据 PR #71 `blocked` 等 review
 
+## 14. #551 菜单问题已在 `aurora-boot 20261018-29` 修复（12-06 12:00Z 验证）
+
+仓库今天把 `aurora-boot` 从 `-26` 更新到 **`-29`**（本机已 `pacman -S aurora-boot`），`mkinitcpio` 触发的 `aurora-limine-update` 现在会：
+
+- 为每个内核生成 `ESP/Aurora/limine/<pkgbase>/linux.efi`（本机 62,804,992 B，段齐全 `.osrel/.uname/.cmdline/.linux/.initrd`）
+- 在 `limine.conf` 里把 `protocol: efi` 的 UKI 条目放在**第一项**（`default_entry: 1`），`protocol: linux` 条目保留为回退
+
+所以 20:06 那个手搓 UKI（`j704new.efi`）不再需要了。已把 before/after 菜单、UKI 段、以及两条注意点（`GRUB_TIMEOUT=1` 只有 1 秒选择时间；旧的手搓 UKI 占 63 MB 无人清理）发到 [#551](https://github.com/aurora-silicon/alarm-aurora/issues/551#issuecomment-7451137236)。
+
+`asahi-scripts` 仓库里到 `20261023-13`，而 #563 的修复在 **`-14`**（Ryan 的原话），所以那条还得等。
+
