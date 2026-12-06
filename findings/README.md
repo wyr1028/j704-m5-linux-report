@@ -16,3 +16,5 @@
 | [12-ane-not-usable.md](12-ane-not-usable.md) | ANE：内核侧就绪，用户态没有 t8142 驱动 → 现在用不了 | ⚠️ | omarchy-ane#304 |
 | [06-camera-verified.md](06-camera-verified.md) | 摄像头抓帧 + 实时预览都正常（用户目视确认）；指示灯与 Center Stage 未验证 | ✅ | linux#4111, #4398 |
 | [13-sleep-and-sep-experiments.md](13-sleep-and-sep-experiments.md) | 睡眠/SEP 试验：sleep 节点一挂 MTP 就崩（有无 #3736 都一样）；仅 SEP 节点可用，但 s2idle 挂起会崩 `apple_pmp` | ❌ / ⚠️ | [linux#3791](https://github.com/aurora-silicon/linux/pull/3791), [linux#4531](https://github.com/aurora-silicon/linux/issues/4531) |
+| [14-ff41-deep-sleep-manual-wake.md](14-ff41-deep-sleep-manual-wake.md) | ff41 + #3791：deep 挂起/恢复成功一次，电源键唤醒（`SMC.OutboxNotEmpty`）；当时无可用 RTC 闹钟 | ✅ | linux#3791 |
+| [15-ff41-rtc-alarm-wake.md](15-ff41-rtc-alarm-wake.md) | 加上已合并的 #4365 PMU RTC 后：8 s / 15 s RTC 闹钟唤醒均在闹钟同一秒返回，`NUB.SPMI0.SW3`；触控板活动时会被 `MTP.DOCK.CHANNELS.AP0.IRQ` 抢醒 | ✅ | linux#3791, linux#4365 |
