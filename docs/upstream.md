@@ -157,3 +157,21 @@
 
 关于 `alarm-aurora#551`（菜单被重写）：维护者已给出完整诊断（`20261018-26` 缺 #539，`-29` 修好；本机仓库仍是 `-26`），**没有再补评论**，避免重复噪音。
 
+## 13. rjianwei 给出的通过配置 + 我们下一步（12-06 11:23Z）
+
+rjianwei 在 [#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7450893257) 回答了他的 J704 通过时的确切配置：
+
+- **stage 2**：Aura ESP Stage 2 **`1.0.0b17-g378497cf`**（标准 ESP stage2，把 ADT 发布的属性递进内核 DTB；不是 m1n1/`dtb=` 直启）
+- **内核 + DTB**：一起从 `main ff4104ce635` + `cb2cb83078a7` 构建（`7.3.0-j704-s2r+`），不是把 DT 嫁接到 `1675a623`（-53）
+- **#1847**：当时不需要它的 `mcc`/`actuator` 节点；只需要本 PR 的 `ps_pmp/apple,always-on` 与 `smc/apple,sleep-late-notice`
+
+也就是说，和我们复现结果相比只有两处差异：**stage2 b17 vs b19**、**内核 `1675a623` vs `ff4104ce635`**。
+
+我们的回复（[#3791 comment](https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7451116155)）：用 **b19 stage2 + `ff4104ce635` 内核/DTB** 做一次能区分两个变量的试引导，并问 b17 的 stage2 是否还能拿到。
+
+另外这期间上游状态变化：
+
+- **#4365（PMU RTC 唤醒）已合并** → deep sleep 的两半里，只剩 #3791 没合
+- #4549（MTP actuator / tp-accel）已合并 → 下一个内核包会自带 `host-driven click feedback active`
+- hv#9（我们的 s2idle / deep-sleep 两行）open 等 review；站点数据 PR #71 `blocked` 等 review
+
