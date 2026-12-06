@@ -1,0 +1,31 @@
+J704 USB-C to DisplayPort window-drag stutter, 2026-12-06
+
+Hardware/session: MacBook Pro 14-inch M5, J704/T8142; HKC IG27Q via USB-C to DisplayPort. Both chosen firmware version properties report 27.2. Official kernel 7.3.0-1-53-ARCH (linux-aurora 7.3.0.aurora1-53); KWin 6.8.2.aurora1-3; Mesa renderer Apple M5 (G17G C0). Wayland, OpenGL ES/EGL. Installed stage2 DT has touchpad haptic nodes; no display driver/DT modifications were made for these measurements. Exact source commit of installed packages is not established.
+
+Repro: enable external 2560x1440@120, VRR Never, SDR, scale 1 (also reproduced at 1.25), and move a window continuously on the external display. Internal display is 3024x1964@120, scale 2. Mode activation succeeds, but moving windows is visibly much less smooth externally. No known-good Aurora build established. Native HDMI comparison is pending. 144Hz did not resolve the symptom. Tests with internal display disabled, blur disabled, or 100% scaling did not establish a fix. KWin showfps was enabled during these traces; no clean-effects-disabled performance baseline is claimed.
+
+Trace files are gzip-compressed Linux ftrace text, not firmware dumps. All raw files remain private locally. Published traces retain only relevant named display, GPU scheduler, DRM, kprobe and uprobe events; unrelated transport events from motion-120-144.txt are filtered out. Original capture header event counts describe the unfiltered capture, and matched entries-in-buffer/entries-written before filtering. No capture buffer overwrites were reported. Monitor serials and output UUIDs are omitted/redacted. Do not treat callback timestamps as independently measured physical scanout times.
+
+DCP mapping (same boot): ffff00002ad30000 = 506e00000.dcp = external DP-2; ffff00002ab90000 = 286e00000.dcp = internal eDP-1. Cross-checked both by callback/push device-name adjacency and disabling the internal display. map-phases-times.json gives monotonic timestamps of kscreen-doctor commands. In interval 1255..1263 only external DCP submitted (580 submissions).
+
+Files and analysis:
+- dcp-frames-20261206.txt.gz: first 12s two-swap-event sample.
+- map-phases.txt.gz: mapping and internal-off sample; analyze.py bounds 1255 1263.
+- motion-120-144.txt.gz: native QtQuick animation. Stable windows: 1313..1322 at 120Hz, 1325..1337 at 144Hz. Boundary markers are included; exclude the modeset transition. QtQuick test is motion.qml; an earlier mapping capture also overlapped a glxgears probe and should not be compared as an identical workload.
+- atomic-path-120.txt.gz: native animation at 120Hz with atomic ioctl, atomic-tail and flush kprobes. analyze.py and analyze-atomic.py summarize.
+- kwin-timestamps-120.txt.gz: native animation plus kernel event timestamp and KWin RenderLoopPrivate::notifyFrameCompleted entry uprobe. analyze-timestamps.py matches microsecond-truncated DRM timestamps. Uprobe offset 0x2099c8 is specific to installed libkwin.so.6.8.2, verified from its dynamic symbol table and ELF load offsets.
+- drag-gpu-display.txt.gz: 30s capture while the owner moved windows on the external display and then stopped. Contains GPU scheduler events and display tracing. Full-window averages include inactive periods; no precise user-input marker was captured, so the whole-window mean is NOT a pure-drag FPS measurement. analyze-gpu.py matches jobs by fence and original queuing process, not completion worker name. Each job is not a full composited frame.
+- drag-gpu-before/after.txt: KWin fdinfo, same drm-client-id 21. Vertex counter increases from 5470354340 to 5619994288ns; fragment from 33190097311 to 34341687882ns. Duplicate fds for the same client must not be summed.
+- kwin-support.txt and packages.txt: captured session and mode context. kscreen-after-capture.txt was collected after the owner unplugged the external DP display while preparing a cable comparison; it shows only the internal display and is not the capture-time layout. A fresh EDID read at this point was empty, so no EDID file is included.
+- analysis-results.txt: summaries. Analysis scripts are read-only; gzip -dk the traces before running. Quantiles use sorted values at floor((n-1)*q).
+
+Core findings:
+120Hz animation: external atomic ioctl median 0.009ms/P95 0.030; ioctl entry to swap_start 0.050/0.167ms; dcp_flush 0.008/0.021ms; swap_start to submit 0.185/0.222ms; submit to complete 9.932/10.222ms; complete to next submit 6.393/6.671ms; submit interval 16.212/16.575ms. Approx 78.44 submissions/s. Atomic-tail 10.204ms median includes waiting for completion, not CPU execution time.
+144Hz animation stable window: 90.69 submissions/s, swap_start to submit median 0.187ms, submit to complete 8.526ms, complete to next submit 5.005ms, interval 13.476ms. At 120Hz in a separate stable window the callback latencies are bimodal; they are not fixed at 10ms for every frame.
+Dragging capture: external submit interval median 16.352ms/P95 33.675ms; submit to complete 9.983/10.248ms; complete to next submit 6.545/31.543ms. Full-window 1756 submissions/30s includes stopped periods and is not pure-drag FPS.
+GPU: 6674 KWin jobs queued and matched to completion. Per-job queue-to-complete median 0.543ms/P95 1.351/P99 1.943/max 5.479; run-to-complete 0.446/0.943ms. This proves actual GPU execution, and is not an end-to-end frame-render measurement. No GPU hang/reset identified in the inspected current-boot log.
+Timestamp path: installed Linux appledrm module disassembly (not Apple firmware) locally confirms up-to-1ms completion timestamp compensation; runtime trace confirms 1ms in the measured sample. Kernel send-event to external KWin frame-complete median 0.048ms/P95 2.243ms/max 7.854ms. This timing path is a lead, not a proven cause.
+
+RESULTS
+VERDICT: BLOCKED (root cause not proven; issue is reproducible).
+NEXT LEVER: compare KWin commit deadlines and whole-frame render spans against DCP completion timing under the same window-drag workload; controlled larger presentation safety margin test, followed by HDMI comparison. No kernel or KWin scheduling workaround has been applied. No compositor restart or reboot performed. Both displays were restored enabled at 120Hz after tracing; the owner subsequently unplugged the external display while preparing a cable comparison. All temporary probes removed, tracing disabled.

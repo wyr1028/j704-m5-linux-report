@@ -1,0 +1,26 @@
+Output: 1 eDP-1 [output UUID redacted]
+	enabled
+	connected
+	priority 1
+	Panel
+	replication source:0
+	Modes:  1:3024x1964@120.00*!  2:3024x1964@60.00  3:3024x1964@59.94  4:3024x1964@50.00  5:3024x1964@48.00  6:3024x1964@47.95 
+	Custom modes: None
+	Geometry: 0,0 1512x982
+	Scale: 2
+	Rotation: 1
+	Overscan: 0
+	Vrr: Never
+	RgbRange: unknown
+	HDR: disabled
+	Wide Color Gamut: disabled
+	ICC profile: none
+	Color profile source: sRGB
+	Color power preference: prefer efficiency and performance
+	Brightness control: supported, set to 100% and dimming to 100%
+	Color resolution: unknown
+	Allow EDR: unsupported
+	Sharpness control: unsupported
+	Automatic brightness: supported, disabled
+	Auto Rotate Policy: incapable
+	Adaptive backlight modulation: unsupported

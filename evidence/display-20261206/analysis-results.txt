@@ -1,0 +1,52 @@
+python /home/wyr/j704-work/display-evidence/analyze.py /home/wyr/j704-work/display-evidence/atomic-path-120.txt
+286e00000.dcp submits 439 rate 36.55
+start_to_submit_ms n 439 median 0.065 p95 0.098 min 0.052 max 0.271
+submit_to_complete_ms n 439 median 2.706 p95 6.88 min 1.788 max 6.991
+complete_to_start_ms n 438 median 30.531 p95 30.97 min 5.482 max 38.999
+complete_to_submit_ms n 438 median 30.595 p95 31.032 min 5.536 max 39.07
+submit_interval_ms n 438 median 33.252 p95 37.586 min 8.011 max 41.772
+506e00000.dcp submits 941 rate 78.44
+complete_to_start_ms n 941 median 6.207 p95 6.466 min 5.198 max 14.974
+start_to_submit_ms n 941 median 0.185 p95 0.222 min 0.151 max 0.754
+complete_to_submit_ms n 941 median 6.393 p95 6.671 min 5.357 max 15.186
+submit_to_complete_ms n 941 median 9.932 p95 10.222 min 1.888 max 10.672
+submit_interval_ms n 940 median 16.212 p95 16.575 min 8.332 max 17.297
+
+python /home/wyr/j704-work/display-evidence/analyze-atomic.py /home/wyr/j704-work/display-evidence/atomic-path-120.txt
+eDP-1 atomic_ms n 439 median 0.016 p95 0.047 max 0.068
+286e00000.dcp flush_ms n 439 median 0.012 p95 0.026 max 0.061
+kwin_wayland atomic_ms n 1830 median 0.006 p95 0.02 max 0.046
+286e00000.dcp tail_ms n 439 median 2.806 p95 6.966 max 7.522
+DP-2 atomic_ms n 941 median 0.009 p95 0.03 max 0.058
+DP-2 atomic_enter_to_swap_start_ms n 941 median 0.05 p95 0.167 max 0.893
+506e00000.dcp flush_ms n 941 median 0.008 p95 0.021 max 0.049
+506e00000.dcp tail_ms n 941 median 10.204 p95 10.451 max 12.7
+
+python /home/wyr/j704-work/display-evidence/analyze-timestamps.py /home/wyr/j704-work/display-evidence/kwin-timestamps-120.txt
+0xffff00002ad30000 timestamp_compensation_ms n 793 median 1.0 p95 1.0 max 1.0
+0xffff00002ad30000 event_to_kwin_ms n 793 median 0.048 p95 2.243 max 7.854
+0xffff00002ab90000 timestamp_compensation_ms n 678 median 1.0 p95 1.0 max 1.0
+0xffff00002ab90000 event_to_kwin_ms n 678 median 0.045 p95 0.424 max 5.219
+loops {'0xaaab2bd76000': '0xffff00002ad30000', '0xaaab2bd8bf80': '0xffff00002ab90000'}
+
+python /home/wyr/j704-work/display-evidence/analyze-gpu.py /home/wyr/j704-work/display-evidence/drag-gpu-display.txt
+queued {'kitty': 1053, 'Xwayland': 1803, 'kwin_wayland': 6674, 'QSGRenderThread': 1185}
+kwin_wayland queue_to_done_ms n 6674 median 0.543 p95 1.351 p99 1.943 max 5.479
+kwin_wayland queue_to_run_ms n 6674 median 0.033 p95 0.611 p99 1.377 max 4.189
+kwin_wayland run_to_done_ms n 6674 median 0.446 p95 0.943 p99 1.268 max 5.429
+per second {1489: Counter({'kwin_gpu_jobs': 132, 'external_submits': 65}), 1490: Counter({'kwin_gpu_jobs': 163, 'external_submits': 78}), 1491: Counter({'kwin_gpu_jobs': 243, 'external_submits': 77}), 1492: Counter({'kwin_gpu_jobs': 189, 'external_submits': 65}), 1493: Counter({'kwin_gpu_jobs': 239, 'external_submits': 74}), 1494: Counter({'kwin_gpu_jobs': 244, 'external_submits': 77}), 1495: Counter({'kwin_gpu_jobs': 145, 'external_submits': 51}), 1496: Counter({'kwin_gpu_jobs': 220, 'external_submits': 60}), 1497: Counter({'kwin_gpu_jobs': 245, 'external_submits': 76}), 1498: Counter({'kwin_gpu_jobs': 252, 'external_submits': 79}), 1499: Counter({'kwin_gpu_jobs': 244, 'external_submits': 77}), 1500: Counter({'kwin_gpu_jobs': 242, 'external_submits': 77}), 1501: Counter({'kwin_gpu_jobs': 199, 'external_submits': 65}), 1502: Counter({'kwin_gpu_jobs': 232, 'external_submits': 76}), 1503: Counter({'kwin_gpu_jobs': 273, 'external_submits': 71}), 1504: Counter({'kwin_gpu_jobs': 361, 'external_submits': 65}), 1505: Counter({'kwin_gpu_jobs': 156, 'external_submits': 40}), 1506: Counter({'kwin_gpu_jobs': 129, 'external_submits': 30}), 1507: Counter({'kwin_gpu_jobs': 209, 'external_submits': 45}), 1508: Counter({'kwin_gpu_jobs': 363, 'external_submits': 63}), 1509: Counter({'kwin_gpu_jobs': 337, 'external_submits': 62}), 1510: Counter({'kwin_gpu_jobs': 342, 'external_submits': 59}), 1511: Counter({'kwin_gpu_jobs': 266, 'external_submits': 50}), 1512: Counter({'kwin_gpu_jobs': 172, 'external_submits': 37}), 1513: Counter({'kwin_gpu_jobs': 185, 'external_submits': 38}), 1514: Counter({'kwin_gpu_jobs': 169, 'external_submits': 37}), 1515: Counter({'kwin_gpu_jobs': 173, 'external_submits': 39}), 1516: Counter({'kwin_gpu_jobs': 176, 'external_submits': 40}), 1517: Counter({'kwin_gpu_jobs': 160, 'external_submits': 35}), 1518: Counter({'kwin_gpu_jobs': 186, 'external_submits': 41}), 1519: Counter({'kwin_gpu_jobs': 28, 'external_submits': 7})}
+
+python /home/wyr/j704-work/display-evidence/analyze.py /home/wyr/j704-work/display-evidence/drag-gpu-display.txt
+506e00000.dcp submits 1756 rate 58.53
+complete_to_start_ms n 1756 median 6.355 p95 31.363 min 5.344 max 48.094
+start_to_submit_ms n 1756 median 0.193 p95 0.229 min 0.149 max 3.308
+complete_to_submit_ms n 1756 median 6.545 p95 31.543 min 5.506 max 48.29
+submit_to_complete_ms n 1756 median 9.983 p95 10.248 min 1.881 max 10.423
+submit_interval_ms n 1755 median 16.352 p95 33.675 min 8.342 max 50.352
+286e00000.dcp submits 855 rate 37.79
+start_to_submit_ms n 855 median 0.065 p95 0.103 min 0.05 max 3.566
+submit_to_complete_ms n 855 median 2.691 p95 6.865 min 1.234 max 7.404
+complete_to_start_ms n 854 median 5.622 p95 30.669 min 4.207 max 5647.564
+complete_to_submit_ms n 854 median 5.702 p95 30.768 min 4.275 max 5647.635
+submit_interval_ms n 854 median 8.528 p95 37.502 min 7.167 max 5650.295
+

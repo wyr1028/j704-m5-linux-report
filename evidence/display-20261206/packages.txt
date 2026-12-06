@@ -1,0 +1,5 @@
+linux-aurora 7.3.0.aurora1-53
+kwin-aurora 6.8.2.aurora1-3
+mesa-aurora 1:26.3.0_devel.202612020256.d1c183b2c39-1
+plasma-workspace 6.8.3-1
+xorg-xwayland 24.1.15-1

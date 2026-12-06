@@ -1,0 +1,18 @@
+pos:	0
+flags:	02400002
+mnt_id:	43
+ino:	808
+drm-driver:	aurora
+drm-client-id:	21
+drm-engine-vertex:	5619994288 ns
+drm-curfreq-vertex:	0 Hz
+drm-maxfreq-vertex:	1620000000 Hz
+drm-engine-fragment:	34341687882 ns
+drm-curfreq-fragment:	0 Hz
+drm-maxfreq-fragment:	1620000000 Hz
+drm-engine-compute:	0 ns
+drm-curfreq-compute:	0 Hz
+drm-maxfreq-compute:	1620000000 Hz
+drm-total-system:	326387536
+drm-shared-system:	0
+drm-resident-system:	326387080
