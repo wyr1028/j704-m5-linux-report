@@ -1,0 +1,26 @@
+J704 camera 1440x1080 and 1920x1080 capture, 2026-12-07
+======================================================
+
+System: official linux-aurora 7.3.0-1-53-ARCH, release DTB.
+No reboot, module reload or code change. The room was dim, so this checks the
+capture sizes and strides, not image quality.
+
+Advertised sizes include 1280x720, 1440x1080, 1080x1080, 1920x1080,
+1080x1920, 1760x1328, 1328x1760, 1552x1552, 960x1280 and 640x480, all at
+30/25/24/20/15 fps (v4l2-ctl --list-formats-ext).
+
+$ v4l2-ctl -d /dev/video0 --set-fmt-video=width=1440,height=1080,pixelformat=NV12 \
+    --stream-mmap=1 --stream-count=1 --stream-to=/tmp/cam-1440x1080.nv12
+rc=0
+output: 2384640 bytes, inferred stride 1472
+Y plane: avg 18.97, max 104, min 0
+
+$ v4l2-ctl -d /dev/video0 --set-fmt-video=width=1920,height=1080,pixelformat=NV12 \
+    --stream-mmap=1 --stream-count=1 --stream-to=/tmp/cam-1920x1080.nv12
+rc=0
+output: 3110400 bytes (1920*1080*1.5, exact)
+Y plane: avg 19.41, max 112, min 0
+
+Both frames were non-black but dim.  The 1440x1080 buffer has a 1472-byte
+stride, so its size is larger than width*height*1.5.  This does not test
+Center Stage framing or image quality.
