@@ -1,0 +1,23 @@
+J704 NVMe-backed filesystem read test, 2026-12-07
+=================================================
+
+System: official linux-aurora 7.3.0-1-53-ARCH, Aura 1.0.0b19.
+Mounts: / and /home are /dev/mapper/root (btrfs over dm-crypt); /tmp is tmpfs.
+This matters because the earlier fio result used /tmp and therefore did not
+touch the NVMe device.
+
+Read-only test against an existing 270 MB file on /home:
+
+$ fio --name=nvme-read --filename=/home/wyr/j704-work/linux-ff41.tar.gz \
+    --rw=read --bs=1M --size=256M --numjobs=1 --iodepth=16 \
+    --direct=1 --ioengine=libaio --group_reporting
+...
+  read: IOPS=4491, BW=4491MiB/s (4709MB/s)(256MiB/57msec)
+   READ: bw=4491MiB/s (4709MB/s), 4491MiB/s-4491MiB/s, io=256MiB (268MB),
+         run=57-57msec
+
+A first 32 MiB run reported 2909 MiB/s; the 256 MiB run above is the one to
+quote. This is a single direct read through btrfs + dm-crypt, not a raw block
+device test. No write, discard/TRIM, mixed workload or sustained thermal run
+was performed. fstrim remains unsupported while dm-crypt has no
+allow_discards, as recorded in findings/05-nvme-trim.md.
