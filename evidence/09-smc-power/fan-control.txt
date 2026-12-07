@@ -1,0 +1,31 @@
+J704 fan target and RPM response, 2026-12-07
+============================================
+
+System: official linux-aurora 7.3.0-1-53-ARCH, Aura 1.0.0b19.
+No reboot, module reload or package change.
+
+sysfs before:
+  fan1_input  = 0
+  fan1_target = 0
+  fan1_min    = 2317
+  fan1_max    = 6550
+
+One root shell wrote the target, waited 8 s, read it back, then restored 0 and
+waited 3 s:
+
+$ echo 4000 > /sys/class/hwmon/hwmon6/fan1_target
+$ sleep 8
+$ cat /sys/class/hwmon/hwmon6/fan1_target; cat /sys/class/hwmon/hwmon6/fan1_input
+4000
+4001
+$ echo 0 > /sys/class/hwmon/hwmon6/fan1_target
+$ sleep 3
+$ cat /sys/class/hwmon/hwmon6/fan1_target; cat /sys/class/hwmon/hwmon6/fan1_input
+0
+0
+
+So on this J704 the SMC accepts a manual target and the tachometer follows it
+(4000 -> 4001 rpm), and target 0 returns the fan to 0 rpm.  This was a single
+short step response, not a thermal or noise test; no temperature was forced
+and no long hold was done.  The target and RPM were restored before the test
+ended.
