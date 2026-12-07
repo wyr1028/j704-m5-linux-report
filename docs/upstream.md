@@ -195,3 +195,11 @@ rjianwei 在 [#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomm
 - 硬件验证 [PR #11](https://github.com/aurora-silicon/hardware-validation/pull/11) 在 `c6f0e0b` 增加外屏 partial 行、RTC 证据链接及累计计数说明。
 - [linux#4223 的新基线评论](https://github.com/aurora-silicon/linux/pull/4223#issuecomment-7455682987)：本机官方内核 10 个逻辑 CPU 全报 capacity 1024、cluster_id -1；这是未打补丁的基线，不是 PR head 通过结果。
 - 在线签名仓库已发布 `asahi-scripts 20261023-15`；包内引导代码对应 198 个隔离回归测试通过，最新源码对应 199 个通过。本机仍为 `-12`，本轮未安装、更新 ESP 或重启。[证据](../evidence/followup-20261206/README.txt)。此前“仓库还只有 -13”只描述当时快照。
+
+## 16. 2026-12-07：#4706 的 trace 要求与 release -56 检查
+
+- [linux#4706](https://github.com/aurora-silicon/linux/issues/4706) 收到 RyanTheTide 的回复（[comment](https://github.com/aurora-silicon/linux/issues/4706#issuecomment-7472209807)）：他在 J713 上无法复现，要求本机带 `apple_sep.sensor_trace=1` 启动，做两次 `fprintd-verify`（或 `sudo true`），提交从 boot 到第二次提示的完整 `journalctl -k -b -o short-monotonic`，以及 SEP diag 的 `capture_frame_errors`、`sensor_bringup_failures`、`sensor` 前后值。已准备一次性 trace UKI 和抓取脚本，尚未重启执行。
+- [linux#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomment-7473956319) 有 brunovskyoliver 的 J704 外接屏数据点：带 `apple,display-power` 时合盖会让 dcpext 崩溃，相关驱动修正在 [#4999](https://github.com/aurora-silicon/linux/pull/4999)。本机没有跑这个修改。
+- 已合并/关闭回执：网站 #74 合并为 `433729f`，hv#11 合并为 `f850d6e`，linux#4560 由 #4549 修复关闭，linux#4223 已合并。
+- 已签名 `linux-aurora -56` 的 J704 DTB 仍不含 SEP、sleep、PMU RTC、actuator、tp-accel、display-power、camera-indicator 节点，包内也没有 MCTF；升级本身不会替代当前自定义 stage2。检查记录：[evidence/followup-20261207/README.txt](../evidence/followup-20261207/README.txt)。
+- 当前开放 issue：#4706、#4774、#4531（等 #3791）；#4774 仍无回复，#4531 的睡眠节点仍由 #3791 承载。
