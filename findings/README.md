@@ -19,4 +19,4 @@
 | [14-ff41-deep-sleep-manual-wake.md](14-ff41-deep-sleep-manual-wake.md) | ff41 + #3791：deep 挂起/恢复成功一次，电源键唤醒（`SMC.OutboxNotEmpty`）；当时无可用 RTC 闹钟 | ✅ | linux#3791 |
 | [15-ff41-rtc-alarm-wake.md](15-ff41-rtc-alarm-wake.md) | 加上已合并的 #4365 PMU RTC 后：8 s / 15 s RTC 闹钟唤醒均在闹钟同一秒返回，`NUB.SPMI0.SW3`；触控板活动时会被 `MTP.DOCK.CHANNELS.AP0.IRQ` 抢醒 | ✅ | linux#3791, linux#4365 |
 
-新增原始证据目录：[USB-C→DP 提交与 GPU trace](../evidence/display-20261206/README.txt)、[CPU 拓扑基线与引导包回归测试](../evidence/followup-20261206/README.txt)。
+新增原始证据目录：[USB-C→DP 提交与 GPU trace](../evidence/display-20261206/README.txt)、[CPU 拓扑基线与引导包回归测试](../evidence/followup-20261206/README.txt)、[release -56 的 J704 DTB 检查](../evidence/followup-20261207/README.txt)。

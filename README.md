@@ -38,6 +38,7 @@
 - 匹配 ff41 内核/DTB 的电源键与 RTC 闹钟深睡唤醒证据，见 [手动唤醒](findings/14-ff41-deep-sleep-manual-wake.md)和 [RTC 闹钟](findings/15-ff41-rtc-alarm-wake.md)；不能据此声称原发布 DTB 已支持 deep。
 - USB-C→DisplayPort 窗口拖动卡顿的 DCP/GPU 跟踪，见 [trace 说明](evidence/display-20261206/README.txt)和 [linux#4774](https://github.com/aurora-silicon/linux/issues/4774)。
 - CPU 拓扑基线、已发布引导脚本包与最新源码的隔离回归测试，见 [后续证据](evidence/followup-20261206/README.txt)。
+- 已签名 `linux-aurora -56` 的 J704 DTB 仍不含 SEP／sleep／actuator／tp-accel／PMU RTC／display-power 节点，包内也没有 MCTF；见 [release -56 检查](evidence/followup-20261207/README.txt)。
 - 原 fio 使用 `/tmp/fio-test`，不能证明 NVMe 速度；见 [更正说明](findings/05-nvme-trim.md)。
 
 ## 上游提交

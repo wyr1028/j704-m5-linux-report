@@ -1,0 +1,47 @@
+$ date -u
+2026-12-07T08:21Z
+
+$ curl -O https://aurorasilicon.org/alarm-aurora/testing/aarch64/linux-aurora-7.3.0.aurora1-56-aarch64.pkg.tar.xz
+$ curl -O .../linux-aurora-7.3.0.aurora1-56-aarch64.pkg.tar.xz.sig
+$ sha256sum linux-aurora-7.3.0.aurora1-56-aarch64.pkg.tar.xz
+38516d6727b36fa6615f9589d6eccd34f9cc9da98a2d59d93ed0696d269e6493  linux-aurora-7.3.0.aurora1-56-aarch64.pkg.tar.xz
+
+$ gpgv --keyring /etc/pacman.d/gnupg/pubring.gpg \
+    linux-aurora-7.3.0.aurora1-56-aarch64.pkg.tar.xz.sig \
+    linux-aurora-7.3.0.aurora1-56-aarch64.pkg.tar.xz
+gpgv: Signature made Sun Dec  6 18:47:56 2026 CST
+gpgv:                using EDDSA key A33623FB30665BEFAA0FFB6DE35EC749219B20F7
+gpgv: Good signature from "Aurora Silicon ALARM packages <packages@aurorasilicon.org>"
+
+$ tar -xf ... usr/lib/modules/7.3.0-1-56-ARCH/dtbs/t8142-j704.dtb \
+        usr/lib/modules/7.3.0-1-56-ARCH/config
+$ dtc -I dtb -O dts usr/lib/modules/7.3.0-1-56-ARCH/dtbs/t8142-j704.dtb -o t8142-j704-56.dts
+
+$ for s in 'sep@30a600000' 'sleep-controller@380700000' 'apple,sleep-late-notice' \
+           'apple,t8142-pmu-rtc' 'actuator' 'tp-accel' 'apple,display-power' \
+           'camera-indicator'; do printf '%s: ' "$s"; grep -c -- "$s" t8142-j704-56.dts; done
+sep@30a600000: 0
+sleep-controller@380700000: 0
+apple,sleep-late-notice: 0
+apple,t8142-pmu-rtc: 0
+actuator: 0
+tp-accel: 0
+apple,display-power: 0
+camera-indicator: 0
+
+$ grep -n 'crypto@3a500c000' -A7 t8142-j704-56.dts
+		crypto@3a500c000 {
+			compatible = "apple,t8142-aes", "apple,aes";
+			reg = <0x03 0xa500c000 0x00 0x4000 0x03 0x882dc000 0x00 0x8000 0x03 0x88078000 0x00 0x4000>;
+			interrupts = <0x00 0x4de 0x04>;
+			power-domains = <0x21>;
+			iommus = <0x22 0x01>;
+			status = "disabled";
+		};
+
+$ grep -E 'APPLE_AVE|MCTF|APPLE_SEP' usr/lib/modules/7.3.0-1-56-ARCH/config
+CONFIG_VIDEO_APPLE_AVE=m
+CONFIG_APPLE_SEP=m
+
+$ tar -tf linux-aurora-7.3.0.aurora1-56-aarch64.pkg.tar.xz | grep -i mctf
+(no output)
