@@ -1,0 +1,88 @@
+Direct V4L2 test of ProRes, JPEG and the scaler, 2026-12-07
+===========================================================
+
+System: Arch Linux ARM, official linux-aurora 7.3.0-1-53-ARCH
+(1675a62307d2a1033e06be35d8b2a97b06600701), Aura 1.0.0b19, release DTB.
+No reboot, module reload or code change was made for this test.
+
+Input frames were generated with ffmpeg testsrc, 1280x720, one frame:
+  NV12: /tmp/frame-1280x720.nv12  1382400 bytes
+  NV16: /tmp/frame-1280x720.nv16  1843200 bytes
+
+JPEG encoder (/dev/video10, driver apple-jpeg)
+----------------------------------------------
+
+$ v4l2-ctl -d /dev/video10 \
+    -v width=1280,height=720,pixelformat=JPEG \
+    -x width=1280,height=720,pixelformat=NV12 \
+    --stream-out-mmap=1 --stream-from=/tmp/frame-1280x720.nv12 \
+    --stream-mmap=1 --stream-count=1 --stream-to=/tmp/jpeg-test.jpg
+rc=0
+output: 30010 bytes
+
+$ file /tmp/jpeg-test.jpg
+JPEG image data, baseline, precision 8, 1280x720, components 3
+
+$ ffprobe -v error -select_streams v:0 \
+    -show_entries stream=codec_name,width,height,pix_fmt -of default=nw=1 /tmp/jpeg-test.jpg
+codec_name=mjpeg
+width=1280
+height=720
+pix_fmt=yuvj420p
+
+$ ffmpeg -v error -i /tmp/jpeg-test.jpg -f null -
+rc=0 (decoded cleanly)
+
+This is the raw V4L2 encoder path. It does not use mjpeg_vaapi, which still
+returns ENOSYS on this build.
+
+Scaler / CSC (/dev/video16, driver apple-scaler)
+-------------------------------------------------
+
+$ v4l2-ctl -d /dev/video16 \
+    -v width=640,height=360,pixelformat=NV12 \
+    -x width=1280,height=720,pixelformat=NV12 \
+    --stream-out-mmap=1 --stream-from=/tmp/frame-1280x720.nv12 \
+    --stream-mmap=1 --stream-count=1 --stream-to=/tmp/scaled.nv12
+rc=0
+output: 345600 bytes (640*360*1.5, exact NV12 frame)
+
+$ ffmpeg -v error -f rawvideo -pix_fmt nv12 -s 640x360 -i /tmp/scaled.nv12 -f null -
+rc=0
+
+ProRes encoder (/dev/video13, driver apple-prores)
+---------------------------------------------------
+
+The encoder advertises NV16, P216, NV24 and P416 input; it does not advertise
+NV12.  The earlier prores_v4l2m2m EINVAL rows fed NV12 or yuv422p10le.  Feeding
+the advertised NV16 format directly works:
+
+$ v4l2-ctl -d /dev/video13 \
+    -v width=1280,height=720,pixelformat=PRES \
+    -x width=1280,height=720,pixelformat=NV16 \
+    --stream-out-mmap=1 --stream-from=/tmp/frame-1280x720.nv16 \
+    --stream-mmap=1 --stream-count=1 --stream-to=/tmp/test.prores
+rc=0
+output: 78086 bytes
+header: 00013106 69637066 ... ("icpf" after a 4-byte length)
+
+ProRes decoder (/dev/video14, driver apple-prores)
+---------------------------------------------------
+
+$ v4l2-ctl -d /dev/video14 \
+    -v width=1280,height=720,pixelformat=NV16 \
+    -x width=1280,height=720,pixelformat=PRES \
+    --stream-out-mmap=1 --stream-from=/tmp/test.prores \
+    --stream-mmap=1 --stream-count=1 --stream-to=/tmp/decoded.nv16
+rc=0
+output: 1843200 bytes (1280*720*2, exact NV16 frame)
+decoder emitted SOURCE CHANGE EVENT before the decoded frame.
+
+Limitations of this test
+------------------------
+
+- One frame per engine, 1280x720, synthetic testsrc content.  No long stream,
+  no rate measurement, no quality/PSNR comparison.
+- The outputs were only validated by size, file/ffprobe type and a clean
+  ffmpeg decode (JPEG/scaler) or by round-tripping through the ProRes decoder.
+- No vaapi/v4l2m2m wrapper was exercised; this is the raw V4L2 mem2mem path.
