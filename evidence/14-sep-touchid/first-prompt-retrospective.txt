@@ -1,0 +1,66 @@
+Retrospective from the existing journal, 2026-12-07
+==================================================
+
+These are the three boots from 2026-12-06 that ran the local
+7.3.0-j704-s2rtest kernel with a SEP-enabled stage2.  They predate the
+apple_sep.sensor_trace=1 run, so they do not contain the per-step sensor
+trace lines.  They do contain the registration and match timing that the
+linux#4706 report is about.
+
+Kernel in all three boots:
+  Linux version 7.3.0-j704-s2rtest (wyr@MacbookPro)
+  clang 23.1.5, #1 SMP PREEMPT_DYNAMIC Sun Dec 6 12:07:42 CST 2026
+
+First fprintd-verify prompt after boot (monotonic seconds):
+
+  boot ID                           CLEAR_STATE done  match opened  delta    result
+  fbc0b511c2e645649fd9ba1d7879d59b  43.100863         43.251245     150.4 ms MATCH_CANCEL at 73.212021
+  88401718dd304293a8c2c6440f2bd52e  59.066461         59.209176     142.7 ms MATCH_CANCEL at 89.172026
+  dc756dfff530470d8bf6bdeea82a75b6  31.664487         31.813264     148.8 ms MATCH_CANCEL at 61.773068
+
+In all three, the delta from CLEAR_STATE to "match operation opened" is
+143-150 ms, i.e. the same as the ~150 ms measured on J713.  The prompt is
+not slower to become ready on J704.  Each first prompt then ends in
+MATCH_CANCEL at its 30 s timeout, so no press completed a match.
+
+Raw excerpts follow.
+
+== boot fbc0b511c2e645649fd9ba1d7879d59b (2026-12-06 12:31:38-12:37:18 CST)
+[   43.100030] apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[   43.100551] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[   43.100863] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[   43.126039] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[   43.249223] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+[   43.250317] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[   43.251245] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[   43.252141] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+[   73.212021] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[   73.225065] apple_sep 30a600000.sep: verify: post-result steps done 16 ms after the touch was finished
+
+== boot 88401718dd304293a8c2c6440f2bd52e (2026-12-06 12:57:24-13:12:47 CST)
+[   59.066013] apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[   59.066307] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[   59.066461] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[   59.091078] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[   59.2079xx] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+[   59.209176] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[   59.210116] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+[   89.172026] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[   89.184014] apple_sep 30a600000.sep: verify: post-result steps done 15 ms after the touch was finished
+
+== boot dc756dfff530470d8bf6bdeea82a75b6 (2026-12-06 13:45:15-14:38:59 CST)
+[   31.664020] apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[   31.664297] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[   31.664487] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[   31.689021] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[   31.811244] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+[   31.812344] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[   31.813264] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[   31.814143] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+[   61.773068] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[   61.784014] apple_sep 30a600000.sep: verify: post-result steps done 15 ms after the touch was finished
+
+What this does not answer: whether the first press reached the sensor at all
+and where it was discarded.  That needs the apple_sep.sensor_trace=1 boot;
+the trace-enabled test image is prepared but the machine has not been
+rebooted into it yet.
