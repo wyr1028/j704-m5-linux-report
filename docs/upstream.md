@@ -203,3 +203,10 @@ rjianwei 在 [#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomm
 - 已合并/关闭回执：网站 #74 合并为 `433729f`，hv#11 合并为 `f850d6e`，linux#4560 由 #4549 修复关闭，linux#4223 已合并。
 - 已签名 `linux-aurora -56` 的 J704 DTB 仍不含 SEP、sleep、PMU RTC、actuator、tp-accel、display-power、camera-indicator 节点，包内也没有 MCTF；升级本身不会替代当前自定义 stage2。检查记录：[evidence/followup-20261207/README.txt](../evidence/followup-20261207/README.txt)。
 - 当前开放 issue：#4706、#4774、#4531（等 #3791）；#4774 仍无回复，#4531 的睡眠节点仍由 #3791 承载。
+
+## 17. 2026-12-07 不重启的补测与数据 PR
+
+- [linux#4706](https://github.com/aurora-silicon/linux/issues/4706#issuecomment-7476310490)：回看了 2026-12-06 三个带 SEP 的启动日志。J704 的第一个提示同样是 `CLEAR_STATE` 后约 143–150 ms 打开 match，再在 30 s 超时 `MATCH_CANCEL`，与 Ryan 在 J713 上看到的约 150 ms 一致；因此不是注册慢，而是第一次按压没有完成匹配。证据：[first-prompt-retrospective.txt](../evidence/14-sep-touchid/first-prompt-retrospective.txt)。
+- [linux#4094](https://github.com/aurora-silicon/linux/issues/4094#issuecomment-7476340385)：在官方 -53 上用 raw V4L2 跑通 ProRes（NV16 输入，`icpf` 输出并解码回 NV16）、JPEG（NV12 输入，1280×720，ffmpeg 解码）和 scaler（1280×720→640×360）。`prores_v4l2m2m`/`mjpeg_vaapi` 包装层仍然失败，所以网站仍记 partial。证据：[raw-v4l2-prores-jpeg-scaler.txt](../evidence/12-codec/raw-v4l2-prores-jpeg-scaler.txt)。
+- 网站数据 PR：[#79](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/79) 风扇手动 target 4000→4001 rpm、恢复 0→0；[#80](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/80) 摄像头 1440×1080/1920×1080 抓帧与 raw V4L2 媒体引擎；[#81](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/81) NVMe 直读 256 MiB 4.49 GiB/s（旧 fio 用的是 tmpfs）。
+- 其余不重启可测项：蓝牙实时连接、麦克风说话、耳机口、SD 卡、HDMI/外接屏、USB4/雷电、HDR 目视、Center Stage 取景、摄像头指示灯目视；这些都需要对应硬件或用户在场。
