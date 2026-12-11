@@ -17,7 +17,7 @@ $ fio --name=nvme-read --filename=/home/wyr/j704-work/linux-ff41.tar.gz \
          run=57-57msec
 
 A first 32 MiB run reported 2909 MiB/s; the 256 MiB run above is the one to
-quote. This is a single direct read through btrfs + dm-crypt, not a raw block
+quote (4491 MiB/s = 4.39 GiB/s, not 4.49 GiB/s). This is a single direct read through btrfs + dm-crypt, not a raw block
 device test. No write, discard/TRIM, mixed workload or sustained thermal run
 was performed. fstrim remains unsupported while dm-crypt has no
 allow_discards, as recorded in findings/05-nvme-trim.md.
