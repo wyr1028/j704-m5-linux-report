@@ -1,0 +1,20 @@
+[   18.437011] MacbookPro kernel: apple_sep 30a600000.sep: sensor: identifier present 18 ms after power-on
+[   18.437205] MacbookPro kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[   18.437304] MacbookPro kernel: apple_sep 30a600000.sep: sensor: PLATFORM_IDENTITY done at 18 ms
+[   18.437391] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SENSOR done at 18 ms
+[   18.437484] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[   18.437569] MacbookPro kernel: apple_sep 30a600000.sep: sensor: CLEAR_STATE done at 18 ms
+[   18.437651] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[   18.443009] MacbookPro kernel: apple_sep 30a600000.sep: sensor: serial read done at 24 ms
+[   18.449009] MacbookPro kernel: apple_sep 30a600000.sep: sensor: nonce read done at 30 ms
+[   18.449119] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SERIAL done at 30 ms
+[   18.449221] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SENSOR_NONCE done at 30 ms
+[   18.453016] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_SHARE done at 34 ms
+[   18.462013] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_COMMIT done at 44 ms
+[   18.462196] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[   18.579055] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+[   18.579824] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[   18.580495] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[   18.581150] MacbookPro kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+[   34.974020] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[   34.986232] MacbookPro kernel: apple_sep 30a600000.sep: verify: post-result steps done 16 ms after the touch was finished

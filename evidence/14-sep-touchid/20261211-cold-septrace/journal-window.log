@@ -1,0 +1,428 @@
+[   15.046788] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155683] (i2c_open_bus_basic            ) Open failed for /dev/i2c-0, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.046792] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155692] (i2c_open_bus_basic            ) open() failed with 6 EACCES errors, total retry ms = 3100
+[   15.046805] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155705] (i2c_open_bus_basic            ) Open failed for /dev/i2c-1, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.046982] MacbookPro org_kde_powerdevil[1625]: [DDCutilDetector]: Could not initialize ddcutil API. Not using DDC for monitor brightness.
+[   15.046810] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155709] (i2c_open_bus_basic            ) Retry budget for the current EACCES episode already exhausted, not retrying
+[   15.046812] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155712] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   15.046820] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155719] (i2c_open_bus_basic            ) Open failed for /dev/i2c-2, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.046822] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155723] (i2c_open_bus_basic            ) Retry budget for the current EACCES episode already exhausted, not retrying
+[   15.046825] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155726] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   15.046835] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155734] (i2c_open_bus_basic            ) Open failed for /dev/i2c-3, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.046837] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155737] (i2c_open_bus_basic            ) Retry budget for the current EACCES episode already exhausted, not retrying
+[   15.046841] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155740] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   15.046848] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155747] (i2c_open_bus_basic            ) Open failed for /dev/i2c-4, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.046850] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155750] (i2c_open_bus_basic            ) Retry budget for the current EACCES episode already exhausted, not retrying
+[   15.046853] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155752] (i2c_open_bus_basic            ) open() failed with 0 EACCES errors, total retry ms = 0
+[   15.046864] MacbookPro org_kde_powerdevil[1625]: [  1625][  3.155764] (ddci_init                     ) Returning EACCES
+[   15.046876] MacbookPro org_kde_powerdevil[1625]:                            Exception in function i2c_all_relevant_i2c_buses_rw: status=EACCES(-13): 权限不够
+[   15.046879] MacbookPro org_kde_powerdevil[1625]:                               libddcutil requires RW access to all /dev/i2c devices that might be used for DDC.
+[   15.046883] MacbookPro org_kde_powerdevil[1625]:                            Caused by:
+[   15.046886] MacbookPro org_kde_powerdevil[1625]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): 权限不够
+[   15.046888] MacbookPro org_kde_powerdevil[1625]:                                  Open failed for /dev/i2c-0, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.046891] MacbookPro org_kde_powerdevil[1625]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): 权限不够
+[   15.046893] MacbookPro org_kde_powerdevil[1625]:                                  Open failed for /dev/i2c-1, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.046895] MacbookPro org_kde_powerdevil[1625]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): 权限不够
+[   15.046899] MacbookPro org_kde_powerdevil[1625]:                                  Open failed for /dev/i2c-2, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.046902] MacbookPro org_kde_powerdevil[1625]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): 权限不够
+[   15.046905] MacbookPro org_kde_powerdevil[1625]:                                  Open failed for /dev/i2c-3, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.046907] MacbookPro org_kde_powerdevil[1625]:                               Exception in function i2c_open_bus_basic: status=EACCES(-13): 权限不够
+[   15.046909] MacbookPro org_kde_powerdevil[1625]:                                  Open failed for /dev/i2c-4, errno=EACCES(-13): 权限不够 in file i2c_bus_open_close.c near line 293
+[   15.067459] MacbookPro systemd[1]: Created slice Slice /system/dbus-:1.4-org.kde.powerdevil.discretegpuhelper.
+[   15.072211] MacbookPro systemd[1]: Started dbus-:1.4-org.kde.powerdevil.discretegpuhelper@0.service.
+[   15.096202] MacbookPro systemd[1]: Created slice Slice /system/dbus-:1.4-org.kde.powerdevil.chargethresholdhelper.
+[   15.096782] MacbookPro systemd[1]: Started dbus-:1.4-org.kde.powerdevil.chargethresholdhelper@0.service.
+[   15.122023] MacbookPro systemd[1]: Created slice Slice /system/dbus-:1.4-org.kde.powerdevil.backlighthelper.
+[   15.122726] MacbookPro systemd[1]: Started dbus-:1.4-org.kde.powerdevil.backlighthelper@0.service.
+[   15.189035] MacbookPro systemd[1408]: Started Powerdevil.
+[   15.189339] MacbookPro systemd[1408]: Reached target KDE Plasma Workspace.
+[   15.189444] MacbookPro systemd[1408]: Reached target Current graphical user session.
+[   15.189625] MacbookPro systemd[1408]: Reached target plasma-workspace-wayland.target.
+[   15.190718] MacbookPro systemd[1408]: Starting Clash Verge...
+[   15.191466] MacbookPro systemd[1408]: Starting Certificate and Key Storage...
+[   15.192206] MacbookPro systemd[1408]: Starting Secret Storage Service...
+[   15.192921] MacbookPro systemd[1408]: Starting J704 SEP first-prompt capture...
+[   15.197492] MacbookPro org_kde_powerdevil[1625]: Handle button events action could not check for screen configuration
+[   15.198434] MacbookPro systemd[1408]: Starting Backup Scheduler...
+[   15.199034] MacbookPro systemd[1408]: Starting Fcitx 5...
+[   15.201102] MacbookPro systemd[1408]: Starting Discover...
+[   15.201641] MacbookPro systemd[1408]: Starting Plasma Session Restore...
+[   15.202237] MacbookPro systemd[1408]: Started Display brightness that follows the ambient light sensor.
+[   15.202767] MacbookPro systemd[1408]: Starting KDE Session Restoration...
+[   15.203184] MacbookPro systemd[1408]: Starting KDE Startup Sound...
+[   15.204764] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.561022 instance.cpp:693] Starting fcitx5 5.1.25
+[   15.204875] MacbookPro systemd[1408]: Starting Portal service...
+[   15.206446] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.564079 instance.cpp:1512] Override Enabled Addons: {}
+[   15.206446] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.564087 instance.cpp:1513] Override Disabled Addons: {}
+[   15.206562] MacbookPro systemd[1408]: Starting Baloo File Indexer Daemon...
+[   15.206742] MacbookPro aurora-display-light[1934]: panel /sys/class/backlight/apple-panel-bl (600 nits), light sensor /sys/bus/iio/devices/iio:device2/in_illuminance_input, brightness through Plasma; profile balanced, response balanced, learning
+[   15.207322] MacbookPro systemd[1408]: Started J704 SEP first-prompt capture.
+[   15.207799] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.565390 addonmanager.cpp:208] Loaded addon wayland
+[   15.207555] MacbookPro systemd[1408]: Started Fcitx 5.
+[   15.207607] MacbookPro systemd[1408]: Started Clash Verge.
+[   15.207972] MacbookPro systemd[1408]: app-gnome\x2dkeyring\x2dpkcs11@autostart.service: Skipped due to 'exec-condition'.
+[   15.208080] MacbookPro systemd[1408]: Condition check resulted in Certificate and Key Storage being skipped.
+[   15.208308] MacbookPro systemd[1408]: app-gnome\x2dkeyring\x2dsecrets@autostart.service: Skipped due to 'exec-condition'.
+[   15.208756] MacbookPro systemd[1408]: Condition check resulted in Secret Storage Service being skipped.
+[   15.208865] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.566501 xcbconnection.cpp:198] Connecting to X11 display, display name::0.
+[   15.208893] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.566525 xcbconnection.cpp:203] X11 display: :0 is xwayland.
+[   15.209593] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.566563 addonmanager.cpp:208] Loaded addon xcb
+[   15.209874] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.567509 addonmanager.cpp:208] Loaded addon quickphrase
+[   15.210157] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.567797 addonmanager.cpp:208] Loaded addon clipboard
+[   15.211512] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.567899 addonmanager.cpp:208] Loaded addon imselector
+[   15.211512] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.568318 keyboard.cpp:229] Attempting to load keyboard from: ["/usr/share/xkeyboard-config-2"] Rule: evdev
+[   15.211693] MacbookPro systemd[1408]: Finished KDE Session Restoration.
+[   15.213445] MacbookPro systemd[1408]: Started Plasma Session Restore.
+[   15.213968] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.571597 addonmanager.cpp:208] Loaded addon keyboard
+[   15.214297] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.571814 addonmanager.cpp:208] Loaded addon waylandim
+[   15.214297] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.571922 addonmanager.cpp:208] Loaded addon unicode
+[   15.214636] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.572242 addonmanager.cpp:208] Loaded addon pinyinhelper
+[   15.215033] MacbookPro fcitx5[1927]: E2026-12-11 21:35:10.572670 sharedlibraryloader.cpp:132] Failed to create addon: dbus Unable to request dbus name. Is there another fcitx already running?
+[   15.215033] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.572677 addonmanager.cpp:204] Could not load addon dbus
+[   15.215062] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.572703 addonmanager.cpp:312] Unloading addon pinyinhelper
+[   15.215071] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.572717 addonmanager.cpp:312] Unloading addon unicode
+[   15.215085] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.572726 addonmanager.cpp:312] Unloading addon waylandim
+[   15.215100] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.572742 addonmanager.cpp:312] Unloading addon keyboard
+[   15.215196] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.572837 addonmanager.cpp:312] Unloading addon imselector
+[   15.215204] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.572847 addonmanager.cpp:312] Unloading addon clipboard
+[   15.215225] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.572865 addonmanager.cpp:312] Unloading addon quickphrase
+[   15.215363] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.573003 addonmanager.cpp:312] Unloading addon xcb
+[   15.215445] MacbookPro fcitx5[1927]: I2026-12-11 21:35:10.573085 addonmanager.cpp:312] Unloading addon wayland
+[   15.215537] MacbookPro systemd[1408]: Started Discover.
+[   15.216631] MacbookPro systemd[1408]: Finished KDE Startup Sound.
+[   15.217752] MacbookPro systemd[1408]: app-kup\x2ddaemon@autostart.service: Skipped due to 'exec-condition'.
+[   15.217844] MacbookPro systemd[1408]: Condition check resulted in Backup Scheduler being skipped.
+[   15.218022] MacbookPro systemd[1408]: Reached target Startup of XDG autostart applications.
+[   15.218349] MacbookPro systemd[1408]: Starting sandboxed app permission store...
+[   15.224908] MacbookPro systemd[1408]: Started sandboxed app permission store.
+[   15.227722] MacbookPro systemd[1408]: Starting flatpak document portal service...
+[   15.229216] MacbookPro systemd[1408]: Started kitty - Terminal emulator.
+[   15.237379] MacbookPro /usr/lib/xdg-desktop-portal[1938]: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+[   15.238845] MacbookPro systemd[1408]: Started Baloo File Indexer Daemon.
+[   15.239533] MacbookPro systemd[1408]: Started flatpak document portal service.
+[   15.242432] MacbookPro systemd[1408]: Starting Baloo Idle Monitor...
+[   15.242863] MacbookPro systemd[1408]: Starting Portal service (GTK/GNOME implementation)...
+[   15.256239] MacbookPro DiscoverNotifier[1947]: couldn't load "/usr/lib/qt6/plugins/discover-notifier/DiscoverPackageKitNotifier.so" because "无法加载库 /usr/lib/qt6/plugins/discover-notifier/DiscoverPackageKitNotifier.so：libpackagekitqt6.so.2: 无法打开共享目标文件: 没有那个文件或目录"
+[   15.258582] MacbookPro systemd[1408]: Started Baloo Idle Monitor.
+[   15.312545] MacbookPro systemd[1408]: Started Portal service (GTK/GNOME implementation).
+[   15.315306] MacbookPro systemd[1408]: Starting Xdg Desktop Portal For KDE...
+[   15.373434] MacbookPro systemd[1408]: Started Xdg Desktop Portal For KDE.
+[   15.386109] MacbookPro /usr/lib/xdg-desktop-portal[1938]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[   15.386178] MacbookPro /usr/lib/xdg-desktop-portal[1938]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[   15.386243] MacbookPro /usr/lib/xdg-desktop-portal[1938]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[   15.411156] MacbookPro systemd[1408]: Started kitty child process: 2048 launched by: 1923.
+[   15.411862] MacbookPro systemd[1408]: Started kitty child process: 2063 launched by: 1971.
+[   15.420600] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:10.778160 addonmanager.cpp:208] Loaded addon fullwidth
+[   15.422613] MacbookPro plasmashell[1500]: Final member StackingOrder is overridden in class QQmlDMAbstractItemModelData. The override won't be used.
+[   15.424936] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:10.782562 addonmanager.cpp:208] Loaded addon chttrans
+[   15.426611] MacbookPro fcitx5[1536]: broker.vala:159: Error loading plugin: libaspell.so.15: 无法打开共享目标文件: 没有那个文件或目录
+[   15.426894] MacbookPro fcitx5[1536]: broker.vala:159: Error loading plugin: libhspell.so.0: 无法打开共享目标文件: 没有那个文件或目录
+[   15.427583] MacbookPro fcitx5[1536]: broker.vala:159: Error loading plugin: libnuspell.so.5: 无法打开共享目标文件: 没有那个文件或目录
+[   15.428325] MacbookPro fcitx5[1536]: broker.vala:159: Error loading plugin: libvoikko.so.1: 无法打开共享目标文件: 没有那个文件或目录
+[   15.428564] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:10.786184 addonmanager.cpp:208] Loaded addon spell
+[   15.440950] MacbookPro systemd[1408]: Started Portal service.
+[   15.442558] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:10.800188 portalsettingmonitor.cpp:97] A new portal show up, start a new query.
+[   15.442582] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:10.800214 portalsettingmonitor.cpp:97] A new portal show up, start a new query.
+[   15.443907] MacbookPro xembedsniproxy[1626]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+[   15.444111] MacbookPro gmenudbusmenuproxy[1622]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+[   15.444415] MacbookPro kactivitymanagerd[1553]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+[   15.444524] MacbookPro polkit-kde-authentication-agent-1[1624]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/1624/root")
+[   15.445863] MacbookPro xdg-desktop-portal-kde[2010]: Namespace  "org.gnome.desktop.interface"  is not supported
+[   15.445877] MacbookPro xdg-desktop-portal-kde[2010]: Namespace  "org.gnome.desktop.interface"  is not supported
+[   15.446172] MacbookPro org_kde_powerdevil[1625]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.org_kde_powerdevil'")
+[   15.448140] MacbookPro ksecretd[1436]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   15.448235] MacbookPro polkit-kde-authentication-agent-1[1624]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Unable to open /proc/1624/root")
+[   15.448248] MacbookPro DiscoverNotifier[1947]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   15.448304] MacbookPro kaccess[1623]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   15.448528] MacbookPro org_kde_powerdevil[1625]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   15.448643] MacbookPro kactivitymanagerd[1553]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+[   15.448847] MacbookPro gmenudbusmenuproxy[1622]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.gmenudbusmenuproxy'")
+[   15.450120] MacbookPro xembedsniproxy[1626]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.xembedsniproxy'")
+[   15.450278] MacbookPro xdg-desktop-portal-kde[2010]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   15.450284] MacbookPro xdg-desktop-portal-kde[2010]: Namespace  "org.gnome.desktop.interface"  is not supported
+[   15.450296] MacbookPro xdg-desktop-portal-kde[2010]: Namespace  "org.gnome.desktop.interface"  is not supported
+[   15.450310] MacbookPro kded6[1494]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   15.450468] MacbookPro systemd[1]: Starting Fingerprint Authentication Daemon...
+[   15.480667] MacbookPro plasmashell[1500]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+[   15.499601] MacbookPro clash-verge[2215]: /usr/bin/xdg-mime: 行 885: qtpaths: 未找到命令
+[   15.587132] MacbookPro systemd[1]: Started Fingerprint Authentication Daemon.
+[   15.616847] MacbookPro clash-verge[2309]: /usr/bin/xdg-mime: 行 885: qtpaths: 未找到命令
+[   15.656744] MacbookPro clash-verge[1920]: 21:35:11.014 INFO  app_lib::utils::resolve:56 T{clash-verge-runtime-0} [ClashVergeRev] Version: 2.5.10
+[   15.657837] MacbookPro clash-verge[1920]: 21:35:11.015 INFO  app_lib::event_handlers:269 T{main} [System] 应用就绪
+[   15.661217] MacbookPro clash-verge-service[1073]: 21:35:11.018 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 1
+[   15.661389] MacbookPro clash-verge-service[1073]: 21:35:11.018 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   15.661389] MacbookPro clash-verge-service[1073]: 21:35:11.018 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /version 1
+[   15.661389] MacbookPro clash-verge-service[1073]: 21:35:11.018 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /version - 200 OK
+[   15.661389] MacbookPro clash-verge-service[1073]: 21:35:11.019 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 2
+[   15.661389] MacbookPro clash-verge-service[1073]: 21:35:11.019 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   15.661432] MacbookPro clash-verge-service[1073]: 21:35:11.019 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 POST /installation 2
+[   15.661622] MacbookPro clash-verge-service[1073]: 21:35:11.019 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ POST /installation - 200 OK
+[   15.662449] MacbookPro clash-verge-service[1073]: 21:35:11.020 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 3
+[   15.662465] MacbookPro clash-verge-service[1073]: 21:35:11.020 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   15.662491] MacbookPro clash-verge-service[1073]: 21:35:11.020 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 3
+[   15.662605] MacbookPro clash-verge[1920]: 21:35:11.020 INFO  app_lib::config::port:238 T{clash-verge-runtime-1} [Service] Service no longer tracks a core for this owner (code 0, active true, pid None); mixed proxy port 7897 is unattributed
+[   15.662638] MacbookPro clash-verge-service[1073]: 21:35:11.020 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[   15.666558] MacbookPro clash-verge[1920]: 21:35:11.024 INFO  app_lib::core::validate:427 T{clash-verge-runtime-1} [Validate] 生成临时配置文件用于验证
+[   15.666765] MacbookPro clash-verge[1920]: 21:35:11.024 INFO  app_lib::core::validate:358 T{clash-verge-runtime-1} [Validate] 开始验证配置文件: /home/<user-redacted>/.local/share/io.github.clash-verge-rev.clash-verge-rev/clash-verge-check.yaml
+[   15.666765] MacbookPro clash-verge[1920]: 21:35:11.024 INFO  app_lib::core::validate:361 T{clash-verge-runtime-1} [Validate] 使用内核: verge-mihomo
+[   15.666788] MacbookPro clash-verge[1920]: 21:35:11.024 INFO  app_lib::core::validate:366 T{clash-verge-runtime-1} [Validate] 验证目录: /home/<user-redacted>/.local/share/io.github.clash-verge-rev.clash-verge-rev
+[   16.011785] MacbookPro clash-verge[1920]: 21:35:11.369 INFO  app_lib::core::validate:386 T{clash-verge-runtime-0} [Validate] -------- 验证结果 --------
+[   16.011785] MacbookPro clash-verge[1920]: 21:35:11.369 INFO  app_lib::core::validate:412 T{clash-verge-runtime-0} [Validate] 验证成功
+[   16.011785] MacbookPro clash-verge[1920]: 21:35:11.369 INFO  app_lib::core::validate:413 T{clash-verge-runtime-0} [Validate] -------- 验证结束 --------
+[   16.012339] MacbookPro clash-verge[1920]: 21:35:11.369 INFO  app_lib::core::tray:368 T{clash-verge-runtime-0} [Tray] 正在从AppHandle创建系统托盘
+[   16.014643] MacbookPro clash-verge[1920]: libayatana-appindicator is deprecated. Please use libayatana-appindicator-glib in newly written code.
+[   16.019383] MacbookPro clash-verge[1920]: 21:35:11.377 INFO  app_lib::core::tray:156 T{clash-verge-runtime-0} [Tray] System tray created successfully
+[   16.019422] MacbookPro clash-verge[1920]: 21:35:11.377 INFO  app_lib::core::timer:172 T{clash-verge-runtime-0} [Timer] Timer initialization completed
+[   16.019422] MacbookPro clash-verge[1920]: 21:35:11.377 INFO  app_lib::core::lightweight:65 T{clash-verge-runtime-0} [Lightweight] 轻量模式已开启
+[   16.022755] MacbookPro clash-verge[1920]: 21:35:11.380 INFO  app_lib::utils::resolve:188 T{clash-verge-runtime-0} [Setup] Silent updater initialized
+[   16.022755] MacbookPro clash-verge[1920]: 21:35:11.380 INFO  app_lib::core::updater:685 T{clash-verge-runtime-0} [System] Silent updater: background task started
+[   16.024022] MacbookPro clash-verge-service[1073]: 21:35:11.381 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 4
+[   16.024041] MacbookPro clash-verge-service[1073]: 21:35:11.381 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   16.024078] MacbookPro clash-verge-service[1073]: 21:35:11.381 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /version 4
+[   16.024089] MacbookPro clash-verge-service[1073]: 21:35:11.381 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /version - 200 OK
+[   16.024142] MacbookPro clash-verge-service[1073]: 21:35:11.381 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 5
+[   16.024142] MacbookPro clash-verge-service[1073]: 21:35:11.381 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   16.024178] MacbookPro clash-verge-service[1073]: 21:35:11.381 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 POST /installation 5
+[   16.024285] MacbookPro clash-verge-service[1073]: 21:35:11.381 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ POST /installation - 200 OK
+[   16.026096] MacbookPro clash-verge[1920]: 21:35:11.383 INFO  app_lib::core::service:996 T{clash-verge-runtime-3} [Service] 服务已运行且版本匹配，直接使用
+[   16.028339] MacbookPro clash-verge-service[1073]: 21:35:11.385 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 6
+[   16.028349] MacbookPro clash-verge-service[1073]: 21:35:11.385 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   16.028460] MacbookPro clash-verge-service[1073]: 21:35:11.386 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 POST /clash/start 6
+[   16.028610] MacbookPro clash-verge-service[1073]: 21:35:11.386 WARN  clash_verge_service_ipc::core::runtime_generation::assets:480 T{main} core "/usr/bin/verge-mihomo" differs from the approved copy "/var/lib/clash-verge-service/cores/verge-mihomo"; running the approved copy. Stage the new core with the elevated service installer (--install-core) for it to take effect.
+[   16.029113] MacbookPro clash-verge-service[1073]: 21:35:11.386 INFO  clash_verge_service_ipc::core::manager:457 T{main} Stopping core
+[   16.029113] MacbookPro clash-verge-service[1073]: 21:35:11.386 INFO  clash_verge_service_ipc::core::manager:486 T{main} No running config to clear
+[   16.056582] MacbookPro clash-verge-service[1073]: 21:35:11.414 INFO  clash_verge_service_ipc::core::runtime_generation::assets:331 T{main} Prepared the runtime generation copied=0 skipped=4 discarded=0
+[   16.056606] MacbookPro clash-verge-service[1073]: 21:35:11.414 INFO  clash_verge_service_ipc::core::manager:390 T{main} Starting core with config: ClashConfig { core_config: CoreConfig { core_path: "/var/lib/clash-verge-service/cores/verge-mihomo", core_ipc_path: "/run/clash-verge-service/users/1000/verge-mihomo.sock", config_path: "/var/lib/clash-verge-service/users/1000/runtime/config.yaml", config_dir: "/var/lib/clash-verge-service/users/1000/runtime" }, log_config: WriterConfig { directory: "/var/lib/clash-verge-service/users/1000/logs", max_log_size: 10485760, max_log_files: 8 } }
+[   16.140391] MacbookPro plasmalogin[1107]: Greeter stopping...
+[   16.140906] MacbookPro systemd[1137]: Stopped target plasma-login-wayland.target.
+[   16.141076] MacbookPro systemd[1137]: Stopping Plasma Login...
+[   16.141167] MacbookPro systemd[1137]: Stopping Plasma Wallpaper on Login screen...
+[   16.142356] MacbookPro plasmalogin-helper[1112]: [PAM] Closing session
+[   16.142387] MacbookPro plasmalogin-helper[1112]: pam_unix(plasmalogin-greeter:session): session closed for user plasmalogin
+[   16.142704] MacbookPro plasmalogin-helper[1112]: [PAM] Ended.
+[   16.143271] MacbookPro plasmalogin[1107]: Auth: plasmalogin-helper exited successfully
+[   16.143286] MacbookPro plasmalogin[1107]: Greeter stopped. PLASMALOGIN::Auth::HELPER_SUCCESS
+[   16.143293] MacbookPro systemd[1]: session-c1.scope: Deactivated successfully.
+[   16.143702] MacbookPro systemd[1137]: Stopped Plasma Wallpaper on Login screen.
+[   16.143750] MacbookPro systemd[1137]: plasma-wallpaper.service: Consumed 468ms CPU time over 8.466s wall clock time, 373.4M memory peak.
+[   16.144123] MacbookPro systemd-logind[791]: Session c1 logged out. Waiting for processes to exit.
+[   16.144615] MacbookPro systemd-logind[791]: Removed session c1.
+[   16.146432] MacbookPro systemd[1]: Starting Provision speaker protection for seat0's user (speakerguardd v2)...
+[   16.155573] MacbookPro systemd[1137]: Stopped Plasma Login.
+[   16.155632] MacbookPro systemd[1137]: plasma-login.service: Consumed 835ms CPU time over 8.478s wall clock time, 402.4M memory peak.
+[   16.155938] MacbookPro systemd[1137]: Stopping KDE Window Manager (Login Manager Version)...
+[   16.191610] MacbookPro systemd[1137]: Stopped KDE Window Manager (Login Manager Version).
+[   16.191696] MacbookPro systemd[1137]: plasma-login-kwin_wayland.service: Consumed 952ms CPU time over 9.047s wall clock time, 810.5M memory peak.
+[   16.198261] MacbookPro speakerguardd-gate[2390]: speakerguardd-gate: starting: j704 (spp3) is gated for v2, the kernel serves both interfaces on AppleJ704 and the upgrade switched this Mac to v2: speakerguardd v2 protects the speakers
+[   16.259887] MacbookPro systemd[1]: speakerguardd-v2-seat.service: Deactivated successfully.
+[   16.260006] MacbookPro systemd[1]: Finished Provision speaker protection for seat0's user (speakerguardd v2).
+[   16.336852] MacbookPro NetworkManager[1050]: <info>  [1796996111.6944] manager: (Meta): new Tun device (/org/freedesktop/NetworkManager/Devices/3)
+[   16.338820] MacbookPro systemd-resolved[591]: Meta: Bus client set search domain list to: ~.
+[   16.339623] MacbookPro systemd-resolved[591]: Meta: Bus client set default route setting: yes
+[   16.340372] MacbookPro systemd-resolved[591]: Meta: Bus client set DNS server list to: 198.18.0.2
+[   16.349288] MacbookPro NetworkManager[1050]: <info>  [1796996111.7069] device (Meta): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[   16.349485] MacbookPro NetworkManager[1050]: <info>  [1796996111.7071] device (Meta): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[   16.349734] MacbookPro NetworkManager[1050]: <info>  [1796996111.7073] device (Meta): Activation: starting connection 'Meta' (<uuid-redacted>)
+[   16.349823] MacbookPro NetworkManager[1050]: <info>  [1796996111.7074] device (Meta): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[   16.349890] MacbookPro NetworkManager[1050]: <info>  [1796996111.7075] device (Meta): state change: prepare -> config (reason 'none', managed-type: 'external')
+[   16.349940] MacbookPro NetworkManager[1050]: <info>  [1796996111.7075] device (Meta): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[   16.350071] MacbookPro NetworkManager[1050]: <info>  [1796996111.7077] device (Meta): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[   16.351387] MacbookPro NetworkManager[1050]: <info>  [1796996111.7090] device (Meta): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[   16.351458] MacbookPro NetworkManager[1050]: <info>  [1796996111.7091] device (Meta): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[   16.351602] MacbookPro NetworkManager[1050]: <info>  [1796996111.7092] device (Meta): Activation: successful, device activated.
+[   16.364155] MacbookPro clash-verge-service[1073]: 21:35:11.721 INFO  clash_verge_service_ipc::core::manager:967 T{main} Secured core IPC socket "/run/clash-verge-service/users/1000/verge-mihomo.sock" for uid 1000
+[   16.385720] MacbookPro clash-verge-service[1073]: 21:35:11.743 INFO  clash_verge_service_ipc::core::server:717 T{main} Core started successfully
+[   16.385763] MacbookPro clash-verge-service[1073]: 21:35:11.743 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ POST /clash/start - 200 OK
+[   16.385821] MacbookPro clash-verge-service[1073]: 21:35:11.743 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 7
+[   16.385833] MacbookPro clash-verge-service[1073]: 21:35:11.743 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   16.385856] MacbookPro clash-verge-service[1073]: 21:35:11.743 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /version 7
+[   16.385870] MacbookPro clash-verge-service[1073]: 21:35:11.743 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /version - 200 OK
+[   16.385896] MacbookPro clash-verge[1920]: 21:35:11.743 INFO  app_lib::core::service:978 T{clash-verge-runtime-1} [Service] 服务成功启动核心 (session generation 29)
+[   16.385896] MacbookPro clash-verge[1920]: 21:35:11.743 INFO  app_lib::core::manager:188 T{clash-verge-runtime-1} [Core] Core running mode changed: NotRunning -> Service
+[   16.528158] MacbookPro clash-verge[1920]: 21:35:11.885 INFO  app_lib::core::sysopt:327 T{clash-verge-runtime-3} [Core] Refreshing system proxy guard...
+[   16.528158] MacbookPro clash-verge[1920]: 21:35:11.885 INFO  app_lib::core::sysopt:336 T{clash-verge-runtime-3} [Core] System proxy guard is disabled.
+[   16.865014] MacbookPro kernel: apple-pmgr-pwrstate 380700000.power-management:power-controller@2c8: sync_state() pending due to 388280000.power-management
+[   16.865115] MacbookPro kernel: apple-pmgr-pwrstate 380700000.power-management:power-controller@2d0: sync_state() pending due to 388280000.power-management
+[   16.865150] MacbookPro kernel: apple-pmgr-pwrstate 380700000.power-management:power-controller@2e0: sync_state() pending due to 388280000.power-management
+[   16.865183] MacbookPro kernel: apple-pmgr-pwrstate 380700000.power-management:power-controller@2d8: sync_state() pending due to 388280000.power-management
+[   18.437011] MacbookPro kernel: apple_sep 30a600000.sep: sensor: identifier present 18 ms after power-on
+[   18.437205] MacbookPro kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[   18.437304] MacbookPro kernel: apple_sep 30a600000.sep: sensor: PLATFORM_IDENTITY done at 18 ms
+[   18.437391] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SENSOR done at 18 ms
+[   18.437484] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[   18.437569] MacbookPro kernel: apple_sep 30a600000.sep: sensor: CLEAR_STATE done at 18 ms
+[   18.437651] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[   18.443009] MacbookPro kernel: apple_sep 30a600000.sep: sensor: serial read done at 24 ms
+[   18.449009] MacbookPro kernel: apple_sep 30a600000.sep: sensor: nonce read done at 30 ms
+[   18.449119] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SERIAL done at 30 ms
+[   18.449221] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SENSOR_NONCE done at 30 ms
+[   18.453016] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_SHARE done at 34 ms
+[   18.462013] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_COMMIT done at 44 ms
+[   18.462196] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[   18.579055] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+[   18.579824] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[   18.580495] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[   18.581150] MacbookPro kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+[   21.386828] MacbookPro clash-verge-service[1073]: 21:35:16.744 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 8
+[   21.388020] MacbookPro clash-verge-service[1073]: 21:35:16.744 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   21.388020] MacbookPro clash-verge-service[1073]: 21:35:16.744 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 8
+[   21.388020] MacbookPro clash-verge-service[1073]: 21:35:16.744 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[   22.006273] MacbookPro accounts-daemon[761]: Unable to open /etc/tcb: 没有那个文件或目录
+[   22.008029] MacbookPro systemd[1]: dbus-:1.4-org.kde.kded.smart@0.service: Deactivated successfully.
+[   22.164147] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:17.521622 waylandmodule.cpp:701] Wayland self diagnose information
+[   22.164147] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:17.521759 waylandmodule.cpp:702] Using Wayland native input method protocol: 1
+[   22.164147] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:17.521783 waylandmodule.cpp:704] Toolkit specific environment variable detected by process:
+[   22.164147] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:17.521803 waylandmodule.cpp:706] GTK_IM_MODULE=
+[   22.165464] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:17.521822 waylandmodule.cpp:707] QT_IM_MODULE=
+[   22.165464] MacbookPro kwin_wayland_wrapper[1536]: I2026-12-11 21:35:17.521840 waylandmodule.cpp:708] QT_IM_MODULES=
+[   25.004929] MacbookPro systemd[1]: dbus-:1.4-org.kde.powerdevil.chargethresholdhelper@0.service: Deactivated successfully.
+[   25.010143] MacbookPro systemd[1]: dbus-:1.4-org.kde.powerdevil.discretegpuhelper@0.service: Deactivated successfully.
+[   25.010489] MacbookPro systemd[1]: dbus-:1.4-org.kde.powerdevil.backlighthelper@0.service: Deactivated successfully.
+[   26.023998] MacbookPro clash-verge[1920]: 21:35:21.381 INFO  app_lib::core::updater:611 T{clash-verge-runtime-0} [System] Silent updater: checking for updates...
+[   26.388981] MacbookPro clash-verge-service[1073]: 21:35:21.746 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 9
+[   26.388981] MacbookPro clash-verge-service[1073]: 21:35:21.746 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   26.390059] MacbookPro clash-verge-service[1073]: 21:35:21.746 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 9
+[   26.390059] MacbookPro clash-verge-service[1073]: 21:35:21.747 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[   26.398965] MacbookPro systemd[1]: Stopping User Manager for UID 960...
+[   26.405780] MacbookPro systemd[1137]: Activating special unit Exit the Session...
+[   26.417339] MacbookPro systemd[1137]: Removed slice User Background Tasks Slice.
+[   26.417624] MacbookPro systemd[1137]: background.slice: Consumed 468ms CPU time over 19.271s wall clock time, 373.5M memory peak.
+[   26.417871] MacbookPro systemd[1137]: Stopped target Main User Target.
+[   26.418451] MacbookPro systemd[1137]: Stopped target Sound Card.
+[   26.419544] MacbookPro systemd[1137]: Stopping Multimedia Service Session Manager...
+[   26.432465] MacbookPro systemd[1137]: Stopped Multimedia Service Session Manager.
+[   26.433096] MacbookPro systemd[1137]: Stopping PipeWire Multimedia Service...
+[   26.459793] MacbookPro systemd[1137]: Stopped PipeWire Multimedia Service.
+[   26.460112] MacbookPro systemd[1137]: Stopped target Basic System.
+[   26.460212] MacbookPro systemd[1137]: Stopped target Paths.
+[   26.460306] MacbookPro systemd[1137]: Stopped target Sockets.
+[   26.460413] MacbookPro systemd[1137]: Stopped target Timers.
+[   26.460549] MacbookPro systemd[1137]: Closed GnuPG network certificate management daemon.
+[   26.460693] MacbookPro systemd[1137]: Closed GNOME Keyring daemon.
+[   26.460839] MacbookPro systemd[1137]: Closed GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[   26.460979] MacbookPro systemd[1137]: Closed GnuPG cryptographic agent and passphrase cache (restricted).
+[   26.461127] MacbookPro systemd[1137]: Closed GnuPG cryptographic agent (ssh-agent emulation).
+[   26.461266] MacbookPro systemd[1137]: Closed GnuPG cryptographic agent and passphrase cache.
+[   26.461402] MacbookPro systemd[1137]: Closed GnuPG public key management service.
+[   26.461982] MacbookPro systemd[1137]: Closed p11-kit server.
+[   26.462137] MacbookPro systemd[1137]: Closed PipeWire PulseAudio.
+[   26.462277] MacbookPro systemd[1137]: Closed PipeWire Multimedia System Sockets.
+[   26.462415] MacbookPro systemd[1137]: Closed Query the User Interactively for a Password.
+[   26.462550] MacbookPro systemd[1137]: Closed Disk Image Download Service Socket.
+[   26.462686] MacbookPro systemd[1137]: Closed Journal Log Access Socket.
+[   26.462822] MacbookPro systemd[1137]: Closed Virtual Machine and Container Registration Service Socket.
+[   26.462957] MacbookPro systemd[1137]: Closed Simple File System Backed Storage Provider.
+[   26.463122] MacbookPro dbus-broker[1238]: Dispatched 936 messages @ 2(±3)μs / message.
+[   26.464123] MacbookPro systemd[1137]: Stopping D-Bus User Message Bus...
+[   26.464548] MacbookPro systemd[1137]: Stopped D-Bus User Message Bus.
+[   26.465152] MacbookPro systemd[1137]: Removed slice User Core Session Slice.
+[   26.465171] MacbookPro systemd[1137]: session.slice: Consumed 1.951s CPU time over 19.337s wall clock time, 1.1G memory peak.
+[   26.465557] MacbookPro systemd[1137]: Closed D-Bus User Message Bus Socket.
+[   26.465859] MacbookPro systemd[1137]: Removed slice User Application Slice.
+[   26.465914] MacbookPro systemd[1137]: Reached target Shutdown.
+[   26.466031] MacbookPro systemd[1137]: Finished Exit the Session.
+[   26.466081] MacbookPro systemd[1137]: Reached target Exit the Session.
+[   26.501302] MacbookPro (sd-pam)[1141]: pam_unix(systemd-user:session): session closed for user plasmalogin
+[   26.501559] MacbookPro systemd-logind[791]: Removed session 1.
+[   26.503485] MacbookPro systemd[1]: user@960.service: Deactivated successfully.
+[   26.504120] MacbookPro systemd[1]: Stopped User Manager for UID 960.
+[   26.504307] MacbookPro systemd[1]: user@960.service: Consumed 2.673s CPU time over 19.608s wall clock time, 1.5G memory peak.
+[   26.506509] MacbookPro systemd[1]: Stopping User Runtime Directory /run/user/960...
+[   26.517709] MacbookPro systemd[1]: run-user-960.mount: Deactivated successfully.
+[   26.518335] MacbookPro systemd[1]: user-runtime-dir@960.service: Deactivated successfully.
+[   26.518495] MacbookPro systemd[1]: Stopped User Runtime Directory /run/user/960.
+[   26.519684] MacbookPro systemd[1]: Removed slice User Slice of UID 960.
+[   26.519739] MacbookPro systemd[1]: user-960.slice: Consumed 2.721s CPU time over 19.660s wall clock time, 1.5G memory peak.
+[   31.390935] MacbookPro clash-verge-service[1073]: 21:35:26.748 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 10
+[   31.390935] MacbookPro clash-verge-service[1073]: 21:35:26.748 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   31.392298] MacbookPro clash-verge-service[1073]: 21:35:26.748 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 10
+[   31.392298] MacbookPro clash-verge-service[1073]: 21:35:26.749 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[   31.827434] MacbookPro clash-verge[1920]: 21:35:27.184 INFO  app_lib::core::updater:617 T{clash-verge-runtime-0} [System] Silent updater: no update available
+[   34.735018] MacbookPro systemd[1408]: app-j704\x2dsep\x2dcapture@autostart.service: Consumed 355ms CPU time over 19.541s wall clock time, 187.5M memory peak.
+[   34.974020] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[   34.986232] MacbookPro kernel: apple_sep 30a600000.sep: verify: post-result steps done 16 ms after the touch was finished
+[   35.616546] MacbookPro systemd-timesyncd[595]: Contacted time server 198.18.0.6:123 (2.arch.pool.ntp.org).
+[   35.616789] MacbookPro systemd-timesyncd[595]: Initial clock synchronization to Fri 2026-12-11 21:35:30.718172 CST.
+[   36.393289] MacbookPro clash-verge-service[1073]: 21:35:31.750 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 11
+[   36.393289] MacbookPro clash-verge-service[1073]: 21:35:31.750 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   36.393513] MacbookPro clash-verge-service[1073]: 21:35:31.751 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 11
+[   36.393618] MacbookPro clash-verge-service[1073]: 21:35:31.751 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[   36.403848] MacbookPro systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[   41.395278] MacbookPro clash-verge-service[1073]: 21:35:36.752 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 12
+[   41.395278] MacbookPro clash-verge-service[1073]: 21:35:36.752 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   41.396615] MacbookPro clash-verge-service[1073]: 21:35:36.753 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 12
+[   41.396615] MacbookPro clash-verge-service[1073]: 21:35:36.753 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[   41.446211] MacbookPro systemd[1]: systemd-localed.service: Deactivated successfully.
+[   46.398577] MacbookPro clash-verge-service[1073]: 21:35:41.756 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 13
+[   46.399897] MacbookPro clash-verge-service[1073]: 21:35:41.756 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   46.399897] MacbookPro clash-verge-service[1073]: 21:35:41.756 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 13
+[   46.399897] MacbookPro clash-verge-service[1073]: 21:35:41.757 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[   47.068546] MacbookPro polkit-kde-authentication-agent-1[1624]: Listener adapter polkit_qt_listener_initiate_authentication
+[   47.068555] MacbookPro polkit-kde-authentication-agent-1[1624]: GSimpleAsyncResult: 0xaaab04b7e5c0
+[   47.068557] MacbookPro polkit-kde-authentication-agent-1[1624]: polkit_qt_listener_initiate_authentication callback for  0xaaab04b22230
+[   47.068562] MacbookPro polkit-kde-authentication-agent-1[1624]: Initiating authentication
+[   47.072340] MacbookPro polkit-kde-authentication-agent-1[1624]: Action description has been found
+[   47.334966] MacbookPro polkit-kde-authentication-agent-1[1624]: qrc:/qml/QuickAuthDialog.qml:57:5: QML Shortcut: Shortcut: Only binding to one of multiple key bindings associated with 70. Use 'sequences: [ <key> ]' to bind to all of them.
+[   47.341501] MacbookPro polkit-kde-authentication-agent-1[1624]: User:  "unix-user:wyr"
+[   47.343512] MacbookPro polkit-kde-authentication-agent-1[1624]: Trying again
+[   47.343691] MacbookPro kwin_wayland[1489]: Input method is trying to show itself but without a context. Aborting.
+[   47.345806] MacbookPro systemd[1]: Created slice Slice /system/polkit-agent-helper.
+[   47.347021] MacbookPro systemd[1]: Starting Authorization Manager Agent Helper (PID 1624/UID 1000)...
+[   47.378603] MacbookPro speakerguardd-session[1666]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+[   47.380045] MacbookPro speakerguardd[1133]: sense binding offered: the engine's sense input is the one the self-check proved
+[   47.401219] MacbookPro polkit-kde-authentication-agent-1[1624]: showInfo
+[   47.401228] MacbookPro polkit-kde-authentication-agent-1[1624]: Info:  "Place your right index finger on the fingerprint reader"
+[   47.405009] MacbookPro kernel: apple_sep 30a600000.sep: sensor: identifier present 18 ms after power-on
+[   47.405158] MacbookPro kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[   47.405229] MacbookPro kernel: apple_sep 30a600000.sep: sensor: PLATFORM_IDENTITY done at 18 ms
+[   47.405287] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SENSOR done at 18 ms
+[   47.405347] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[   47.405405] MacbookPro kernel: apple_sep 30a600000.sep: sensor: CLEAR_STATE done at 18 ms
+[   47.405462] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[   47.405520] MacbookPro kernel: apple_sep 30a600000.sep: sensor: serial read done at 19 ms
+[   47.411720] MacbookPro speakerguardd[1133]: protection granted
+[   47.412006] MacbookPro kernel: apple_sep 30a600000.sep: sensor: nonce read done at 25 ms
+[   47.412085] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SERIAL done at 25 ms
+[   47.412144] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SENSOR_NONCE done at 25 ms
+[   47.412206] MacbookPro kernel: snd-soc-macaudio sound: Speaker protection granted
+[   47.416013] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_SHARE done at 29 ms
+[   47.418211] MacbookPro speakerguardd-session[1666]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+[   47.420056] MacbookPro speakerguardd[1133]: engine sense binding: not bound: the unit has no LSID companion
+[   47.427011] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_COMMIT done at 41 ms
+[   47.427143] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[   47.510041] MacbookPro speakerguardd[1133]: wake: the first 855 frames (17.8 ms) held until the amps played; 0 frames over capacity since start
+[   47.532010] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 3
+[   47.532140] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[   47.532206] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[   47.532268] MacbookPro kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 3
+[   49.103072] MacbookPro kernel: apple_sep 30a600000.sep: verify: enclave matched identity <identity-redacted> (host index present)
+[   49.103914] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[   49.103990] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 3
+[   49.104075] MacbookPro kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
+[   49.107182] MacbookPro polkit-kde-authentication-agent-1[1624]: COMPLETED
+[   49.107189] MacbookPro polkit-kde-authentication-agent-1[1624]: Completed:  true
+[   49.107191] MacbookPro polkit-kde-authentication-agent-1[1624]: Finishing obtaining privileges
+[   49.107195] MacbookPro polkit-kde-authentication-agent-1[1624]: Listener adapter polkit_qt_listener_initiate_authentication_finish
+[   49.107200] MacbookPro polkit-kde-authentication-agent-1[1624]: polkit_qt_listener_initiate_authentication_finish callback for  0xaaab04b22230
+[   49.107231] MacbookPro polkit-kde-authentication-agent-1[1624]: Finish obtain authorization: true
+[   49.107266] MacbookPro polkit-kde-authentication-agent-1[1624]: Dialog cancelled
+[   49.107269] MacbookPro polkit-kde-authentication-agent-1[1624]: Finishing obtaining privileges
+[   49.107271] MacbookPro polkit-kde-authentication-agent-1[1624]: Finish obtain authorization: true
+[   49.110275] MacbookPro pkexec[2605]: pam_unix(polkit-1:session): session opened for user root(uid=0) by wyr(uid=1000)
+[   49.110599] MacbookPro pkexec[2605]: wyr: Executing command [USER=root] [TTY=unknown] [CWD=/home/wyr] [COMMAND=/usr/bin/sh -c grep -E "^default_entry" /boot/efi/limine.conf; cat /boot/efi/aura-try]
+[   49.207973] MacbookPro systemd[1]: polkit-agent-helper@0-24611-1624_37085-1000.service: Deactivated successfully.
+[   49.208112] MacbookPro systemd[1]: Finished Authorization Manager Agent Helper (PID 1624/UID 1000).
+[   49.265009] MacbookPro kernel: apple_sep 30a600000.sep: sbio: the enclave has a background operation result ready
+[   49.284010] MacbookPro kernel: apple_sep 30a600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+[   49.284213] MacbookPro kernel: apple_sep 30a600000.sep: sbio: background result (after a match result): TemplatesUpdated
+[   49.653012] MacbookPro kernel: apple_sep 30a600000.sep: sbio: template update persisted (user, then master)
+[   49.663006] MacbookPro kernel: apple_sep 30a600000.sep: verify: post-result steps done 559 ms after the touch was finished
+[   51.401219] MacbookPro clash-verge-service[1073]: 21:35:46.758 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 14
+[   51.401219] MacbookPro clash-verge-service[1073]: 21:35:46.758 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[   51.402690] MacbookPro clash-verge-service[1073]: 21:35:46.758 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 14
+[   51.402690] MacbookPro clash-verge-service[1073]: 21:35:46.759 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[   53.229722] MacbookPro speakerguardd-session[1666]: speakerguardd-session: granted=1 links=1 carrier=1 play=0 report=ok
+[   53.332762] MacbookPro speakerguardd[1133]: nothing plays: protection released, granted again when a stream starts
+[   53.333124] MacbookPro kernel: snd-soc-macaudio sound: Speaker protection withdrawn: released by the owner
+[   53.334276] MacbookPro speakerguardd-session[1666]: speakerguardd-session: granted=0 links=1 carrier=1 play=0 report=ok
+[   53.840314] MacbookPro speakerguardd[1133]: protection ready: every check holds; the protect stage idles until a stream starts
+[   54.100683] MacbookPro speakerguardd[1133]: sense binding withdrawn
