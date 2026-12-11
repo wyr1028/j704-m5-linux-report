@@ -220,3 +220,10 @@ rjianwei 在 [#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomm
 - [linux#4117](https://github.com/aurora-silicon/linux/issues/4117)：classic `0x29` `DCPDPCECInterface` 的 CEC 注册修复已合并为 `0754472b09fb`；J704 属于 classic 布局，需要带该修复的内核 + HDMI sink 才能验证 `/dev/cec0`。
 - 网站 [PR #79](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/79)（风扇）和 [PR #80](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/80)（摄像头/raw V4L2）已合并。[PR #81](https://github.com/aurora-silicon/aurora-silicon.github.io/pull/81) 已把 4.49 改成 4491 MiB/s（4.39 GiB/s）并补 `Tested:`/`Risk:`，bot 在 `0039a18` APPROVED，等人工/CI。
 - 验证板 [PR #49](https://github.com/aurora-silicon/hardware-validation/pull/49)：J704 的 camera/center-stage/jpeg/prores/scaler/nvme 行更新为 1440×1080/1920×1080 抓帧、raw V4L2 结果和 4491 MiB/s 直读；`tools/hv check` 通过，generated pages 已 render。
+
+## 19. 2026-12-11 release pin check：-58 仍早于 3791/5019/5190
+
+- alarm-aurora 的 `linux-aurora 7.3.0.aurora1-58` pin 为 `84734bd09c79`（main 2026-12-07T12:09:34Z）。
+- 该 pin 在 `#4549`（12-05 16:38Z）和 `#4365`（12-06 01:06Z）之后，所以 J704 DT 有 `actuator`/`tp-accel` 和 `pmu_rtc`。
+- 该 pin 在 `#5019`（12-07 14:39Z）、`#3791`（12-07 21:45Z）、`#5190`（12-08 22:39Z）之前，所以 J704 DT 仍没有 `sep`、`sleep-controller`、`apple,camera-indicator`、`apple,display-power`；包内也没有 MCTF。
+- 因此升级到 -58 会带来触控板 haptic 节点和 PMU RTC，但 **不会替代当前自定义 stage2 的 SEP/deep sleep**，也不会让摄像头指示灯/CEC 在 J704 上出现。需要等 12-08 之后 pin 的版本。记录：[followup-20261211](../evidence/followup-20261211/README.txt)。
