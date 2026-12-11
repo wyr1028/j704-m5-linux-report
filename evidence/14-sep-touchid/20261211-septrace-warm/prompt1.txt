@@ -1,0 +1,27 @@
+[  198.390009] MacbookPro kernel: snd-soc-macaudio sound: Speaker protection granted
+[  198.486010] MacbookPro kernel: apple_sep 30a600000.sep: sensor: identifier present 18 ms after power-on
+[  198.486153] MacbookPro kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[  198.486219] MacbookPro kernel: apple_sep 30a600000.sep: sensor: PLATFORM_IDENTITY done at 18 ms
+[  198.486281] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SENSOR done at 18 ms
+[  198.486340] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[  198.486399] MacbookPro kernel: apple_sep 30a600000.sep: sensor: CLEAR_STATE done at 18 ms
+[  198.486458] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[  198.492007] MacbookPro kernel: apple_sep 30a600000.sep: sensor: serial read done at 24 ms
+[  198.498008] MacbookPro kernel: apple_sep 30a600000.sep: sensor: nonce read done at 30 ms
+[  198.498090] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SERIAL done at 30 ms
+[  198.498151] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SENSOR_NONCE done at 30 ms
+[  198.502010] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_SHARE done at 34 ms
+[  198.511007] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_COMMIT done at 44 ms
+[  198.511109] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[  198.613051] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+[  198.613265] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[  198.613450] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[  198.613631] MacbookPro kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+[  204.301024] MacbookPro kernel: snd-soc-macaudio sound: Speaker protection withdrawn: released by the owner
+[  206.605077] MacbookPro kernel: apple_sep 30a600000.sep: verify: enclave matched identity <identity-redacted> (host index present)
+[  206.616016] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[  206.616274] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 2
+[  206.616472] MacbookPro kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
+[  206.778012] MacbookPro kernel: apple_sep 30a600000.sep: sbio: the enclave has a background operation result ready
+[  206.797009] MacbookPro kernel: apple_sep 30a600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+[  206.797133] MacbookPro kernel: apple_sep 30a600000.sep: sbio: background result (after a match result): TemplatesUpdated

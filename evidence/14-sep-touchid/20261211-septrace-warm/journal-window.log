@@ -1,0 +1,177 @@
+[  192.569290] MacbookPro clash-verge-service[1118]: 20:38:17.805 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 46
+[  192.570515] MacbookPro clash-verge-service[1118]: 20:38:17.805 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  192.570515] MacbookPro clash-verge-service[1118]: 20:38:17.805 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 46
+[  192.570515] MacbookPro clash-verge-service[1118]: 20:38:17.806 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[  196.765833] MacbookPro sudo[4660]:      wyr : a password is required ; PWD=/home/<user-redacted> ; USER=root ; COMMAND=/usr/bin/true
+[  197.571673] MacbookPro clash-verge-service[1118]: 20:38:22.807 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 47
+[  197.572810] MacbookPro clash-verge-service[1118]: 20:38:22.807 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  197.572810] MacbookPro clash-verge-service[1118]: 20:38:22.807 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 47
+[  197.572810] MacbookPro clash-verge-service[1118]: 20:38:22.808 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[  198.206328] MacbookPro polkit-kde-authentication-agent-1[3236]: Listener adapter polkit_qt_listener_initiate_authentication
+[  198.206342] MacbookPro polkit-kde-authentication-agent-1[3236]: GSimpleAsyncResult: 0xaaaab1b7dd70
+[  198.206348] MacbookPro polkit-kde-authentication-agent-1[3236]: polkit_qt_listener_initiate_authentication callback for  0xaaaab1b7ea20
+[  198.206356] MacbookPro polkit-kde-authentication-agent-1[3236]: Initiating authentication
+[  198.213270] MacbookPro polkit-kde-authentication-agent-1[3236]: Action description has been found
+[  198.299975] MacbookPro polkit-kde-authentication-agent-1[3236]: qrc:/qml/QuickAuthDialog.qml:57:5: QML Shortcut: Shortcut: Only binding to one of multiple key bindings associated with 70. Use 'sequences: [ <key> ]' to bind to all of them.
+[  198.304062] MacbookPro polkit-kde-authentication-agent-1[3236]: User:  "unix-user:wyr"
+[  198.305892] MacbookPro polkit-kde-authentication-agent-1[3236]: Trying again
+[  198.306057] MacbookPro kwin_wayland[3107]: Input method is trying to show itself but without a context. Aborting.
+[  198.308282] MacbookPro systemd[1]: Created slice Slice /system/polkit-agent-helper.
+[  198.309535] MacbookPro systemd[1]: Starting Authorization Manager Agent Helper (PID 3236/UID 1000)...
+[  198.347795] MacbookPro systemd[1]: Starting Fingerprint Authentication Daemon...
+[  198.357125] MacbookPro speakerguardd-session[1846]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+[  198.358215] MacbookPro speakerguardd[1390]: sense binding offered: the engine's sense input is the one the self-check proved
+[  198.389909] MacbookPro speakerguardd[1390]: protection granted
+[  198.390009] MacbookPro kernel: snd-soc-macaudio sound: Speaker protection granted
+[  198.394497] MacbookPro speakerguardd-session[1846]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+[  198.398262] MacbookPro speakerguardd[1390]: engine sense binding: not bound: the unit has no LSID companion
+[  198.462920] MacbookPro systemd[1]: Started Fingerprint Authentication Daemon.
+[  198.466470] MacbookPro polkit-kde-authentication-agent-1[3236]: showInfo
+[  198.466481] MacbookPro polkit-kde-authentication-agent-1[3236]: Info:  "Place your right index finger on the fingerprint reader"
+[  198.486010] MacbookPro kernel: apple_sep 30a600000.sep: sensor: identifier present 18 ms after power-on
+[  198.486153] MacbookPro kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[  198.486219] MacbookPro kernel: apple_sep 30a600000.sep: sensor: PLATFORM_IDENTITY done at 18 ms
+[  198.486281] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SENSOR done at 18 ms
+[  198.486340] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[  198.486399] MacbookPro kernel: apple_sep 30a600000.sep: sensor: CLEAR_STATE done at 18 ms
+[  198.486458] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[  198.488229] MacbookPro speakerguardd[1390]: wake: the first 1367 frames (28.5 ms) held until the amps played; 0 frames over capacity since start
+[  198.492007] MacbookPro kernel: apple_sep 30a600000.sep: sensor: serial read done at 24 ms
+[  198.498008] MacbookPro kernel: apple_sep 30a600000.sep: sensor: nonce read done at 30 ms
+[  198.498090] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SERIAL done at 30 ms
+[  198.498151] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SENSOR_NONCE done at 30 ms
+[  198.502010] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_SHARE done at 34 ms
+[  198.511007] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_COMMIT done at 44 ms
+[  198.511109] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[  198.613051] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+[  198.613265] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[  198.613450] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[  198.613631] MacbookPro kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+[  201.239906] MacbookPro polkit-kde-authentication-agent-1[3236]: Dialog accepted
+[  202.574346] MacbookPro clash-verge-service[1118]: 20:38:27.810 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 48
+[  202.574346] MacbookPro clash-verge-service[1118]: 20:38:27.810 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  202.575643] MacbookPro clash-verge-service[1118]: 20:38:27.810 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 48
+[  202.575643] MacbookPro clash-verge-service[1118]: 20:38:27.810 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[  204.212624] MacbookPro speakerguardd-session[1846]: speakerguardd-session: granted=1 links=1 carrier=1 play=0 report=ok
+[  204.300200] MacbookPro speakerguardd[1390]: nothing plays: protection released, granted again when a stream starts
+[  204.301024] MacbookPro kernel: snd-soc-macaudio sound: Speaker protection withdrawn: released by the owner
+[  204.301790] MacbookPro speakerguardd-session[1846]: speakerguardd-session: granted=0 links=1 carrier=1 play=0 report=ok
+[  204.808555] MacbookPro speakerguardd[1390]: protection ready: every check holds; the protect stage idles until a stream starts
+[  205.069655] MacbookPro speakerguardd[1390]: sense binding withdrawn
+[  206.605077] MacbookPro kernel: apple_sep 30a600000.sep: verify: enclave matched identity <identity-redacted> (host index present)
+[  206.616016] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[  206.616274] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 2
+[  206.616472] MacbookPro kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
+[  206.618633] MacbookPro polkit-kde-authentication-agent-1[3236]: COMPLETED
+[  206.618646] MacbookPro polkit-kde-authentication-agent-1[3236]: Completed:  true
+[  206.618651] MacbookPro polkit-kde-authentication-agent-1[3236]: Finishing obtaining privileges
+[  206.618660] MacbookPro polkit-kde-authentication-agent-1[3236]: Listener adapter polkit_qt_listener_initiate_authentication_finish
+[  206.618669] MacbookPro polkit-kde-authentication-agent-1[3236]: polkit_qt_listener_initiate_authentication_finish callback for  0xaaaab1b7ea20
+[  206.618729] MacbookPro polkit-kde-authentication-agent-1[3236]: Finish obtain authorization: true
+[  206.618799] MacbookPro polkit-kde-authentication-agent-1[3236]: Dialog cancelled
+[  206.618805] MacbookPro polkit-kde-authentication-agent-1[3236]: Finishing obtaining privileges
+[  206.618813] MacbookPro polkit-kde-authentication-agent-1[3236]: Finish obtain authorization: true
+[  206.622130] MacbookPro pkexec[4662]: pam_unix(polkit-1:session): session opened for user root(uid=0) by wyr(uid=1000)
+[  206.622454] MacbookPro pkexec[4662]: wyr: Executing command [USER=root] [TTY=unknown] [CWD=/home/wyr] [COMMAND=/usr/bin/sh -c ls /sys/kernel/tracing/events | head -40; echo ---; find /sys/kernel/tracing/events -maxdepth 2 -type d | grep -Ei "iomfb|dcp|drm|apple" | head -40]
+[  206.719531] MacbookPro systemd[1]: polkit-agent-helper@0-4113-3236_32969-1000.service: Deactivated successfully.
+[  206.719730] MacbookPro systemd[1]: Finished Authorization Manager Agent Helper (PID 3236/UID 1000).
+[  206.778012] MacbookPro kernel: apple_sep 30a600000.sep: sbio: the enclave has a background operation result ready
+[  206.797009] MacbookPro kernel: apple_sep 30a600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+[  206.797133] MacbookPro kernel: apple_sep 30a600000.sep: sbio: background result (after a match result): TemplatesUpdated
+[  207.167023] MacbookPro kernel: apple_sep 30a600000.sep: sbio: template update persisted (user, then master)
+[  207.178028] MacbookPro kernel: apple_sep 30a600000.sep: verify: post-result steps done 572 ms after the touch was finished
+[  207.576497] MacbookPro clash-verge-service[1118]: 20:38:32.812 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 49
+[  207.577698] MacbookPro clash-verge-service[1118]: 20:38:32.812 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  207.577698] MacbookPro clash-verge-service[1118]: 20:38:32.812 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 49
+[  207.577698] MacbookPro clash-verge-service[1118]: 20:38:32.813 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[  212.578371] MacbookPro clash-verge-service[1118]: 20:38:37.814 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 50
+[  212.579079] MacbookPro clash-verge-service[1118]: 20:38:37.814 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  212.579079] MacbookPro clash-verge-service[1118]: 20:38:37.814 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 50
+[  212.579079] MacbookPro clash-verge-service[1118]: 20:38:37.814 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[  217.580594] MacbookPro clash-verge-service[1118]: 20:38:42.816 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 51
+[  217.581208] MacbookPro clash-verge-service[1118]: 20:38:42.816 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  217.581208] MacbookPro clash-verge-service[1118]: 20:38:42.816 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 51
+[  217.581208] MacbookPro clash-verge-service[1118]: 20:38:42.817 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[  222.582524] MacbookPro clash-verge-service[1118]: 20:38:47.818 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 52
+[  222.584082] MacbookPro clash-verge-service[1118]: 20:38:47.818 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  222.584082] MacbookPro clash-verge-service[1118]: 20:38:47.818 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 52
+[  222.584082] MacbookPro clash-verge-service[1118]: 20:38:47.819 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[  226.302590] MacbookPro polkit-kde-authentication-agent-1[3236]: Listener adapter polkit_qt_listener_initiate_authentication
+[  226.302598] MacbookPro polkit-kde-authentication-agent-1[3236]: GSimpleAsyncResult: 0xfffefc0029f0
+[  226.302601] MacbookPro polkit-kde-authentication-agent-1[3236]: polkit_qt_listener_initiate_authentication callback for  0xaaaab1b7ea20
+[  226.302606] MacbookPro polkit-kde-authentication-agent-1[3236]: Initiating authentication
+[  226.305021] MacbookPro polkit-kde-authentication-agent-1[3236]: Action description has been found
+[  226.358597] MacbookPro polkit-kde-authentication-agent-1[3236]: qrc:/qml/QuickAuthDialog.qml:57:5: QML Shortcut: Shortcut: Only binding to one of multiple key bindings associated with 70. Use 'sequences: [ <key> ]' to bind to all of them.
+[  226.363402] MacbookPro polkit-kde-authentication-agent-1[3236]: User:  "unix-user:wyr"
+[  226.390784] MacbookPro polkit-kde-authentication-agent-1[3236]: Trying again
+[  226.390941] MacbookPro kwin_wayland[3107]: Input method is trying to show itself but without a context. Aborting.
+[  226.394878] MacbookPro systemd[1]: Starting Authorization Manager Agent Helper (PID 3236/UID 1000)...
+[  226.399677] MacbookPro speakerguardd-session[1846]: speakerguardd-session: granted=0 links=1 carrier=1 play=1 report=ok
+[  226.399870] MacbookPro speakerguardd[1390]: sense binding offered: the engine's sense input is the one the self-check proved
+[  226.399870] MacbookPro speakerguardd[1390]: engine sense binding: none
+[  226.411536] MacbookPro speakerguardd[1390]: protection granted
+[  226.412009] MacbookPro kernel: snd-soc-macaudio sound: Speaker protection granted
+[  226.418466] MacbookPro speakerguardd-session[1846]: speakerguardd-session: granted=1 links=1 carrier=1 play=1 report=ok
+[  226.434010] MacbookPro kernel: apple_sep 30a600000.sep: verify: a new authentication; bringing the sensor up afresh instead of reusing it
+[  226.439879] MacbookPro speakerguardd[1390]: engine sense binding: not bound: the unit has no LSID companion
+[  226.453222] MacbookPro polkit-kde-authentication-agent-1[3236]: showInfo
+[  226.453233] MacbookPro polkit-kde-authentication-agent-1[3236]: Info:  "Place your right index finger on the fingerprint reader"
+[  226.464009] MacbookPro kernel: apple_sep 30a600000.sep: sensor: identifier present 19 ms after power-on
+[  226.464222] MacbookPro kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[  226.464326] MacbookPro kernel: apple_sep 30a600000.sep: sensor: PLATFORM_IDENTITY done at 19 ms
+[  226.464427] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SENSOR done at 19 ms
+[  226.464539] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[  226.464659] MacbookPro kernel: apple_sep 30a600000.sep: sensor: CLEAR_STATE done at 19 ms
+[  226.464762] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[  226.470010] MacbookPro kernel: apple_sep 30a600000.sep: sensor: serial read done at 25 ms
+[  226.477005] MacbookPro kernel: apple_sep 30a600000.sep: sensor: nonce read done at 32 ms
+[  226.477111] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SERIAL done at 32 ms
+[  226.477175] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SENSOR_NONCE done at 32 ms
+[  226.479859] MacbookPro speakerguardd[1390]: wake: the first 829 frames (17.3 ms) held until the amps played; 0 frames over capacity since start
+[  226.481004] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_SHARE done at 36 ms
+[  226.491005] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_COMMIT done at 46 ms
+[  226.491069] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[  226.594046] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 3
+[  226.594134] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[  226.594193] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[  226.594247] MacbookPro kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 3
+[  227.584344] MacbookPro clash-verge-service[1118]: 20:38:52.820 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 53
+[  227.584344] MacbookPro clash-verge-service[1118]: 20:38:52.820 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  227.585623] MacbookPro clash-verge-service[1118]: 20:38:52.820 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 53
+[  227.585623] MacbookPro clash-verge-service[1118]: 20:38:52.820 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[  229.846024] MacbookPro kernel: apple_sep 30a600000.sep: verify: enclave matched identity <identity-redacted> (host index present)
+[  229.846341] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[  229.846564] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 3
+[  229.846760] MacbookPro kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
+[  229.851033] MacbookPro polkit-kde-authentication-agent-1[3236]: COMPLETED
+[  229.851046] MacbookPro polkit-kde-authentication-agent-1[3236]: Completed:  true
+[  229.851052] MacbookPro polkit-kde-authentication-agent-1[3236]: Finishing obtaining privileges
+[  229.851062] MacbookPro polkit-kde-authentication-agent-1[3236]: Listener adapter polkit_qt_listener_initiate_authentication_finish
+[  229.851070] MacbookPro polkit-kde-authentication-agent-1[3236]: polkit_qt_listener_initiate_authentication_finish callback for  0xaaaab1b7ea20
+[  229.851143] MacbookPro polkit-kde-authentication-agent-1[3236]: Finish obtain authorization: true
+[  229.851204] MacbookPro polkit-kde-authentication-agent-1[3236]: Dialog cancelled
+[  229.851210] MacbookPro polkit-kde-authentication-agent-1[3236]: Finishing obtaining privileges
+[  229.851218] MacbookPro polkit-kde-authentication-agent-1[3236]: Finish obtain authorization: true
+[  229.853573] MacbookPro pkexec[4837]: pam_unix(polkit-1:session): session opened for user root(uid=0) by wyr(uid=1000)
+[  229.853848] MacbookPro pkexec[4837]: wyr: Executing command [USER=root] [TTY=unknown] [CWD=/home/wyr] [COMMAND=/usr/bin/sh -c grep -E "^default_entry" /boot/efi/limine.conf; echo ---; cat /boot/efi/aura-try]
+[  229.951926] MacbookPro systemd[1]: polkit-agent-helper@1-20515-3236_32969-1000.service: Deactivated successfully.
+[  229.952135] MacbookPro systemd[1]: Finished Authorization Manager Agent Helper (PID 3236/UID 1000).
+[  230.008010] MacbookPro kernel: apple_sep 30a600000.sep: sbio: the enclave has a background operation result ready
+[  230.027005] MacbookPro kernel: apple_sep 30a600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+[  230.027074] MacbookPro kernel: apple_sep 30a600000.sep: sbio: background result (after a match result): TemplatesUpdated
+[  230.399054] MacbookPro kernel: apple_sep 30a600000.sep: sbio: template update persisted (user, then master)
+[  230.409039] MacbookPro kernel: apple_sep 30a600000.sep: verify: post-result steps done 562 ms after the touch was finished
+[  232.292226] MacbookPro speakerguardd-session[1846]: speakerguardd-session: granted=1 links=1 carrier=1 play=0 report=ok
+[  232.392031] MacbookPro speakerguardd[1390]: nothing plays: protection released, granted again when a stream starts
+[  232.393071] MacbookPro kernel: snd-soc-macaudio sound: Speaker protection withdrawn: released by the owner
+[  232.394320] MacbookPro speakerguardd-session[1846]: speakerguardd-session: granted=0 links=1 carrier=1 play=0 report=ok
+[  232.586959] MacbookPro clash-verge-service[1118]: 20:38:57.822 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 54
+[  232.586959] MacbookPro clash-verge-service[1118]: 20:38:57.822 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  232.586959] MacbookPro clash-verge-service[1118]: 20:38:57.822 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 54
+[  232.588181] MacbookPro clash-verge-service[1118]: 20:38:57.823 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK
+[  232.899961] MacbookPro speakerguardd[1390]: protection ready: every check holds; the protect stage idles until a stream starts
+[  233.163547] MacbookPro speakerguardd[1390]: sense binding withdrawn
+[  237.588585] MacbookPro clash-verge-service[1118]: 20:39:02.824 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /magic 55
+[  237.589884] MacbookPro clash-verge-service[1118]: 20:39:02.824 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /magic - 200 OK
+[  237.589884] MacbookPro clash-verge-service[1118]: 20:39:02.824 INFO  kode_bridge::ipc_http_server:674 T{main} 👤 GET /status 55
+[  237.589884] MacbookPro clash-verge-service[1118]: 20:39:02.825 INFO  kode_bridge::ipc_http_server:707 T{main} ✅ GET /status - 200 OK

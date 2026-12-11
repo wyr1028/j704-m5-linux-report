@@ -1,0 +1,59 @@
+boot_id=<uuid-redacted>
+captured_utc=2026-12-11T12:39:27Z
+uptime=262.74s
+Linux MacbookPro 7.3.0-j704-s2rtest #1 SMP PREEMPT_DYNAMIC Sun Dec  6 12:07:42 CST 2026 aarch64 GNU/Linux
+cmdline=root=UUID=<uuid-redacted> rw rootflags=subvol=root arm64.nomte user4k=on quiet loglevel=3 console=tty0 splash apple_sep.sensor_trace=1
+
+## sep diag (after the two prompts)
+device=/sys/bus/platform/devices/30a600000.sep
+abi=3
+attach=attached
+attach_ms=617
+boot=warm
+capture_frame_errors=0
+endpoint_names=cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac
+endpoints=12
+hibe=idle
+hwrng=registered
+keybag=present
+keystore=open
+local_policy_digest=cat: /sys/bus/platform/devices/30a600000.sep/diag/local_policy_digest: 权限不够
+matching=unverified
+os_identity=chosen
+pnon=read
+policy=xart_writes=1 provision_keybag=1 xart_guard=1 trusted_keys=1 filevault_api=1 xarm_trace=0 refkey_v2=0 identity_override=0 identity_source=dt
+profile=T8142/J813, J815
+protocol=variant5
+ready_ms=1451
+restore=restored
+sensor=online
+sensor_attach=attached
+sensor_bringup_failures=0
+skdl=idle
+sleep=awake
+sleeps=0
+sse=idle
+sse_events=0
+stac=online
+stac_onlines=1
+touchid=ready
+trusted=ready
+unhandled_messages=0
+xarm_failures=0
+xart=enabled
+xart_guard=1
+xart_guard_list=loaded
+xart_guard_refusals=0
+
+## apple_sep params
+keystore_only=0
+sensor_spi_mode=4294967295
+sleep_refuse_before_send=N
+
+## fprintd
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user wyr on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
+crw------- 1 root root 10, 261 Dec11日 20:35 /dev/sep-bio
