@@ -77,6 +77,12 @@ verify: match operation ended (MATCH_CANCEL)
 
 这个窗口里按下的手指不被匹配，调用方（`sudo`）看到的是 `验证超时`；第二个提示就正常 `verify-match`。deep suspend/resume 之后**第一次按压即可匹配**，所以这不是恢复路径的问题，而是冷启动 bring-up 的窗口。已单独报 [linux#4706](https://github.com/aurora-silicon/linux/issues/4706)。
 
+## 2026-12-11 补测：冷启动 trace 复现，warm boot 不复现
+
+- 关机再开机后的第一个 `fprintd-verify`（18.4 s uptime）：`CLEAR_STATE` 后 142.9 ms 打开 match，但 16.4 s 后 `MATCH_CANCEL`，窗口内没有 `enclave matched`。重试（47.4 s）在 126.8 ms 后打开 match，49.1 s 匹配成功，`satisfied true`。
+- 同一天更早的 warm reboot，第一个提示在 198 s 才触发，匹配成功。说明失败与“启动后第一次认证”的时序有关，而不一定是冷/热启动的区别；SEP diag 的 `boot=warm` 在本次断电开机后仍为 warm，不能单独当冷启动标记。
+- 完整 trace：`evidence/14-sep-touchid/20261211-cold-septrace/README.txt`；上游回复：[#4706 comment](https://github.com/aurora-silicon/linux/issues/4706#issuecomment-7622243795)。
+
 ## 证据
 
 - `evidence/14-sep-touchid/touchid-works.txt`（现在的状态）
@@ -87,4 +93,4 @@ verify: match operation ended (MATCH_CANCEL)
 
 ## 上游支持进度
 
-[Linux PR #3823](https://github.com/aurora-silicon/linux/pull/3823) 已合并 J704 指纹传感器的设备树描述。[PR #3791](https://github.com/aurora-silicon/linux/pull/3791) 提供 J704 的 SEP 与 suspend-to-RAM 节点，仍开放；发布包自带的 DTB 没有这些节点，所以官方内核上 Touch ID 仍不可用。
+[Linux PR #3823](https://github.com/aurora-silicon/linux/pull/3823) 已合并 J704 指纹传感器的设备树描述。[PR #3791](https://github.com/aurora-silicon/linux/pull/3791) 提供 J704 的 SEP 与 suspend-to-RAM 节点，已于 2026-12-07 合并为 `0d8f857`。发布包 -58 的 pin `84734bd0` 早于该合并，所以官方 -58 内核仍不会绑定 SEP；需要等 12-08 之后 pin 的版本，或者继续用当前自定义 stage2。
