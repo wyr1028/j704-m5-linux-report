@@ -238,3 +238,13 @@ rjianwei 在 [#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomm
 - 网站 PR #81 已合并为 `ea96dd6`；#79/#80 已合并。
 - [linux#4110](https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7642914209) 已由 Ryan 关闭（DT 与 K114s LAS 调查请求结束）。
 - #4111、#4117、#1633、#4094 的新回复都是其他板子的数据/审计；J704 的物理指示灯、CEC 和 VRR 仍需更新 pin 的内核或外设，不是当前可直接做的免重启项。
+
+## 21. 2026-12-12 GPU payload 测试：ray query + mesh shader
+
+- 在 `7.3.0-j704-s2rtest`（`ff4104ce635e6a00b6c835c743b99194a16458d0` + #3791，Mesa 26.3.0-devel）上补了 `gpu-rt-mesh` 的实际 payload：
+  - `VK_KHR_ray_query`：单三角形 BLAS/TLAS，compute 射线命中，`ray_query_result=1 (PASS)`。
+  - `VK_EXT_mesh_shader`：mesh+fragment 管线渲染 64×64 红色三角形，`mesh_pixel_max_rgb=255,0,0 (PASS)`。
+  - 限制：最小 payload，未跑 CTS、validation layer 或真实负载。
+- 证据：[ray-mesh-payload](../evidence/04-gpu/ray-mesh-payload/README.txt)。
+- 验证板 [PR #58](https://github.com/aurora-silicon/hardware-validation/pull/58) 把 `gpu-rt-mesh` 的 note/evidence 更新为实际 payload（仍保留最小测试的限制）；`tools/hv check` 通过。
+- 网站 `Ray tracing` 行的同内容更新已准备在本地分支 `j704-ray`，但 push 被 GitHub OAuth App 的 `workflow` scope 限制拒绝（分支基于包含 `.github/workflows/upgrade.yml` 变化的新 main）；需要给 gh token 增加 `workflow` scope 后才能推。
