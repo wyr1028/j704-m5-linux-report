@@ -36,10 +36,14 @@ Post-refresh state:
   running system: nproc 10, /dev/dri/renderD128 present,
                   plasmalogin active, 7.3.0-1-53-ARCH
 
-The actual #551 request is a normal KDE login after this refresh, with the
-generated default and stock splash, confirming the menu entry, CPUs 0-9, the
-GPU render node and a visible greeter.  That still needs one reboot; this note
-only records the pre-reboot refresh and boot-file state.
+Post-reboot check completed (2026-12-12 20:07):
+  normal reboot, no manual ESP edits
+  first Limine entry = Arch Linux ARM (linux-aurora, UKI)
+  uname = 7.3.0-1-53-ARCH
+  nproc = 10; SMP: Total of 10 processors activated
+  /dev/dri/renderD128 present; plasmalogin active
+  KDE greeter visible before login
+Raw output: post-reboot-login/SUMMARY.txt and post-reboot-login/session.log
 
 Post-refresh UKI check:
   .uname = 7.3.0-1-53-ARCH
