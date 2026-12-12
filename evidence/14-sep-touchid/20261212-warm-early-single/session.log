@@ -1,0 +1,22 @@
+== J704 SEP single-prompt (early) ==
+start_utc=2026-12-12T12:12:03Z
+verify_start_utc=2026-12-12T12:12:04Z
+
+Run one fprintd-verify now.
+Wait for the "Place your finger" message, then press once and hold for about
+one second. If the client prints "Hold still", keep the finger still until it
+returns. Do not press a second time.
+
+Press Enter to start fprintd-verify... Using device /net/reactivated/Fprint/Device/0
+Listing enrolled fingers:
+ - #0: right-index-finger
+Verify started!
+Verifying: right-index-finger
+Verify result: verify-match (done)
+verify_end_utc=2026-12-12T12:12:06Z
+client_rc=0
+start_uptime=15.66
+end_uptime=18.18
+Press notes (when pressed, before/after prompt, any Hold still, duration): 
+Done: /home/<user-redacted>/j704-sep-single-early-20261212-201203
+Send verify.txt, timeline.txt, notes.txt and diag-before/after.txt.

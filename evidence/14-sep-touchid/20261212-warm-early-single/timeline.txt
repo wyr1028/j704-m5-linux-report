@@ -1,0 +1,24 @@
+verify_start_utc=2026-12-12T12:12:04Z
+verify_end_utc=2026-12-12T12:12:06Z
+client_rc=0
+start_uptime=15.66
+end_uptime=18.18
+
+## kernel timeline
+[   15.698031] MacbookPro kernel: apple_sep 30a600000.sep: sensor: identifier present 18 ms after power-on
+[   15.698238] MacbookPro kernel: apple_sep 30a600000.sep: sensor: PLATFORM_IDENTITY done at 18 ms
+[   15.698305] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SENSOR done at 18 ms
+[   15.698373] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[   15.698438] MacbookPro kernel: apple_sep 30a600000.sep: sensor: CLEAR_STATE done at 18 ms
+[   15.698503] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[   15.704008] MacbookPro kernel: apple_sep 30a600000.sep: sensor: serial read done at 24 ms
+[   15.710010] MacbookPro kernel: apple_sep 30a600000.sep: sensor: nonce read done at 30 ms
+[   15.710088] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SERIAL done at 30 ms
+[   15.710162] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SENSOR_NONCE done at 30 ms
+[   15.714009] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_SHARE done at 34 ms
+[   15.723011] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_COMMIT done at 43 ms
+[   15.825343] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[   18.181076] MacbookPro kernel: apple_sep 30a600000.sep: verify: enclave matched identity <identity-redacted> (host index present)
+[   18.182136] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[   18.182338] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 2
+[   18.182522] MacbookPro kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
