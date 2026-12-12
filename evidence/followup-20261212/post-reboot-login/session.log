@@ -1,0 +1,130 @@
+== J704 post-reboot login check ==
+utc=2026-12-12T12:06:57Z
+Linux MacbookPro 7.3.0-1-53-ARCH #1 SMP PREEMPT_DYNAMIC Fri, 04 Dec 2026 14:54:41 +0000 aarch64 GNU/Linux
+nproc=10
+cmdline=root=UUID=<uuid-redacted> rw rootflags=subvol=root plymouth.ignore-serial-consoles arm64.nomte user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0 splash
+
+== DRM
+总计 0
+drwxr-xr-x  2 root root        100 Dec12日 20:06 by-path
+crw-rw----+ 1 root video  226,   0 Dec12日 20:06 card0
+crw-rw----+ 1 root video  226,   1 Dec12日 20:06 card1
+crw-rw-rw-  1 root render 226, 128 Dec12日 20:06 renderD128
+
+== kscreen
+[01;32mOutput: [0;0m1 eDP-1 <uuid-redacted>
+	[01;32menabled[0;0m
+	[01;32mconnected[0;0m
+	[01;32mpriority 1[0;0m
+	[01;33mPanel[0;0m
+	[01;33mreplication source:[0;0m0
+	[01;34mModes: [0;0m 1:[01;32m3024x1964@120.00*[0;0m!  2:3024x1964@60.00  3:3024x1964@59.94  4:3024x1964@50.00  5:3024x1964@48.00  6:3024x1964@47.95 
+[01;33m	Custom modes:[0;0m None
+[01;33m	Geometry: [0;0m0,0 1512x982
+[01;33m	Scale: [0;0m2
+[01;33m	Rotation: [0;0m1
+[01;33m	Overscan: [0;0m0
+[01;33m	Vrr: [0;0mNever
+[01;33m	RgbRange: [0;0munknown
+[01;33m	HDR: [0;0mdisabled
+[01;33m	Wide Color Gamut: [0;0mdisabled
+[01;33m	ICC profile: [0;0mnone
+[01;33m	Color profile source: [0;0msRGB
+[01;33m	Color power preference: [0;0mprefer efficiency and performance
+[01;33m	Brightness control: [0;0msupported, set to 100% and dimming to 100%
+[01;33m	Color resolution: unknown
+[01;33m	Allow EDR: [0;0munsupported
+[01;33m	Sharpness control: [0;0munsupported
+[01;33m	Automatic brightness: [0;0msupported, disabled
+[01;33m	Auto Rotate Policy: [0;0mincapable
+[01;33m	Adaptive backlight modulation: [0;0munsupported
+
+== units
+active
+inactive
+
+== selected kernel log
+[    0.516371] archlinux kernel: smp: Brought up 1 node, 10 CPUs
+[    0.516383] archlinux kernel: SMP: Total of 10 processors activated.
+[    0.550063] archlinux kernel: pcieport 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
+[    0.603031] archlinux kernel: apple-dcp 3aae00000.dcp: typec_mux_set() returned: 0
+[    0.603461] archlinux kernel: apple-dcp 286e00000.dcp: Detected display with notch of 74 pixel (shown)
+[    0.603895] archlinux kernel: apple-dcp 286e00000.dcp: panel peak luminance 1600 nits (ADT)
+[    0.604439] archlinux kernel: apple-dcp 286e00000.dcp: panel ADT: parsed, panel node absent, dimensions 302x196 mm
+[    0.604738] archlinux kernel: apple-dcp 286e00000.dcp: panel EDR headroom up to 16.000
+[    0.605464] archlinux kernel: apple-dcp 286e00000.dcp: no apple,display-power in the device tree, the firmware keeps running
+[    0.605757] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: Initializing (protocol version 12)
+[    0.606079] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    0.606418] archlinux kernel: apple-dcp 286e00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff8000873f4000
+[    0.606699] archlinux kernel: apple-dcp 286e00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800087bc8000
+[    0.606994] archlinux kernel: apple-dcp 286e00000.dcp: shmem_setup: iova: 10008d88000 -> pa: 107d3a14000 -> iomem: ffff800087150000
+[    0.607601] archlinux kernel: apple-dcp 3aae00000.dcp: DCP index:2 dptx target phy: 2 dptx die: 0
+[    0.607908] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: ck_PCC2DBlm_v5.cpp:4267: IOMFB LACS_ERROR: DCP took too long to respond to LAS stats
+[    0.608510] archlinux kernel: apple-dcp 3aae00000.dcp: no boot framebuffer
+[    0.608811] archlinux kernel: apple-dcp 3aae00000.dcp: no apple,display-power in the device tree, the firmware keeps running
+[    0.609123] archlinux kernel: apple-dcp 3aae00000.dcp: RTKit: Initializing (protocol version 12)
+[    0.609462] archlinux kernel: apple-dcp 3aae00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    0.609766] archlinux kernel: apple-dcp 3aae00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff8000873b8000
+[    0.610083] archlinux kernel: apple-dcp 3aae00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff8000870d8000
+[    0.610372] archlinux kernel: apple-dcp 3aae00000.dcp: shmem_setup: iova: 10008d88000 -> pa: 107d1914000 -> iomem: ffff800087cc8000
+[    0.611272] archlinux kernel: apple-dcp 506e00000.dcp: DCP index:1 dptx target phy: 0 dptx die: 0
+[    0.611895] archlinux kernel: apple-dcp 506e00000.dcp: no boot framebuffer
+[    0.612196] archlinux kernel: apple-dcp 506e00000.dcp: no apple,display-power in the device tree, the firmware keeps running
+[    0.612480] archlinux kernel: apple-dcp 506e00000.dcp: RTKit: Initializing (protocol version 12)
+[    0.612856] archlinux kernel: apple-dcp 506e00000.dcp: RTKit: crashlog endpoint not in the endpoint map
+[    0.613164] archlinux kernel: apple-dcp 506e00000.dcp: shmem_setup: iova: 10fffffc000, buffer: ffff800087cf4000
+[    0.613750] archlinux kernel: apple-dcp 506e00000.dcp: shmem_setup: iova: 10fffff8000, buffer: ffff800087cfc000
+[    0.614071] archlinux kernel: apple-dcp 506e00000.dcp: shmem_setup: iova: 10008d88000 -> pa: 107d2f94000 -> iomem: ffff800087d08000
+[    0.614956] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: ap_link.c:301: shared memory dva: 0x10fffe00000 0x1000444000
+[    0.615281] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: ap_link.c:278: ap_link: IOMFB: DCP heap size: 0x1000000 [iBoot:0x1000000] [LinkService:0x0]
+[    0.615573] archlinux kernel: apple-dcp 506e00000.dcp: AFK[ep:20]: new service powerlog-service on channel 1
+[    0.615872] archlinux kernel: apple-dcp 3aae00000.dcp: AFK[ep:20]: new service powerlog-service on channel 1
+[    0.616207] archlinux kernel: apple-dcp 506e00000.dcp: AFK[ep:20]: new service system on channel 3
+[    0.616513] archlinux kernel: apple-dcp 3aae00000.dcp: AFK[ep:20]: new service system on channel 3
+[    0.616813] archlinux kernel: apple-dcp 286e00000.dcp: AFK[ep:20]: new service powerlog-service on channel 1
+[    0.617155] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6922: IOMFB: Could not find Backlight service
+[    0.617494] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6933: IOMFB: Could not find nvram service
+[    0.617893] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3243: virtual bool UnifiedPipeline::start_ios_gated(): Created AP Services
+[    0.618222] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3274: start_ios_gated: trigger pending HPD notification
+[    0.618531] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: FramebufferDCP.cpp:4572: virtual void IOMobileFramebuffer::hotPlug_notify(uint64_t)
+[    0.618824] archlinux kernel: apple-dcp 286e00000.dcp: dcp_hotplug() connected:1 valid_mode:0 nr_modes:0
+[    0.619129] archlinux kernel: apple-dcp 286e00000.dcp: AFK[ep:20]: new service system on channel 3
+[    0.619483] archlinux kernel: apple-dcp 506e00000.dcp: AFK[ep:23]: new service disp0-service on channel 1
+[    0.619774] archlinux kernel: apple-dcp 3aae00000.dcp: AFK[ep:23]: new service disp0-service on channel 1
+[    0.622018] archlinux kernel: apple-dcp 506e00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 1
+[    0.622328] archlinux kernel: apple-dcp 3aae00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 1
+[    0.622616] archlinux kernel: apple-dcp 506e00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 3
+[    0.622902] archlinux kernel: apple-dcp 3aae00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 3
+[    0.623196] archlinux kernel: apple-dcp 506e00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 5
+[    0.623477] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:3282: virtual bool UnifiedPipeline::start_ios_gated(): Flushed RTPs
+[    0.623764] archlinux kernel: apple-dcp 3aae00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 5
+[    0.624074] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:2545: set_device_enabled_gated: current state: 1, requested state: 1
+[    0.624352] archlinux kernel: apple-dcp 506e00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 7
+[    0.624634] archlinux kernel: apple-dcp 3aae00000.dcp: AFK[ep:24]: new service AppleDCPDPTXController on channel 7
+[    0.624915] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: ableCompensator.cpp:173: IOMFB setup_table: Could not find table 'display-backlight-compensation-v1' in registry. Using default table.
+[    0.625208] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14563: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+[    0.625489] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14566: IOMFB updateFrequencies getClockFrequency returned pixelClock = 712000000
+[    0.625769] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:23669: set_disp_perf_state: video_clock = 402280000, disp_clock = 522963968
+[    0.626064] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:23681: set_disp_perf_state: Call config_disp_perf_state :: Disp_Index = 0: perf_state = 3, disp_clock = 522963968, Flags = 0
+[    0.626347] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14733: 
+[    0.626641] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: ck_Config_H17G.cpp:1843: program_frame_size: pixel_clock 804560000, vid0 402280000, 00019247 000000a3
+[    0.626920] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14563: IOMFB updateFrequencies: minimum-frequency property not found, using getClockFrequency(0) instead.
+[    0.627227] archlinux kernel: apple-dcp 506e00000.dcp: DPTX0 caps: width=6144 total=1438000000 active=1275293859
+[    0.627506] archlinux kernel: apple-dcp 506e00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 1
+[    0.627814] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:14566: IOMFB updateFrequencies getClockFrequency returned pixelClock = 712000000
+[    0.628113] archlinux kernel: apple-dcp 3aae00000.dcp: DPTX0 caps: width=6144 total=1438000000 active=1275293859
+[    0.628404] archlinux kernel: apple-dcp 3aae00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 1
+[    0.628697] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:23669: set_disp_perf_state: video_clock = 402280000, disp_clock = 522963968
+[    0.628984] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:23681: set_disp_perf_state: Call config_disp_perf_state :: Disp_Index = 0: perf_state = 3, disp_clock = 522963968, Flags = 0
+[    0.629298] archlinux kernel: apple-dcp 506e00000.dcp: DPTX1 caps: width=6144 total=1438000000 active=1275293859
+[    0.629589] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13802: set_run_mode_safe: deferring: 2 -> 4
+[    0.629868] archlinux kernel: apple-dcp 286e00000.dcp: RTKit: syslog message: peDCP_H17GSCD.cpp:13709: virtual IOMFBStatus IOMFB::UPPipeDCP_H17GSCD::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode ch
+[    0.630161] archlinux kernel: apple-dcp 506e00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 3
+[    0.630442] archlinux kernel: apple-dcp 3aae00000.dcp: DPTX1 caps: width=6144 total=1438000000 active=1275293859
+[    0.630727] archlinux kernel: apple-dcp 3aae00000.dcp: AFK[ep:2a]: new service AppleDCPDPTXRemotePort on channel 3
+[    0.631019] archlinux kernel: apple-dcp 506e00000.dcp: RTKit: syslog message: ap_link.c:301: shared memory dva: 0x10fffe00000 0x1000023000
+[    0.631311] archlinux kernel: apple-dcp 3aae00000.dcp: RTKit: syslog message: ap_link.c:301: shared memory dva: 0x10fffe00000 0x1000023000
+
+Did you see the KDE greeter after boot? (yes/no): Was the first limine menu entry the UKI (Arch Linux ARM ... UKI)? (yes/no): Did you make any manual ESP edits? (yes/no): 
+Done: /home/<user-redacted>/j704-login-check-20261212-200657
+Send state and SUMMARY.txt (session.log is optional).

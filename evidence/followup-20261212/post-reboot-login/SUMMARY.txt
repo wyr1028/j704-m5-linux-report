@@ -1,0 +1,8 @@
+J704 #551 post-reboot check
+utc: 2026-12-12T12:07:11Z
+kernel: 7.3.0-1-53-ARCH
+nproc: 10
+renderD128: present
+greeter_seen: yes
+first_menu_uki: yes
+manual_esp_edits: no
