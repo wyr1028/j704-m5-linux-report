@@ -1,0 +1,21 @@
+J704 overlay driver backport on ff4104, 2026-12-12
+
+Applied the #5654 driver changes to the existing ff4104 test tree:
+  - removed the unused top_surf and restricted Interchange to zpos <= 1
+  - included the enabled iomfb_surfaces mask in the clear swaps
+Rebuilt appledrm.ko, installed it for 7.3.0-j704-s2rtest, rebuilt the
+test initramfs and UKI, and booted with the overlay stage2 DTB
+(apple,iomfb-surfaces = <1 1 0 0>, camera-indicator-surface = <3>).
+
+Result: internal panel 3024x1964@120, KDE usable; DRM exposes
+primary plane 35 and overlay plane 41 on CRTC 53; no new DCP/IOMMB
+faults in the early log.
+
+Overlay enable/clear: NOT completed. A transient systemd-run test that
+called systemctl isolate multi-user.target was killed before modetest
+ran (only the EXIT trap was logged). This needs a proper text-VT or
+lease harness, not the transient service.
+
+Camera indicator: a 30 fps camera stream ran, but no separate indicator
+DRM plane appeared. The backport is not the exact #5654 head and does
+not include the full camera-indicator support path.
