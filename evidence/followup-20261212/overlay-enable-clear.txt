@@ -1,0 +1,25 @@
+J704 internal overlay enable/clear, backported #5654 driver
+===========================================================
+Kernel: 7.3.0-j704-s2rtest (ff4104ce635e + #3791) with the #5654
+driver changes backported, overlay stage2 DTB with
+apple,iomfb-surfaces = <1 1 0 0> and camera-indicator-surface = <3>.
+
+The test ran as a system service with IgnoreOnIsolate=yes:
+  systemctl isolate multi-user.target
+  modetest -a -s 55@53:#0
+  modetest -a -P 41@53:640x480+0+0@AR24
+  sleep 6
+  modetest -a -w 41:FB_ID:0
+  modetest -a -w 41:CRTC_ID:0
+  systemctl isolate graphical.target
+
+modetest opened the Apple DRM device for every command and returned no
+error for enable, property writes or the graphical restart. The full log is
+overlay-enable-clear.log. No new DCP/IOMFB error strings were captured in
+the dmesg tails.
+
+Caveats:
+- This is the ff4104 backport, not the exact #5654 head.
+- The 640x480 overlay pattern was on the internal panel while the graphical
+  session was stopped; a visual confirmation from the owner would be useful.
+- External dcpext scanout is not tested (no external display).
