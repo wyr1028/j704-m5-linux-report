@@ -40,3 +40,10 @@ The actual #551 request is a normal KDE login after this refresh, with the
 generated default and stock splash, confirming the menu entry, CPUs 0-9, the
 GPU render node and a visible greeter.  That still needs one reboot; this note
 only records the pre-reboot refresh and boot-file state.
+
+Post-refresh UKI check:
+  .uname = 7.3.0-1-53-ARCH
+  .cmdline = stock root/plymouth/quiet/splash line
+  .initrd = 27 MiB and contains etc/modprobe.d/j704-haptic-light.conf
+  limine.conf = timeout 5, default_entry 1, protocol: efi UKI first
+Raw output: uki-check.txt

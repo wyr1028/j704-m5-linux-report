@@ -1,0 +1,29 @@
+== new official UKI after refresh
+uname_section=7.3.0-1-53-ARCH
+cmdline=root=UUID=eca9d217-a4eb-4f08-ae03-481981008eaa rw rootflags=subvol=root plymouth.ignore-serial-consoles arm64.nomte user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0 splash
+initrd_bytes=27741968
+
+== initrd haptic/config entries
+etc/modprobe.d/
+etc/modprobe.d/j704-haptic-light.conf
+usr/lib/modprobe.d/
+usr/lib/modprobe.d/aurora-firmware-order.conf
+usr/lib/modprobe.d/aurora-sep-load.conf
+usr/lib/modprobe.d/bluetooth-usb.conf
+usr/lib/modprobe.d/systemd.conf
+
+== limine.conf (from ESP)
+# Written by aurora-limine-update from /etc/default/grub, /etc/default/grub.d and /etc/fstab; edits are replaced.
+timeout: 5
+default_entry: 1
+remember_last_entry: no
+
+/Arch Linux ARM (linux-aurora, UKI)
+  protocol: efi
+  path: boot():/Aurora/limine/linux-aurora/linux.efi
+
+/Arch Linux ARM (linux-aurora)
+  protocol: linux
+  path: boot():/Aurora/limine/linux-aurora/Image
+  module_path: boot():/Aurora/limine/linux-aurora/initramfs.img
+  cmdline: root=UUID=eca9d217-a4eb-4f08-ae03-481981008eaa rw rootflags=subvol=root plymouth.ignore-serial-consoles arm64.nomte user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0 splash
