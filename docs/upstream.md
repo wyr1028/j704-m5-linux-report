@@ -228,3 +228,12 @@ rjianwei 在 [#3791](https://github.com/aurora-silicon/linux/pull/3791#issuecomm
 - 该 pin 在 `#4549`（12-05 16:38Z）和 `#4365`（12-06 01:06Z）之后，所以 J704 DT 有 `actuator`/`tp-accel` 和 `pmu_rtc`。
 - 该 pin 在 `#5019`（12-07 14:39Z）、`#3791`（12-07 21:45Z）、`#5190`（12-08 22:39Z）之前，所以 J704 DT 仍没有 `sep`、`sleep-controller`、`apple,camera-indicator`、`apple,display-power`；包内也没有 MCTF。
 - 因此升级到 -58 会带来触控板 haptic 节点和 PMU RTC，但 **不会替代当前自定义 stage2 的 SEP/deep sleep**，也不会让摄像头指示灯/CEC 在 J704 上出现。需要等 12-08 之后 pin 的版本。记录：[followup-20261211](../evidence/followup-20261211/README.txt)。
+
+## 20. 2026-12-12：最新直接请求与免重启预检
+
+- [linux#4706](https://github.com/aurora-silicon/linux/issues/4706#issuecomment-7643098509)：Ryan 确认 `boot=warm` 是 SEP bootstrap 方法、`MATCH_CANCEL` 也可能是成功结束；下一步要**同一个 `fprintd-verify` client** 在两次独立断电开机中各跑一次，一次很早、一次约 3 分钟后，记录提示、按压、`Hold still`、client 最终结果和 stop/cancel 时间。已准备 `ff41-kit/sep-single-prompt.sh` 和 `sep-mode-launch.sh`（autostart 读取 `~/j704-sep-test-mode`，`late` 等 180 s），尚未执行。
+- [alarm-aurora#551](https://github.com/aurora-silicon/alarm-aurora/issues/551#issuecomment-7643935517)：Ryan 要一次正常 KDE 登录检查（生成默认菜单、stock splash、CPU 0–9、GPU render node、可见 greeter）。已做免重启预检：第一次 `mkinitcpio -P` 因 ESP 只剩 36.3 MB 而 `95-aurora-limine` 失败；把 90.2 MB 的 trace UKI 备份后从 ESP 删除，第二次 refresh 成功，`default_entry: 1`、UKI 段齐全、`nproc=10`、`renderD128` 存在、`plasmalogin` active。剩余只需重启后登录确认。证据：[followup-20261212](../evidence/followup-20261212/README.txt)。
+- [hardware-validation#49](https://github.com/aurora-silicon/hardware-validation/pull/49)：已按 Ryan 要求 plain merge `main`，把 `Boards/j704.md`、`Platform/MacBook-Pro.md`、`Series/M5.md` 恢复为 main 版本；分支现在只改 `status/j704.yml`，`tools/hv check` 通过。
+- 网站 PR #81 已合并；#79/#80 已合并。
+- [linux#4110](https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7642914209) 已由 Ryan 关闭（DT 与 K114s LAS 调查请求结束）。
+- #4111、#4117、#1633、#4094 的新回复都是其他板子的数据/审计；J704 的物理指示灯、CEC 和 VRR 仍需更新 pin 的内核或外设，不是当前可直接做的免重启项。
