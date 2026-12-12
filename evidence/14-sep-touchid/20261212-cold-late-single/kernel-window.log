@@ -1,0 +1,27 @@
+[  198.765013] MacbookPro kernel: apple_sep 30a600000.sep: sensor: identifier present 19 ms after power-on
+[  198.765159] MacbookPro kernel: apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
+[  198.765231] MacbookPro kernel: apple_sep 30a600000.sep: sensor: PLATFORM_IDENTITY done at 20 ms
+[  198.765296] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SENSOR done at 20 ms
+[  198.765353] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[  198.765410] MacbookPro kernel: apple_sep 30a600000.sep: sensor: CLEAR_STATE done at 20 ms
+[  198.765467] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[  198.771007] MacbookPro kernel: apple_sep 30a600000.sep: sensor: serial read done at 26 ms
+[  198.778011] MacbookPro kernel: apple_sep 30a600000.sep: sensor: nonce read done at 33 ms
+[  198.778083] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SERIAL done at 33 ms
+[  198.778151] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SENSOR_NONCE done at 33 ms
+[  198.782018] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_SHARE done at 37 ms
+[  198.791034] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_COMMIT done at 46 ms
+[  198.791144] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
+[  198.915071] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 2
+[  198.915889] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
+[  198.916620] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[  198.917354] MacbookPro kernel: apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 2
+[  200.165064] MacbookPro kernel: apple_sep 30a600000.sep: verify: enclave matched identity <identity-redacted> (host index present)
+[  200.166110] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[  200.166925] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 2
+[  200.167309] MacbookPro kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
+[  200.328027] MacbookPro kernel: apple_sep 30a600000.sep: sbio: the enclave has a background operation result ready
+[  200.352012] MacbookPro kernel: apple_sep 30a600000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+[  200.352137] MacbookPro kernel: apple_sep 30a600000.sep: sbio: background result (after a match result): TemplatesUpdated
+[  200.725049] MacbookPro kernel: apple_sep 30a600000.sep: sbio: template update persisted (user, then master)
+[  200.736048] MacbookPro kernel: apple_sep 30a600000.sep: verify: post-result steps done 570 ms after the touch was finished

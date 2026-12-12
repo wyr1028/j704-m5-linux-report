@@ -1,0 +1,25 @@
+verify_start_utc=2026-12-12T12:23:03Z
+verify_end_utc=2026-12-12T12:23:06Z
+client_rc=0
+start_uptime=196.80
+end_uptime=200.16
+
+## kernel timeline
+[  198.765013] MacbookPro kernel: apple_sep 30a600000.sep: sensor: identifier present 19 ms after power-on
+[  198.765231] MacbookPro kernel: apple_sep 30a600000.sep: sensor: PLATFORM_IDENTITY done at 20 ms
+[  198.765296] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SENSOR done at 20 ms
+[  198.765353] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
+[  198.765410] MacbookPro kernel: apple_sep 30a600000.sep: sensor: CLEAR_STATE done at 20 ms
+[  198.765467] MacbookPro kernel: apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
+[  198.771007] MacbookPro kernel: apple_sep 30a600000.sep: sensor: serial read done at 26 ms
+[  198.778011] MacbookPro kernel: apple_sep 30a600000.sep: sensor: nonce read done at 33 ms
+[  198.778083] MacbookPro kernel: apple_sep 30a600000.sep: sensor: REGISTER_SERIAL done at 33 ms
+[  198.778151] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SENSOR_NONCE done at 33 ms
+[  198.782018] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_SHARE done at 37 ms
+[  198.791034] MacbookPro kernel: apple_sep 30a600000.sep: sensor: SESSION_COMMIT done at 46 ms
+[  198.916620] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[  200.165064] MacbookPro kernel: apple_sep 30a600000.sep: verify: enclave matched identity <identity-redacted> (host index present)
+[  200.166110] MacbookPro kernel: apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
+[  200.166925] MacbookPro kernel: apple_sep 30a600000.sep: scrd: unlock policy after the match: satisfied true, generation 2
+[  200.167309] MacbookPro kernel: apple_sep 30a600000.sep: verify: the match is reported before the post-result state is persisted
+[  200.736048] MacbookPro kernel: apple_sep 30a600000.sep: verify: post-result steps done 570 ms after the touch was finished
