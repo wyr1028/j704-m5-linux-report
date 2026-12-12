@@ -1,0 +1,18 @@
+== system
+utc=2026-12-12T12:01:00Z
+7.3.0-1-53-ARCH
+nproc=10
+总计 0
+drwxr-xr-x  2 root root        100 Dec12日 19:54 by-path
+crw-rw----+ 1 root video  226,   0 Dec12日 19:54 card0
+crw-rw----+ 1 root video  226,   1 Dec12日 19:54 card1
+crw-rw-rw-  1 root render 226, 128 Dec12日 20:01 renderD128
+active
+inactive
+cmdline=root=UUID=eca9d217-a4eb-4f08-ae03-481981008eaa rw rootflags=subvol=root plymouth.ignore-serial-consoles arm64.nomte user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0 splash
+
+== ESP
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p4  511M  391M  121M   77% /boot/efi
+
+== large ESP files

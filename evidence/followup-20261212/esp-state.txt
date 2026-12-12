@@ -1,0 +1,30 @@
+[sudo] wyr 的密码：== limine.conf
+# Written by aurora-limine-update from /etc/default/grub, /etc/default/grub.d and /etc/fstab; edits are replaced.
+timeout: 5
+default_entry: 1
+remember_last_entry: no
+
+/Arch Linux ARM (linux-aurora, UKI)
+  protocol: efi
+  path: boot():/Aurora/limine/linux-aurora/linux.efi
+
+/Arch Linux ARM (linux-aurora)
+  protocol: linux
+  path: boot():/Aurora/limine/linux-aurora/Image
+  module_path: boot():/Aurora/limine/linux-aurora/initramfs.img
+  cmdline: root=UUID=eca9d217-a4eb-4f08-ae03-481981008eaa rw rootflags=subvol=root plymouth.ignore-serial-consoles arm64.nomte user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0 splash
+
+== official UKI
+-rwx------ 1 root root 60M Dec12日 20:00 /boot/efi/Aurora/limine/linux-aurora/linux.efi
+  6 .osrel        0000016e  00000001d1fa9000  00000001d1fa9000  00023600  2**2
+  7 .uname        0000000f  00000001d1faa000  00000001d1faa000  00023800  2**2
+  8 .cmdline      000000d1  00000001d1fab000  00000001d1fab000  00023a00  2**2
+  9 .linux        0214ca00  00000001d1fac000  00000001d1fac000  00023c00  2**2
+ 10 .initrd       01a74f10  00000001d40f9000  00000001d40f9000  02170600  2**2
+
+== test UKI
+ls: 无法访问 '/boot/efi/Aurora/limine/j704-s2rtest/linux.efi': 没有那个文件或目录
+
+== aura-try
+spent
+Aurora/aurora-ff41-sleep-haptic-pmurtc.bin

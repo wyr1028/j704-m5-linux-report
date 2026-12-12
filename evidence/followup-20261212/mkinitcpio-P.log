@@ -1,0 +1,37 @@
+[sudo] wyr 的密码：==> Building image from preset: /etc/mkinitcpio.d/linux-aurora.preset: 'default'
+==> Using default configuration file: '/etc/mkinitcpio.conf'
+  -> -k /boot/vmlinuz-linux-aurora -g /boot/initramfs-linux-aurora.img
+==> Using drop-in configuration file: '90-aurora.conf'
+==> Using drop-in configuration file: '90-aurora-audio.conf'
+==> Using drop-in configuration file: '95-aurora-plymouth.conf'
+==> Using drop-in configuration file: '96-aurora-plymouth.conf'
+==> Starting build: '7.3.0-1-53-ARCH'
+  -> Running build hook: [base]
+  -> Running build hook: [systemd]
+  -> Running build hook: [aurora-plymouth]
+  -> Running build hook: [plymouth]
+  -> Running build hook: [autodetect]
+  -> Running build hook: [modconf]
+  -> Running build hook: [keyboard]
+  -> Running build hook: [sd-vconsole]
+  -> Running build hook: [asahi]
+==> WARNING: Possibly missing firmware for module: 'dockchannel_hid'
+  -> Running build hook: [aurora-usb4]
+  -> Running build hook: [aurora-display]
+  -> Running build hook: [aurora-early-kms]
+  -> Running build hook: [aurora-vendor]
+==> WARNING: Possibly missing firmware for module: 'mt7932_fullmac'
+==> WARNING: Possibly missing firmware for module: 'mt7932_bt_pcie'
+  -> Running build hook: [block]
+  -> Running build hook: [sd-encrypt]
+  -> Running build hook: [aurora-root]
+  -> Running build hook: [filesystems]
+  -> Running build hook: [fsck]
+==> Generating module dependencies
+==> Creating zstd-compressed initcpio image: '/boot/initramfs-linux-aurora.img'
+  -> Early uncompressed CPIO image generation successful
+==> Initcpio image generation successful
+==> Running post hooks
+  -> Running post hook: [95-aurora-limine]
+aurora-limine-update: /boot/efi/limine.conf: linux-aurora
+==> Post processing done
