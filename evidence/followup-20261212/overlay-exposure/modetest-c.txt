@@ -1,0 +1,222 @@
+trying to open device '/dev/dri/card0'... is not a KMS device
+trying to open device '/dev/dri/card1'... done
+opened device `Apple display controller DRM driver` on driver `apple` (version 1.0.0 at 0)
+Connectors:
+id	encoder	status		name		size (mm)	modes	encoders
+55	54	connected	eDP-1          	302x196		6	54
+  modes:
+	index name refresh (Hz) hdisp hss hse htot vdisp vss vse vtot
+  #0 3024x1964 120.00 3024 3032 3064 3104 1964 2066 2074 2160 804560 flags: phsync, pvsync; type: preferred, driver
+  #1 3024x1964 60.00 3024 3032 3064 3104 1964 2066 2074 2160 402278 flags: phsync, pvsync; type: driver
+  #2 3024x1964 59.94 3024 3032 3064 3104 1964 2066 2074 2160 401877 flags: phsync, pvsync; type: driver
+  #3 3024x1964 50.00 3024 3032 3064 3104 1964 2498 2506 2592 402278 flags: phsync, pvsync; type: driver
+  #4 3024x1964 48.00 3024 3032 3064 3104 1964 2066 2074 2160 321823 flags: phsync, pvsync; type: driver
+  #5 3024x1964 47.95 3024 3032 3064 3104 1964 2066 2074 2160 321501 flags: phsync, pvsync; type: driver
+  props:
+	1 EDID:
+		flags: immutable blob
+		blobs:
+
+		value:
+			00ffffffffffff000610000050b53cd8
+			ff220104801e1478020f91ae5243b026
+			0f505400000001010101010101010101
+			010101010101249dd050b0acc4700820
+			f80c2ec41000001e000000fc00417070
+			6c652050616e656c0a20000000ff0064
+			383363623535300a20202020000000fd
+			082f79670551010a2020202020200137
+			02030f00e3058000e6060501a0a00000
+			00000000000000000000000000000000
+			00000000000000000000000000000000
+			00000000000000000000000000000000
+			00000000000000000000000000000000
+			00000000000000000000000000000000
+			00000000000000000000000000000000
+			00000000000000000000000000000052
+	2 DPMS:
+		flags: enum
+		enums: On=0 Standby=1 Suspend=2 Off=3
+		value: 0
+	5 link-status:
+		flags: enum
+		enums: Good=0 Bad=1
+		value: 0
+	7 non-desktop:
+		flags: immutable range
+		values: 0 1
+		value: 0
+	4 TILE:
+		flags: immutable blob
+		blobs:
+
+		value:
+	56 vrr_capable:
+		flags: immutable range
+		values: 0 1
+		value: 1
+	57 Colorspace:
+		flags: enum
+		enums: Default=0 BT2020_RGB=9
+		value: 0
+	8 HDR_OUTPUT_METADATA:
+		flags: blob
+		blobs:
+
+		value:
+	58 PQ_REFERENCE_LUMINANCE:
+		flags: immutable range
+		values: 0 10000
+		value: 100
+	59 notch:
+		flags: enum
+		enums: hidden=0 shown=1
+		value: 1
+87	0	disconnected	HDMI-A-1       	0x0		0	86
+  props:
+	1 EDID:
+		flags: immutable blob
+		blobs:
+
+		value:
+	2 DPMS:
+		flags: enum
+		enums: On=0 Standby=1 Suspend=2 Off=3
+		value: 0
+	5 link-status:
+		flags: enum
+		enums: Good=0 Bad=1
+		value: 0
+	7 non-desktop:
+		flags: immutable range
+		values: 0 1
+		value: 0
+	4 TILE:
+		flags: immutable blob
+		blobs:
+
+		value:
+	88 vrr_capable:
+		flags: immutable range
+		values: 0 1
+		value: 0
+	89 Colorspace:
+		flags: enum
+		enums: Default=0 SMPTE_170M_YCC=1 BT709_YCC=2 XVYCC_601=3 XVYCC_709=4 SYCC_601=5 opYCC_601=6 opRGB=7 BT2020_CYCC=8 BT2020_RGB=9 BT2020_YCC=10 DCI-P3_RGB_D65=11 DCI-P3_RGB_Theater=12
+		value: 0
+	8 HDR_OUTPUT_METADATA:
+		flags: blob
+		blobs:
+
+		value:
+	90 Broadcast RGB:
+		flags: enum
+		enums: Automatic=0 Full=1 Limited 16:235=2
+		value: 0
+	91 color format:
+		flags: enum
+		enums: AUTO=0 RGB=1 YUV 4:4:4=2 YUV 4:2:2=3 YUV 4:2:0=4
+		value: 0
+	92 max bpc:
+		flags: range
+		values: 8 12
+		value: 12
+93	0	disconnected	DP-1           	0x0		0	99
+  props:
+	1 EDID:
+		flags: immutable blob
+		blobs:
+
+		value:
+	2 DPMS:
+		flags: enum
+		enums: On=0 Standby=1 Suspend=2 Off=3
+		value: 0
+	5 link-status:
+		flags: enum
+		enums: Good=0 Bad=1
+		value: 0
+	7 non-desktop:
+		flags: immutable range
+		values: 0 1
+		value: 0
+	4 TILE:
+		flags: immutable blob
+		blobs:
+
+		value:
+	94 vrr_capable:
+		flags: immutable range
+		values: 0 1
+		value: 0
+	95 Colorspace:
+		flags: enum
+		enums: Default=0 BT709_YCC=2 XVYCC_601=3 XVYCC_709=4 SYCC_601=5 opYCC_601=6 opRGB=7 BT2020_CYCC=8 BT2020_RGB=9 BT2020_YCC=10 DCI-P3_RGB_D65=11 RGB_WIDE_FIXED=13 RGB_WIDE_FLOAT=14 BT601_YCC=15
+		value: 0
+	8 HDR_OUTPUT_METADATA:
+		flags: blob
+		blobs:
+
+		value:
+	96 Broadcast RGB:
+		flags: enum
+		enums: Automatic=0 Full=1 Limited 16:235=2
+		value: 0
+	97 color format:
+		flags: enum
+		enums: AUTO=0 RGB=1 YUV 4:4:4=2 YUV 4:2:2=3 YUV 4:2:0=4
+		value: 0
+	98 max bpc:
+		flags: range
+		values: 8 12
+		value: 12
+100	0	disconnected	DP-2           	0x0		0	106
+  props:
+	1 EDID:
+		flags: immutable blob
+		blobs:
+
+		value:
+	2 DPMS:
+		flags: enum
+		enums: On=0 Standby=1 Suspend=2 Off=3
+		value: 0
+	5 link-status:
+		flags: enum
+		enums: Good=0 Bad=1
+		value: 0
+	7 non-desktop:
+		flags: immutable range
+		values: 0 1
+		value: 0
+	4 TILE:
+		flags: immutable blob
+		blobs:
+
+		value:
+	101 vrr_capable:
+		flags: immutable range
+		values: 0 1
+		value: 0
+	102 Colorspace:
+		flags: enum
+		enums: Default=0 BT709_YCC=2 XVYCC_601=3 XVYCC_709=4 SYCC_601=5 opYCC_601=6 opRGB=7 BT2020_CYCC=8 BT2020_RGB=9 BT2020_YCC=10 DCI-P3_RGB_D65=11 RGB_WIDE_FIXED=13 RGB_WIDE_FLOAT=14 BT601_YCC=15
+		value: 0
+	8 HDR_OUTPUT_METADATA:
+		flags: blob
+		blobs:
+
+		value:
+	103 Broadcast RGB:
+		flags: enum
+		enums: Automatic=0 Full=1 Limited 16:235=2
+		value: 0
+	104 color format:
+		flags: enum
+		enums: AUTO=0 RGB=1 YUV 4:4:4=2 YUV 4:2:2=3 YUV 4:2:0=4
+		value: 0
+	105 max bpc:
+		flags: range
+		values: 8 12
+		value: 12
+

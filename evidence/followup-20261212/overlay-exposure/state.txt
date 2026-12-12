@@ -1,0 +1,5 @@
+uname=7.3.0-j704-s2rtest
+surfaces_hex=00000001000000010000000000000000
+camera_indicator_surface_hex=00000003
+e90c384833cf0bfb947ef26e34507a3a61649ff060906ee031596192991e9abd  /home/<user-redacted>/j704-work/ff41-kit/aurora-ff41-overlay.bin
+3163a13455157ca18d31d5709bf84d57b2d167b94b0ca3782f1158acc98f2508  /boot/aurora-j704-s2rtest.efi
