@@ -1,0 +1,4 @@
+uname=7.3.0-j704-s2rtest
+mesa=mesa-aurora 1:26.3.0_devel.202612020256.d1c183b2c39-1
+kernel_commit=ff4104ce635e6a00b6c835c743b99194a16458d0
+driver=Borealis 26.3.0-devel (git-d1c183b2c3)

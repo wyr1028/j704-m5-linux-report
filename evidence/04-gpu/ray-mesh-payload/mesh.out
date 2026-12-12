@@ -1,0 +1,3 @@
+device: Apple M5 (G17G C0)
+meshShader=1 taskShader=1
+mesh_pixel_max_rgb=255,0,0 (PASS)

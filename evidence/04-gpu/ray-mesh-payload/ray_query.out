@@ -1,0 +1,3 @@
+device: Apple M5 (G17G C0)
+blas size=1543 scratch=488
+ray_query_result=1 (PASS)
