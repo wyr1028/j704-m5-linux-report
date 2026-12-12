@@ -1,109 +1,15 @@
-+ echo 'J704 overlay test starting; graphical will stop briefly. Log: /home/<user-redacted>/j704-overlay-test.log'
-+ trap 'echo "J704 overlay test finished; log: /home/<user-redacted>/j704-overlay-test.log" > /dev/tty3; systemctl isolate graphical.target' EXIT
++ echo 'J704 overlay test: watch the internal panel. SOLID RED 1280x720 at +200+200 for 12s. Log: /home/wyr/j704-overlay-test.log'
++ trap 'echo "J704 overlay test finished; log: /home/wyr/j704-overlay-test.log" > /dev/tty3; systemctl isolate graphical.target' EXIT
 + systemctl isolate multi-user.target
 + sleep 2
 + modetest -a -s 55@53:#0
 trying to open device '/dev/dri/card0'... is not a KMS device
 trying to open device '/dev/dri/card1'... done
 opened device `Apple display controller DRM driver` on driver `apple` (version 1.0.0 at 0)
-+ modetest -a -P 41@53:640x480+0+0@AR24
-trying to open device '/dev/dri/card0'... is not a KMS device
-trying to open device '/dev/dri/card1'... done
-opened device `Apple display controller DRM driver` on driver `apple` (version 1.0.0 at 0)
-+ sleep 6
-+ dmesg
-+ tail -40
-[  351.411491] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
-[  351.411613] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
-[  351.439164] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
-[  351.561008] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 7
-[  351.561043] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
-[  351.561189] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
-[  351.561203] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 7
-[  381.512101] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
-[  381.523187] apple_sep 30a600000.sep: verify: post-result steps done 16 ms after the touch was finished
-[  387.869996] apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
-[  387.870179] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
-[  387.870290] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
-[  387.897955] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
-[  388.021257] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 8
-[  388.021280] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
-[  388.021389] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
-[  388.021400] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 8
-[  417.973769] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
-[  417.984778] apple_sep 30a600000.sep: verify: post-result steps done 16 ms after the touch was finished
-[  419.739095] apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
-[  419.739519] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
-[  419.739777] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
-[  419.763138] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
-[  419.908705] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 9
-[  419.908743] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
-[  419.908881] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
-[  419.908913] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 9
-[  447.852394] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
-[  447.862943] apple_sep 30a600000.sep: verify: post-result steps done 15 ms after the touch was finished
-[  452.304000] apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
-[  452.304211] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
-[  452.304335] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
-[  452.331490] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
-[  452.452482] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 10
-[  452.452518] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
-[  452.452654] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
-[  452.452670] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 10
-[  482.428532] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
-[  482.439148] apple_sep 30a600000.sep: verify: post-result steps done 15 ms after the touch was finished
-[  482.840436] hci_bcm4377 0000:01:00.1: controller ACL MTU 2586 exceeds the ACL ring's 1024, using 1024
-+ modetest -a -w 41:FB_ID:0
-trying to open device '/dev/dri/card0'... is not a KMS device
-trying to open device '/dev/dri/card1'... done
-opened device `Apple display controller DRM driver` on driver `apple` (version 1.0.0 at 0)
-+ modetest -a -w 41:CRTC_ID:0
-trying to open device '/dev/dri/card0'... is not a KMS device
-trying to open device '/dev/dri/card1'... done
-opened device `Apple display controller DRM driver` on driver `apple` (version 1.0.0 at 0)
++ /home/wyr/j704-work/ff41-kit/drm_overlay_red 41 53
+setting plane 41 on crtc 53, fb 107, 1280x720 at 200,200
+clearing plane
 + sleep 3
-+ dmesg
-+ tail -40
-[  351.411491] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
-[  351.411613] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
-[  351.439164] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
-[  351.561008] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 7
-[  351.561043] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
-[  351.561189] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
-[  351.561203] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 7
-[  381.512101] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
-[  381.523187] apple_sep 30a600000.sep: verify: post-result steps done 16 ms after the touch was finished
-[  387.869996] apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
-[  387.870179] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
-[  387.870290] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
-[  387.897955] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
-[  388.021257] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 8
-[  388.021280] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
-[  388.021389] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
-[  388.021400] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 8
-[  417.973769] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
-[  417.984778] apple_sep 30a600000.sep: verify: post-result steps done 16 ms after the touch was finished
-[  419.739095] apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
-[  419.739519] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
-[  419.739777] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
-[  419.763138] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
-[  419.908705] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 9
-[  419.908743] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
-[  419.908881] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
-[  419.908913] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 9
-[  447.852394] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
-[  447.862943] apple_sep 30a600000.sep: verify: post-result steps done 15 ms after the touch was finished
-[  452.304000] apple_sep 30a600000.sep: sbio: registering sensor at bring-up stage 2
-[  452.304211] apple_sep 30a600000.sep: sbio: identity count 1 before CLEAR_STATE for sensor re-registration
-[  452.304335] apple_sep 30a600000.sep: sbio: identity count 1 after CLEAR_STATE for sensor re-registration
-[  452.331490] apple_sep 30a600000.sep: sbio: identity count 1 after sensor serial registration
-[  452.452482] apple_sep 30a600000.sep: scrd: unlock preflight: policy device-owner-biometry, user 1000, request 0x55, parameters 1, status 0, satisfied false, requirement Some((3, 1, 1)), generation 10
-[  452.452518] apple_sep 30a600000.sep: scrd: unlock preflight: requirement carries acm-mechanism-bit0
-[  452.452654] apple_sep 30a600000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
-[  452.452670] apple_sep 30a600000.sep: verify: match mode 0x88, user 1000, credential length 16, image init length 0xa7, match context generation 10
-[  482.428532] apple_sep 30a600000.sep: verify: match operation ended (MATCH_CANCEL)
-[  482.439148] apple_sep 30a600000.sep: verify: post-result steps done 15 ms after the touch was finished
-[  482.840436] hci_bcm4377 0000:01:00.1: controller ACL MTU 2586 exceeds the ACL ring's 1024, using 1024
 + systemctl isolate graphical.target
-+ echo 'J704 overlay test finished; log: /home/<user-redacted>/j704-overlay-test.log'
++ echo 'J704 overlay test finished; log: /home/wyr/j704-overlay-test.log'
 + systemctl isolate graphical.target

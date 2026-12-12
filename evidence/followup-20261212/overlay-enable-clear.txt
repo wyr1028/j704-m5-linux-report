@@ -23,3 +23,9 @@ Caveats:
 - The 640x480 overlay pattern was on the internal panel while the graphical
   session was stopped; a visual confirmation from the owner would be useful.
 - External dcpext scanout is not tested (no external display).
+
+Final visual test (2026-12-12 21:07):
+- The earlier modetest -P attempt did not show a pattern on the panel; the first custom buffer was XR24 and drmModeSetPlane returned -22 (format mismatch).
+- A custom AR24 (ARGB8888) dumb buffer was then set on plane 41 at +200+200, 1280x720, filled solid red.
+- drmModeSetPlane returned 0; the owner saw the red block on the internal panel for 12 s; the clear call returned 0; the graphical session restarted normally.
+- This is an internal visual PASS on the ff4104 backport, not the exact #5654 head. External dcpext scanout is still untested.
